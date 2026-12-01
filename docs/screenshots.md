@@ -1,0 +1,31 @@
+# Screenshots
+
+![Maziak](screenshots/GameMaziak.png)
+
+![Maziak, version 2.0](screenshots/GameMaziak_2_0.png)
+
+![Maziak, version 1.3](screenshots/GameMaziak_1_3.png)
+
+![Maziak, version 1.2](screenshots/GameMaziak_1_2.png)
+
+![Maziak, version 1.1](screenshots/GameMaziak_1_1.png)
+
+![Maziak, version 1.0](screenshots/GameMaziak_1_0.png)
+
+![Maziak instructions](screenshots/GameMaziakInstructions.png)
+
+![Maziak instructions, version 2.0](screenshots/GameMaziakInstructions_2_0.png)
+
+![Maziak instructions, version 1.3](screenshots/GameMaziakInstructions_1_3.png)
+
+![Maziak menu](screenshots/GameMaziakMenu.png)
+
+![Maziak menu, version 2.0](screenshots/GameMaziakMenu_2_0.png)
+
+![Maziak menu, version 1.3](screenshots/GameMaziakMenu_1_3.png)
+
+![Maziak menu, version 1.2](screenshots/GameMaziakMenu_1_2.png)
+
+![Maziak menu, version 1.1](screenshots/GameMaziakMenu_1_1.png)
+
+![Maziak menu, version 1.0](screenshots/GameMaziakMenu_1_0.png)
