@@ -95,3 +95,5 @@ uppmax
 wordlist
 yml
 Ångström
+Mazogs
+ZX
