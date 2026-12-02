@@ -23,4 +23,4 @@ upon freeing them.
 
 - [The Wikipedia page on the original Maziacs](http://en.wikipedia.org/wiki/Maziacs)
 - [A YouTube video of the original Maziacs on the Sinclair ZX Spectrum](http://www.youtube.com/watch?v=MQE3VK1Bdh4)
-- [Another Maziacs PC clone](http://www.classic-retro-games.com/Mazogs-%28and-Maziacs%29_124.html)
+- [Maziacs 2, another Maziacs clone](https://robosy.itch.io/maziacs-2)
