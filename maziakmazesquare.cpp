@@ -13,10 +13,10 @@ std::string ribi::maziak::to_str(const MazeSquare s) noexcept
     case MazeSquare::prisoner: return "prisoner";
     case MazeSquare::sword: return "sword";
     case MazeSquare::exit: return "exit";
-    case MazeSquare::start: return "start";
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return "";
+  assert(s == MazeSquare::start);
+  return "start";
 }
 
 std::ostream& ribi::maziak::operator<<(std::ostream& os, const MazeSquare s) noexcept

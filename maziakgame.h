@@ -50,7 +50,6 @@ struct Game
 
   const SolutionMaze& GetSolution() const noexcept { return m_solution; }
 
-
   /// Get the sprite above the floor, e.g. an enemy
   /// @param x column index of the maze
   /// @param y row index of the maze
@@ -93,9 +92,6 @@ struct Game
   ///Make the enemies move
   void MakeEnemiesMove(const int view_width, const int view_height) noexcept;
 
-  ///Press a key and move the player directly if possible
-  ///Call 'RespondToCurrentSquare' to let the player respond to the current square
-  void PressKey(const Key keys);
   ///Press all active keys
   void PressKeys(const std::set<Key>& keys);
 
@@ -153,7 +149,6 @@ int get_n_rows(const Game& g) noexcept;
 Coordinat get_player_coordinat(const Game& g);
 int get_player_x(const Game& g);
 int get_player_y(const Game& g);
-
 
 /// Get the sprite above the floor, e.g. Enemy
 /// @param x column index of the maze
@@ -213,6 +208,5 @@ std::ostream& operator<<(std::ostream& os, const Game& d) noexcept;
 
 } //namespace maziak
 } //namespace ribi
-
 
 #endif // MAZIAKMAINDIALOG_H

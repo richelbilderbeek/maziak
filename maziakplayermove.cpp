@@ -15,10 +15,10 @@ std::string ribi::maziak::to_str(const PlayerMove m) noexcept //!OCLINT cannot l
     case PlayerMove::up1: return "up1";
     case PlayerMove::up2: return "up2";
     case PlayerMove::down1: return "down1";
-    case PlayerMove::down2: return "down2";
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return "";
+  assert(m == PlayerMove::down2);
+  return "down2";
 }
 
 std::ostream& ribi::maziak::operator<<(std::ostream& os, const PlayerMove m) noexcept

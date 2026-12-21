@@ -1,6 +1,7 @@
 #ifndef MAZIAKMAZESQUARE_H
 #define MAZIAKMAZESQUARE_H
 
+#include <cassert>
 #include <array>
 #include <iosfwd>
 #include <string>
@@ -44,9 +45,10 @@ constexpr char to_char(const MazeSquare s) noexcept
     case MazeSquare::prisoner: return ':';
     case MazeSquare::sword: return '+';
     case MazeSquare::exit: return '!';
-    case MazeSquare::start: return '.';
+    default: break;
   }
-  return '?';
+  assert(s == MazeSquare::start);
+  return '.';
 }
 
 std::string to_str(const MazeSquare s) noexcept;

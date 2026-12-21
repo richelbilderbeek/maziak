@@ -138,10 +138,10 @@ ribi::maziak::Sprite ribi::maziak::GetSpriteAboveFloor(
       return prisoner_frame % 2 == 0 ? Sprite::prisoner1 : Sprite::prisoner2;
     }
     case MazeSquare::sword: return Sprite::sword;
-    case MazeSquare::exit: return Sprite::exit;
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return Sprite::empty;
+  assert(maze.Get(c) == MazeSquare::exit);
+  return Sprite::exit;
 }
 
 ribi::maziak::Sprite ribi::maziak::Game::GetSpriteFloor(
@@ -190,10 +190,10 @@ ribi::maziak::Sprite ribi::maziak::GetSpritePlayer(
     case PlayerDirection::pdUp: return GetSpritePlayerUp(move, has_sword);
     case PlayerDirection::pdRight: return GetSpritePlayerRight(move, has_sword);
     case PlayerDirection::pdDown: return GetSpritePlayerDown(move, has_sword);
-    case PlayerDirection::pdLeft: return GetSpritePlayerLeft(move, has_sword);
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return Sprite::empty;
+  assert(direction == PlayerDirection::pdLeft);
+  return GetSpritePlayerLeft(move, has_sword);
 }
 
 ribi::maziak::Sprite ribi::maziak::GetSpritePlayerDown(
@@ -207,14 +207,10 @@ ribi::maziak::Sprite ribi::maziak::GetSpritePlayerDown(
       ? Sprite::player_look_down_sword : Sprite::player_look_down;
     case PlayerMove::down1: return has_sword
       ? Sprite::player_walk_down_sword1 : Sprite::player_walk_down1;
-    case PlayerMove::down2: return has_sword
-      ? Sprite::player_walk_down_sword2 : Sprite::player_walk_down2;
-    default:
-      assert(!"Should not get here"); //!OCLINT accepted idiom
-      break;
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return Sprite::empty;
+  assert(move == PlayerMove::down2);
+  return has_sword ? Sprite::player_walk_down_sword2 : Sprite::player_walk_down2;
 }
 
 ribi::maziak::Sprite ribi::maziak::GetSpritePlayerLeft(
@@ -228,14 +224,10 @@ ribi::maziak::Sprite ribi::maziak::GetSpritePlayerLeft(
       ? Sprite::player_look_left_sword : Sprite::player_look_left;
     case PlayerMove::left1: return has_sword
       ? Sprite::player_walk_left_sword1 : Sprite::player_walk_left1;
-    case PlayerMove::left2: return has_sword
-      ? Sprite::player_walk_left_sword2 : Sprite::player_walk_left2;
-    default:
-      assert(!"Should not get here"); //!OCLINT accepted idiom
-      break;
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return Sprite::empty;
+  assert(move == PlayerMove::left2);
+  return has_sword ? Sprite::player_walk_left_sword2 : Sprite::player_walk_left2;
 }
 
 
@@ -250,14 +242,10 @@ ribi::maziak::Sprite ribi::maziak::GetSpritePlayerRight(
       ? Sprite::player_look_right_sword : Sprite::player_look_right;
     case PlayerMove::right1: return has_sword
       ? Sprite::player_walk_right_sword1 : Sprite::player_walk_right1;
-    case PlayerMove::right2: return has_sword
-      ? Sprite::player_walk_right_sword2 : Sprite::player_walk_right2;
-    default:
-      assert(!"Should not get here"); //!OCLINT accepted idiom
-      break;
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return Sprite::empty;
+  assert(move == PlayerMove::right2);
+  return has_sword ? Sprite::player_walk_right_sword2 : Sprite::player_walk_right2;
 }
 
 
@@ -272,14 +260,10 @@ ribi::maziak::Sprite ribi::maziak::GetSpritePlayerUp(
       ? Sprite::player_look_up_sword : Sprite::player_look_up;
     case PlayerMove::up1:  return has_sword
       ? Sprite::player_walk_up_sword1 : Sprite::player_walk_up1;
-    case PlayerMove::up2:  return has_sword
-      ? Sprite::player_walk_up_sword2 : Sprite::player_walk_up2;
-    default:
-      assert(!"Should not get here"); //!OCLINT accepted idiom
-      break;
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return Sprite::empty;
+  assert(move == PlayerMove::up2);
+  return has_sword ? Sprite::player_walk_up_sword2 : Sprite::player_walk_up2;
 }
 
 
@@ -301,13 +285,10 @@ ribi::maziak::Sprite ribi::maziak::GetSpritePlayerFighting( //!OCLINT cannot low
     case  9: return has_sword ? Sprite::fight_won1 : Sprite::fight_lost1;
     case 10: return has_sword ? Sprite::fight_won2 : Sprite::fight_lost2;
     case 11: return has_sword ? Sprite::fight_won1 : Sprite::fight_lost1;
-    case 12: return has_sword ? Sprite::fight_won2 : Sprite::fight_lost2;
-    case  0: break;
-    case 13: break;
     default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return Sprite::empty;
+  assert(fighting_frame == 12);
+  return has_sword ? Sprite::fight_won2 : Sprite::fight_lost2;
 }
 
 std::vector<ribi::maziak::Sprite>
@@ -365,9 +346,12 @@ void ribi::maziak::Game::RespondToCurrentSquare()
 
   const auto c = GetPlayer().GetCoordinat();
   assert(m_maze.CanGet(c));
+  assert(m_maze.Get(c) != MazeSquare::wall);
   switch (m_maze.Get(c)) //Common encounters first
   {
     case MazeSquare::empty:
+    case MazeSquare::start:
+    case MazeSquare::wall: //The player cannot walk into a wall
       break;
     case MazeSquare::prisoner:
       m_maze.Set(c, MazeSquare::empty);
@@ -381,16 +365,11 @@ void ribi::maziak::Game::RespondToCurrentSquare()
       m_player.StartFighting();
       m_maze.Set(c, MazeSquare::empty); //Remove the enemy
       break;
-    case MazeSquare::start:
-      break;
     case MazeSquare::exit:
     {
       m_state = GameState::has_won;
       break;
     }
-    case MazeSquare::wall:
-      assert(!"Should not get here"); //!OCLINT accepted idiom
-      break;
   }
 }
 

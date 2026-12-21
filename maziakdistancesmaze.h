@@ -24,13 +24,6 @@ namespace maziak {
 class DistancesMaze
 {
 public:
-  DistancesMaze();
-
-  DistancesMaze(
-    const IntMaze& maze,
-    const Coordinat target
-  );
-
   DistancesMaze(
     const Maze& maze,
     const Coordinat goal
@@ -44,11 +37,6 @@ private:
   std::vector<std::vector<int>> m_distances;
 
 };
-
-std::vector<std::vector<int>> CalculateDistances(
-  const IntMaze& maze,
-  const Coordinat c
-) noexcept;
 
 std::vector<std::vector<int>> CalculateDistances(
   const Maze& maze,

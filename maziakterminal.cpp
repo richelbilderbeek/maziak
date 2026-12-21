@@ -22,14 +22,17 @@ ribi::maziak::Terminal ribi::maziak::create_test_terminal1()
 
 void ribi::maziak::Terminal::Execute()
 {
-  while (1)
+  while (m_game.GetState() == GameState::playing)
   {
     std::cout << *this << '\n';
     std::cout << '\n';
-    m_game.PressKeys(RequestKeys());
+    const std::set<Key> keys{RequestKeys()};
+    if (keys.count(Key::quit)) return;
+    m_game.PressKeys(keys);
     m_game.RespondToCurrentSquare();
     Tick();
   }
+  std::cout << *this << '\n';
 }
 
 ribi::maziak::Coordinat ribi::maziak::get_player_coordinat(const Terminal& t)
@@ -43,7 +46,8 @@ std::set<ribi::maziak::Key> ribi::maziak::Terminal::RequestKeys()
   while (keys.empty())
   {
     std::string s;
-    std::getline(std::cin,s);
+    //At the end of the input, quit
+    if (!std::getline(std::cin,s)) return { Key::quit };
 
     if (s == "")
     {

@@ -72,9 +72,6 @@ std::vector<std::vector<MazeSquare>> CreatePopulatedMaze(
   const int rng_seed
 );
 
-///Collect all dead ends
-std::vector<Coordinat> CollectDeadEnds(const Maze& maze) noexcept;
-
 /// Minimal complete maze
 /*
     0123456789012345678
@@ -98,7 +95,6 @@ std::vector<Coordinat> CollectDeadEnds(const Maze& maze) noexcept;
 */
 Maze CreateTestMaze1() noexcept;
 
-
 ///Convert walls and roads, zeroes and ones to MazeSquares
 std::vector<std::vector<MazeSquare>> ConvertMaze(
   const IntMaze& int_maze
@@ -115,12 +111,8 @@ Coordinat FindFirst(const Maze& m, const MazeSquare s);
 Coordinat FindExit(const Maze& m);
 Coordinat FindStart(const Maze& m);
 
-
 int get_n_cols(const Maze& m) noexcept;
 int get_n_rows(const Maze& m) noexcept;
-
-std::string to_str(const Maze& m) noexcept;
-std::string to_str(const std::vector<std::vector<MazeSquare>>& m) noexcept;
 
 bool operator==(const Maze& lhs, const Maze& rhs) noexcept;
 
@@ -130,6 +122,5 @@ std::ostream& operator<<(std::ostream& os, const std::vector<MazeSquare>& m) noe
 
 } //~namespace maziak
 } //~namespace ribi
-
 
 #endif // MAZIAKMAZE_H

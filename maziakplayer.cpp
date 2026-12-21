@@ -31,8 +31,6 @@ ribi::maziak::GameState ribi::maziak::Player::AnimateFighting() noexcept
   return GameState::playing;
 }
 
-int ribi::maziak::get_col(const Player& p) noexcept { return get_col(p.GetCoordinat()); }
-int ribi::maziak::get_row(const Player& p) noexcept { return get_row(p.GetCoordinat()); }
 int ribi::maziak::get_x(const Player& p) noexcept { return get_x(p.GetCoordinat()); }
 int ribi::maziak::get_y(const Player& p) noexcept { return get_y(p.GetCoordinat()); }
 

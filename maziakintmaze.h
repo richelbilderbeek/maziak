@@ -48,11 +48,6 @@ std::vector<Coordinat> CollectDeadEnds(const IntMaze& maze) noexcept;
 ///Count the occurance of i in the IntMaze
 int Count(const int i, const IntMaze& m);
 
-DistancesMaze CreateDistancesMaze(
-  const IntMaze& m,
-  const Coordinat target
-);
-
 IntMaze CreateIntMaze(
   const int n_cols,
   const int n_rows,

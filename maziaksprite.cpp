@@ -50,10 +50,10 @@ char ribi::maziak::to_char(const ribi::maziak::Sprite sprite) noexcept //!OCLINT
     case Sprite::prisoner1: return ':';
     case Sprite::prisoner2: return ';';
     case Sprite::sword: return '+';
-    case Sprite::exit: return '!';
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return '\0';
+  assert(sprite == Sprite::exit);
+  return '!';
 }
 
 std::string ribi::maziak::to_str(const Sprite sprite) noexcept //!OCLINT cannot lower cyclomatic complexity without impairing readability
@@ -103,10 +103,10 @@ std::string ribi::maziak::to_str(const Sprite sprite) noexcept //!OCLINT cannot 
     case Sprite::prisoner1: return "prisoner1";
     case Sprite::prisoner2: return "prisoner2";
     case Sprite::sword: return "sword";
-    case Sprite::exit: return "exit";
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return "";
+  assert(sprite == Sprite::exit);
+  return "exit";
 }
 
 char ribi::maziak::to_char(const std::vector<Sprite>& s) noexcept

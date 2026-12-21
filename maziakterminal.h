@@ -15,7 +15,7 @@ struct Terminal
   Terminal(const Game& game);
 
   ///Start the game in a terminal, until the game is over or quit
-  [[noreturn]] void Execute();
+  void Execute();
 
   bool GetDoShowSolution() { --m_do_show_solution_cnt; return m_do_show_solution_cnt > 0; }
 

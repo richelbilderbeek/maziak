@@ -74,8 +74,6 @@ std::vector<ribi::maziak::Coordinat> ribi::maziak::CollectDeadEnds(
   return dead_ends;
 }
 
-
-
 int ribi::maziak::Count(const int i, const IntMaze& m)
 {
   return Count(i, m.Get());
@@ -98,14 +96,6 @@ int ribi::maziak::IntMaze::Get(const Coordinat c) const noexcept
   const auto x = get_x(c);
   const auto y = get_y(c);
   return m_int_grid[y][x];
-}
-
-ribi::maziak::DistancesMaze ribi::maziak::CreateDistancesMaze(
-  const IntMaze& m,
-  const Coordinat target
-  )
-{
-  return DistancesMaze{m,target};
 }
 
 int ribi::maziak::get_n_cols(const IntMaze& m) noexcept
@@ -142,5 +132,4 @@ std::ostream& ribi::maziak::operator<<(
   */
   return os;
 }
-
 

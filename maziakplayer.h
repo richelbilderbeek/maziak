@@ -57,8 +57,6 @@ private:
   friend std::ostream& operator<<(std::ostream& os, const Player& p) noexcept;
 };
 
-int get_col(const Player& p) noexcept;
-int get_row(const Player& p) noexcept;
 int get_x(const Player& p) noexcept;
 int get_y(const Player& p) noexcept;
 

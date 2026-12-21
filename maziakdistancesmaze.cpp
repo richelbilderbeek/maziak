@@ -9,21 +9,6 @@
 #include "maziakintmaze.h"
 #include "maziakmaze.h"
 
-ribi::maziak::DistancesMaze::DistancesMaze()
-  : m_distances{}
-{
-
-}
-
-ribi::maziak::DistancesMaze::DistancesMaze(
-  const IntMaze& maze,
-  const Coordinat c
-)
-  : m_distances(CalculateDistances(maze,c))
-{
-
-}
-
 ribi::maziak::DistancesMaze::DistancesMaze(
   const Maze& maze,
   const Coordinat c
@@ -31,54 +16,6 @@ ribi::maziak::DistancesMaze::DistancesMaze(
   : m_distances(CalculateDistances(maze, c))
 {
 
-}
-
-std::vector<std::vector<int>> ribi::maziak::CalculateDistances(
-  const IntMaze& maze,
-  const Coordinat c
-  ) noexcept
-{
-  assert(maze.Get(c) == 0); //Assume starting point is no wall
-
-  const int n_rows = get_n_rows(maze);
-  const int n_cols = get_n_cols(maze);
-  const int area = n_rows * n_cols;
-  const int maxDistance = area;
-  std::vector<std::vector<int>> distances(n_rows, std::vector<int>(n_cols, maxDistance));
-  {
-    //Calculate the distances
-    int distance = 0;
-    const auto x = get_x(c);
-    const auto y = get_y(c);
-    distances[y][x] = 0; //Set final point
-    std::vector<Coordinat> found = { {x,y} };
-
-    while(!found.empty())
-    {
-      ++distance;
-      std::vector<Coordinat> newFound;
-
-      for (const auto& p: found)
-      {
-        const auto adjacent = get_adjacent_4(p);
-        for (const auto& d: adjacent)
-        {
-          //No wall and
-          //not already in solution
-          if (maze.CanGet(d)
-            && maze.Get(d) == 0
-            && distances[get_y(d)][get_x(d)] == maxDistance)
-
-          {
-            distances[get_y(d)][get_x(d)] = distance;
-            newFound.push_back(d);
-          }
-        }
-      }
-      found = newFound;
-    }
-  }
-  return distances;
 }
 
 std::vector<std::vector<int>> ribi::maziak::CalculateDistances(

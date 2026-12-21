@@ -10,10 +10,10 @@ std::string ribi::maziak::to_str(const PlayerDirection d) noexcept
     case PlayerDirection::pdDown: return "down";
     case PlayerDirection::pdLeft: return "left";
     case PlayerDirection::pdRight: return "right";
-    case PlayerDirection::pdUp: return "up";
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return "";
+  assert(d == PlayerDirection::pdUp);
+  return "up";
 }
 
 std::ostream& ribi::maziak::operator<<(

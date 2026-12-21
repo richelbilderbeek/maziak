@@ -108,8 +108,6 @@ bool ribi::maziak::Maze::CanMoveTo(
   return true;
 }
 
-
-
 std::vector<std::vector<ribi::maziak::MazeSquare>> ribi::maziak::ConvertMaze(
   const IntMaze& int_maze
 ) noexcept
@@ -160,7 +158,6 @@ std::vector<std::vector<ribi::maziak::MazeSquare>> ribi::maziak::CreatePopulated
   std::vector<std::vector<MazeSquare>> maze {
     ConvertMaze(int_maze)
   };
-
 
   std::vector<Coordinat> dead_ends = CollectDeadEnds(int_maze);
   std::shuffle(std::begin(dead_ends), std::end(dead_ends), rng_engine);
@@ -213,7 +210,6 @@ std::vector<std::vector<ribi::maziak::MazeSquare>> ribi::maziak::CreatePopulated
     maze[y][x] = MazeSquare::exit;
   }
 
-
   std::vector<Coordinat >::const_iterator deadEndIterator = dead_ends.begin() + 2;
 
   {
@@ -249,37 +245,6 @@ std::vector<std::vector<ribi::maziak::MazeSquare>> ribi::maziak::CreatePopulated
     }
   }
   return maze;
-}
-
-std::vector<ribi::maziak::Coordinat> ribi::maziak::CollectDeadEnds(
-  const Maze& m) noexcept
-{
-  const auto n_cols = get_n_cols(m);
-  const auto n_rows = get_n_rows(m);
-
-  std::vector<Coordinat> dead_ends;
-
-  for (int y=1; y!=n_rows-1; ++y)
-  {
-    for (int x=1; x!=n_cols-1; ++x)
-    {
-      const Coordinat here{x,y};
-      if (m.Get(here) == MazeSquare::wall) continue;
-      //if (m[y][x] != 0) continue; //Continue if here is a wall
-      const auto adjacent = get_adjacent_4(here);
-      const auto n = std::count_if(
-        std::begin(adjacent), std::end(adjacent),
-        [m](const Coordinat c)
-        {
-          return m.Get(c) == MazeSquare::wall;
-        }
-      );
-      assert(n != 4);
-      if (n == 3) dead_ends.push_back( { x,y } );
-
-    }
-  }
-  return dead_ends;
 }
 
 ribi::maziak::Maze ribi::maziak::CreateTestMaze1() noexcept
@@ -356,20 +321,6 @@ std::ostream& ribi::maziak::operator<<(
 {
   os << "Maze:\n" << m.m_maze;
   return os;
-}
-
-std::string ribi::maziak::to_str(const Maze& m) noexcept
-{
-  std::stringstream s;
-  s << m;
-  return s.str();
-}
-
-std::string ribi::maziak::to_str(const std::vector<std::vector<MazeSquare>>& m) noexcept
-{
-  std::stringstream s;
-  s << m;
-  return s.str();
 }
 
 bool ribi::maziak::operator==(const Maze& lhs, const Maze& rhs) noexcept

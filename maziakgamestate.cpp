@@ -10,10 +10,10 @@ std::string ribi::maziak::to_str(const GameState g) noexcept
   {
     case GameState::playing: return "playing";
     case GameState::has_won: return "has_won";
-    case GameState::game_over: return "game_over";
+    default: break;
   }
-  assert(!"Should not get here"); //!OCLINT accepted idiom
-  return "";
+  assert(g == GameState::game_over);
+  return "game_over";
 }
 
 std::ostream& ribi::maziak::operator<<(
