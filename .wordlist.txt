@@ -97,3 +97,6 @@ yml
 Ångström
 Mazogs
 ZX
+Devlog
+devlog
+itchio
