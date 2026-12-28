@@ -36,3 +36,4 @@ Makefile.*
 debug/
 MaziakDesktop
 build/
+itch_build
