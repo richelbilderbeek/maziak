@@ -100,3 +100,9 @@ ZX
 Devlog
 devlog
 itchio
+GPL
+GoatCounter
+SFML
+blocky
+maziak
+richelbilderbeek
