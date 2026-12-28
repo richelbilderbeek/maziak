@@ -37,6 +37,7 @@ such as the code, a test or a page of this website.
 | R3.6 | The start, exit, swords, prisoners and enemies are placed at dead ends | Done | [1](https://github.com/richelbilderbeek/maziak/blob/6d398c65b1dd81945d070cc48921ee67c6387f6e/maziakmaze.cpp#L162) |
 | R3.7 | The start is not too close to the exit: the distance between these, in a straight line, is more than 40% of the height of the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/6d398c65b1dd81945d070cc48921ee67c6387f6e/maziakmaze.cpp#L182) |
 | R3.8 | Of the dead ends without the start and exit, one third has a sword, one tenth has a prisoner and one quarter has an enemy, rounded down | Done | [1](https://github.com/richelbilderbeek/maziak/blob/6d398c65b1dd81945d070cc48921ee67c6387f6e/maziakmaze.cpp#L167) |
+| R3.9 | Each game has a new maze, also when playing the same difficulty again | To do | The menu always uses the same random seed, so each difficulty always has the same maze: [1](https://github.com/richelbilderbeek/maziak/blob/6d398c65b1dd81945d070cc48921ee67c6387f6e/qtmain.cpp#L32), [2](https://github.com/richelbilderbeek/maziak/blob/6d398c65b1dd81945d070cc48921ee67c6387f6e/qtmaziakmenudialog.cpp#L289) |
 
 ## R4. Player
 
