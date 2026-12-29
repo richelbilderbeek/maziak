@@ -41,3 +41,5 @@
 ![Maziak menu, version 1.1](screenshots/GameMaziakMenu_1_1.png)
 
 ![Maziak menu, version 1.0](screenshots/GameMaziakMenu_1_0.png)
+
+![Maziak website, since version 3.5](screenshots/Website_3_5.png)
