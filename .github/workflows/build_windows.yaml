@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           curl -fsSL -o sfml.zip https://www.sfml-dev.org/files/SFML-2.6.1-windows-gcc-13.1.0-mingw-64-bit.zip
-          unzip -q sfml.zip
+          7z x sfml.zip > /dev/null
 
       - name: Build
         shell: cmd
