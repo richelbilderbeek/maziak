@@ -14,8 +14,13 @@ BOOST_AUTO_TEST_CASE(maziak_SolutionMaze_size)
 
 BOOST_AUTO_TEST_CASE(terminal_TogglePrisoners_must_animate)
 {
-  #ifdef FIX_ISSUE_20
   Terminal t{create_test_terminal1()};
+  //Put the player next to a prisoner, as only a part of the maze is visible
+  const Coordinat c{FindFirst(t.GetGame(), MazeSquare::prisoner)};
+  for (const Coordinat& n: { get_above(c), get_below(c), get_left(c), get_right(c) })
+  {
+    if (t.GetGame().GetMaze().Get(n) != MazeSquare::wall) t.GetGame().SetPlayerPosition(n);
+  }
   const auto before = to_str(t);
   t.TogglePrisoners();
   const auto after = to_str(t);
@@ -24,7 +29,6 @@ BOOST_AUTO_TEST_CASE(terminal_TogglePrisoners_must_animate)
   const auto before_again = to_str(t);
   BOOST_CHECK_NE(before_again, after);
   BOOST_CHECK_EQUAL(before_again, before);
-  #endif // FIX_ISSUE_20
 }
 
 BOOST_AUTO_TEST_CASE(terminal_stepping_on_prisoner_must_reveal_solution)

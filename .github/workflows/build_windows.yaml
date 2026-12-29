@@ -5,6 +5,7 @@ name: Build on Windows
 on:
   push:
   pull_request:
+  workflow_call:
 
 jobs:
   build_windows:
@@ -21,11 +22,17 @@ jobs:
           tools: 'tools_mingw1310'
           cache: true
 
+      - name: Cache SFML
+        uses: actions/cache@v4
+        with:
+          path: sfml.zip
+          key: SFML-2.6.1-windows-gcc-13.1.0-mingw-64-bit
+
       # The SFML version must be built with the same version of GCC, which is 13.1.0
       - name: Install SFML
         shell: bash
         run: |
-          curl -fsSL -o sfml.zip https://www.sfml-dev.org/files/SFML-2.6.1-windows-gcc-13.1.0-mingw-64-bit.zip
+          [ -f sfml.zip ] || curl -fsSL --retry 8 --retry-delay 15 --retry-all-errors -o sfml.zip https://www.sfml-dev.org/files/SFML-2.6.1-windows-gcc-13.1.0-mingw-64-bit.zip
           7z x sfml.zip > /dev/null
 
       - name: Build

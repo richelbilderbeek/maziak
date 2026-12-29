@@ -22,7 +22,7 @@ such as the code, a test or a page of this website.
 | R2.1 | Maziak is a simple retro maze game, that is a port of the MSX and Sinclair ZX Spectrum game Maziak/Maziacs/Mazogs | Done | [1](README.md), [2](history.md) |
 | R2.2 | The goal of the player is to find the exit of the maze | Done | [1](history.md), [2](pics/InstructionScreen.png) |
 | R2.3 | The player wins the game when reaching the exit | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L111), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame.cpp#L372) |
-| R2.4 | The game is over when the player fights an enemy without having a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L80), [2](pics/InstructionScreen.png) |
+| R2.4 | The game is over when the player fights an enemy without having a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L84), [2](pics/InstructionScreen.png) |
 | R2.5 | Nothing happens anymore in the maze after the game is won or over | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L106), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L117) |
 
 ## R3. Maze
@@ -65,19 +65,19 @@ such as the code, a test or a page of this website.
 | R6.1 | Enemies near the player walk towards the player, over empty squares. All other enemies stand still | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakmaze.h#L24), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakmaze.cpp#L24) |
 | R6.2 | Enemies are animated | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame_test.cpp#L147), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziaksession_test.cpp#L39) |
 | R6.3 | A fight starts when the player walks onto an enemy, after which the enemy is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame.cpp#L369) |
-| R6.4 | A player that has a sword wins the fight and the game continues | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L67), [2](pics/InstructionScreen.png) |
-| R6.5 | A fight is animated, differently for a player with and without a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L54), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L83) |
+| R6.4 | A player that has a sword wins the fight and the game continues | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L71), [2](pics/InstructionScreen.png) |
+| R6.5 | A fight is animated, differently for a player with and without a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L58), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L83) |
 | R6.6 | The player cannot walk during a fight | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplayer.cpp#L127), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L98) |
 
 ## R7. Prisoners
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R7.1 | A prisoner shows the way to the exit when the player walks onto it, after which the prisoner is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L30), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame.cpp#L357) |
+| R7.1 | A prisoner shows the way to the exit when the player walks onto it, after which the prisoner is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L34), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame.cpp#L357) |
 | R7.2 | The way to the exit is shown temporarily: 5 seconds for the desktop and browser version and 20 turns for the console version | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziaksession_test.cpp#L13), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/sfmlmaziakapp_test.cpp#L174), [3](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/qtmaziakdisplay_test.cpp#L31), [4](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L267) |
 | R7.3 | The way to the exit starts at the square where the player freed the prisoner | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame.cpp#L48), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame.h#L106) |
 | R7.4 | While the way to the exit is shown, the player cannot walk onto another prisoner. After that, the player can | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakplay_test.cpp#L73), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziaksession_test.cpp#L25) |
-| R7.5 | Prisoners are animated, at another pace than the enemies ([issue #14](https://github.com/richelbilderbeek/maziak/issues/14), [issue #20](https://github.com/richelbilderbeek/maziak/issues/20)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziaksession_test.cpp#L39), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame_test.cpp#L123) |
+| R7.5 | Prisoners are animated, at another pace than the enemies ([issue #14](https://github.com/richelbilderbeek/maziak/issues/14), [issue #20](https://github.com/richelbilderbeek/maziak/issues/20)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziaksession_test.cpp#L39), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakgame_test.cpp#L123), [3](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/maziakterminal_test.cpp#L15) |
 
 ## R8. Difficulty
 
@@ -158,6 +158,7 @@ such as the code, a test or a page of this website.
 | R15.2 | The game can be played in a web browser | Done | [1](play.md), [2](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/.github/workflows/build_wasm.yaml) |
 | R15.3 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/maziak) | Done | [1](devlog.md) |
 | R15.4 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/maziak/blob/d9282e77082e5b96cb1f3c1bc0d01639fbc6f10f/.github/workflows/release_itch.yaml), [2](devlog.md) |
+| R15.5 | A new release is created when a version tag is pushed, with the desktop version for Linux and Windows and the browser version. A CI script checks that the game has the same version as the tag | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/.github/workflows/release.yaml), [2](https://github.com/richelbilderbeek/maziak/releases) |
 
 ## R16. Continuous integration
 

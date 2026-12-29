@@ -5,6 +5,7 @@ name: Build on Linux
 on:
   push:
   pull_request:
+  workflow_call:
 
 jobs:
   build_linux:
@@ -16,7 +17,7 @@ jobs:
       - name: Install SFML and Qt
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev libgl-dev libboost-dev libsfml-dev
+          sudo apt-get install -y qt6-base-dev libgl-dev libboost-dev libsfml-dev patchelf
 
       - name: Build the desktop version
         run: |
@@ -24,6 +25,24 @@ jobs:
           cd build_sfml
           qmake6 ../MaziakDesktopSfml.pro
           make -j4
+
+      # The SFML libraries are put in the folder 'lib', next to the executable
+      - name: Collect the executable and the files it needs
+        run: |
+          mkdir -p maziak/docs maziak/lib
+          cp build_sfml/MaziakDesktopSfml LICENSE maziak/
+          cp -r docs/pics maziak/docs/
+          cp -r fonts maziak/
+          cp -L /usr/lib/x86_64-linux-gnu/libsfml-{graphics,window,system}.so.2.6 maziak/lib/
+          patchelf --set-rpath '$ORIGIN/lib' maziak/MaziakDesktopSfml
+          patchelf --set-rpath '$ORIGIN' maziak/lib/*
+          ldd maziak/MaziakDesktopSfml | grep sfml
+          tar -czf maziak_linux.tar.gz maziak
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maziak_linux
+          path: maziak_linux.tar.gz
 
       - name: Build the Qt version
         run: |

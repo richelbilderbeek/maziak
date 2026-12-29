@@ -1,0 +1,63 @@
+# Create a release when a version tag, such as 'v3.3', is pushed,
+# with the desktop version of the game for Linux and Windows,
+# and the version for web browsers
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  check_version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check that the game has the same version as the tag
+        run: |
+          grep "return \"${GITHUB_REF_NAME#v}\";" maziakmenudialog.cpp
+
+  build_linux:
+    needs: check_version
+    uses: ./.github/workflows/build_linux.yaml
+
+  build_windows:
+    needs: check_version
+    uses: ./.github/workflows/build_windows.yaml
+
+  build_wasm:
+    needs: check_version
+    uses: ./.github/workflows/build_wasm.yaml
+
+  release:
+    needs: [build_linux, build_windows, build_wasm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Collect the files of the release
+        run: |
+          mkdir release
+          cp artifacts/maziak_linux/maziak_linux.tar.gz release/
+          mv artifacts/maziak_windows maziak
+          zip -qr release/maziak_windows.zip maziak
+          mv artifacts/maziak_wasm maziak_web
+          zip -qr release/maziak_web.zip maziak_web
+          ls -l release
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file "docs/release_notes/$GITHUB_REF_NAME.md"
