@@ -77,7 +77,7 @@ std::string ribi::maziak::MenuDialog::GetHelp() const noexcept
 
 std::string ribi::maziak::MenuDialog::GetVersion() const noexcept
 {
-  return "3.3";
+  return "3.4";
 }
 
 std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noexcept
@@ -94,5 +94,6 @@ std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noe
     "2015-12-11: version 3.1: Minor update",
     "2017-03-12: version 3.2: Added tests, simplified code",
     "2026-12-29: version 3.3: Desktop version uses SFML. Each game has a new maze. Prisoners show the way temporarily. Added a treasure chest",
+    "2026-12-29: version 3.4: Enemies walk at most one square at a time, in all directions"
   };
 }
