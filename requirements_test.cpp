@@ -869,10 +869,10 @@ BOOST_AUTO_TEST_CASE(requirements_code_location)
   BOOST_CHECK(FileContains("zensical.toml", "repo_url = \"https://github.com/richelbilderbeek/maziak\""));
 }
 
-/// Tests R14.2: Written in C++17
+/// Tests R14.2: Written in a modern version of C++
 BOOST_AUTO_TEST_CASE(requirements_language)
 {
-  BOOST_CHECK_EQUAL(__cplusplus, 201703L);
+  BOOST_CHECK(__cplusplus >= 202002L); //C++20
 }
 
 /// Tests R14.3: The game logic is separate from the user interface
@@ -887,11 +887,11 @@ BOOST_AUTO_TEST_CASE(requirements_logic_is_separate)
   }
 }
 
-/// Tests R14.4: The desktop version uses SFML 2, the browser version uses Qt 6
+/// Tests R14.4: The desktop version uses a modern version of SFML, the browser version a modern version of Qt
 BOOST_AUTO_TEST_CASE(requirements_libraries)
 {
   BOOST_CHECK(FileContains("MaziakDesktopSfml.pro", "-lsfml-graphics"));
-  BOOST_CHECK(FileContains(".github/workflows/build_windows.yaml", "SFML-2."));
+  BOOST_CHECK(FileContains("scripts/install_sfml.sh", "version=3."));
   BOOST_CHECK(FileContains(".github/workflows/build_wasm.yaml", "MaziakDesktopQt.pro"));
   BOOST_CHECK(FileContains(".github/workflows/build_wasm.yaml", "version: '6."));
 }
@@ -1076,4 +1076,40 @@ BOOST_AUTO_TEST_CASE(requirements_website_theme)
     BOOST_CHECK_MESSAGE(fs::exists(GetRepositoryFolder() / "docs" / p), p);
     BOOST_CHECK_MESSAGE(FileContains("Maziak.qrc", p), p); //It is an in-game picture
   }
+}
+
+/// Tests R17.8: The website must have a logo, that is the main character
+BOOST_AUTO_TEST_CASE(requirements_website_logo)
+{
+  BOOST_CHECK(FileContains("zensical.toml", "logo = \"pics/Logo.png\""));
+  BOOST_CHECK(fs::exists(GetRepositoryFolder() / "docs" / "pics" / "Logo.png"));
+}
+
+/// Tests R17.9: The screenshots, except for the historic ones, are of the current version of the game
+BOOST_AUTO_TEST_CASE(requirements_screenshots_are_current)
+{
+  //If this fails, run 'scripts/create_screenshots.sh' and use the new screenshots
+  std::string version{MenuDialog().GetVersion()};
+  std::replace(version.begin(), version.end(), '.', '_');
+  const std::regex screenshot(R"(screenshots/([A-Za-z0-9_]*)\.png)");
+  int n_screenshots{0};
+  for (const auto& file: fs::directory_iterator(GetRepositoryFolder() / "docs"))
+  {
+    const std::string filename{file.path().filename().string()};
+    if (file.path().extension() != ".md" || filename == "screenshots.md") continue;
+    const std::string text{Read("docs/" + filename)};
+    for (std::sregex_iterator i(text.begin(), text.end(), screenshot); i != std::sregex_iterator(); ++i)
+    {
+      const std::string name{(*i)[1]};
+      const bool is_current{
+        name.size() > version.size() && name.substr(name.size() - version.size()) == version
+      };
+      BOOST_CHECK_MESSAGE(is_current, filename + ": " + name);
+      BOOST_CHECK_MESSAGE(fs::exists(GetRepositoryFolder() / "docs" / (*i)[0].str()), name);
+      ++n_screenshots;
+    }
+    //These are old screenshots
+    BOOST_CHECK(!Contains(text, "pics/Game.png") && !Contains(text, "pics/Menu.png"));
+  }
+  BOOST_CHECK(n_screenshots > 0);
 }

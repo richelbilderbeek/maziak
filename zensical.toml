@@ -28,8 +28,8 @@ nav = [
 variant = "classic"
 palette.primary = "black"
 
-favicon = "pics/Sword.png"
-logo = "pics/Sword.png"
+favicon = "pics/Logo.png"
+logo = "pics/Logo.png"
 
 # https://zensical.org/docs/setup/language/
 language = "en"

@@ -22,23 +22,23 @@ jobs:
           tools: 'tools_mingw1310'
           cache: true
 
+      # SFML is built with the same compiler as the game
       - name: Cache SFML
+        id: cache_sfml
         uses: actions/cache@v4
         with:
-          path: sfml.zip
-          key: SFML-2.6.1-windows-gcc-13.1.0-mingw-64-bit
+          path: sfml
+          key: sfml-${{ runner.os }}-mingw1310-${{ hashFiles('scripts/install_sfml.sh') }}
 
-      # The SFML version must be built with the same version of GCC, which is 13.1.0
       - name: Install SFML
+        if: steps.cache_sfml.outputs.cache-hit != 'true'
         shell: bash
-        run: |
-          [ -f sfml.zip ] || curl -fsSL --retry 8 --retry-delay 15 --retry-all-errors -o sfml.zip https://www.sfml-dev.org/files/SFML-2.6.1-windows-gcc-13.1.0-mingw-64-bit.zip
-          7z x sfml.zip > /dev/null
+        run: ./scripts/install_sfml.sh "$PWD/sfml"
 
       - name: Build
         shell: cmd
         run: |
-          set SFML_DIR=%CD%\SFML-2.6.1
+          set SFML_DIR=%CD%\sfml
           mkdir build
           cd build
           qmake ..\MaziakDesktopSfml.pro
@@ -51,7 +51,7 @@ jobs:
           cp build/release/MaziakDesktopSfml.exe LICENSE maziak/
           cp -r docs/pics docs/music maziak/docs/
           cp -r fonts maziak/
-          cp SFML-2.6.1/bin/sfml-{audio,graphics,window,system}-2.dll SFML-2.6.1/bin/openal32.dll maziak/
+          cp sfml/bin/sfml-{audio,graphics,window,system}-3.dll maziak/
           mingw_folder=$(dirname "$(which g++)")
           cp "$mingw_folder"/{libgcc_s_seh-1,libstdc++-6,libwinpthread-1}.dll maziak/
           ls -R maziak | head -20

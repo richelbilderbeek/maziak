@@ -7,7 +7,7 @@
 #
 #   ./scripts/measure_coverage.sh
 #
-# Needs: qmake6, SFML 2, Boost, gcovr, xvfb and xdotool
+# Needs: qmake6, SFML 3 (see scripts/install_sfml.sh), Boost, gcovr, xvfb and xdotool
 #
 set -euo pipefail
 
@@ -20,8 +20,8 @@ root_folder=$PWD
 build_folder=$root_folder/build/coverage
 rm -rf "$build_folder"
 
-# There is no sound card needed: the music is played by a silent one
-export ALSOFT_DRIVERS=null
+# There is no sound card needed: a silent one is used
+export ALSA_CONFIG_PATH=$root_folder/scripts/silent_sound_card.conf
 
 # There is no screen needed: everything is shown on a virtual one
 if [ -z "${MAZIAK_HAS_VIRTUAL_SCREEN:-}" ]; then

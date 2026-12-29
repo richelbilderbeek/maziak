@@ -16,11 +16,25 @@ jobs:
       - name: Install Qt and other dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev libboost-all-dev libsfml-dev xvfb xdotool
+          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev libboost-all-dev xvfb xdotool libx11-dev libxrandr-dev libxi-dev libxcursor-dev libudev-dev
+
+      - name: Cache SFML
+        id: cache_sfml
+        uses: actions/cache@v4
+        with:
+          path: sfml
+          key: sfml-${{ runner.os }}-ubuntu-24.04-${{ hashFiles('scripts/install_sfml.sh') }}
+
+      - name: Install SFML
+        if: steps.cache_sfml.outputs.cache-hit != 'true'
+        shell: bash
+        run: ./scripts/install_sfml.sh "$PWD/sfml"
 
       # Builds all programs, runs these and all tests.
       # This includes the tests of the requirements
       - name: Measure code coverage, fail if below 100%
+        env:
+          SFML_DIR: ${{ github.workspace }}/sfml
         run: |
           pip install gcovr
           mkdir screenshots

@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cmath>
 #include <filesystem>
+#include <optional>
 #include <stdexcept>
 #include <vector>
 
@@ -29,7 +30,7 @@ ribi::maziak::SfmlApp::SfmlApp(
     m_textures{},
     m_window{}
 {
-  if (!m_font.loadFromFile(m_resources_folder + "/fonts/DejaVuSansMono.ttf"))
+  if (!m_font.openFromFile(m_resources_folder + "/fonts/DejaVuSansMono.ttf"))
   {
     throw std::runtime_error("Cannot load the font");
   }
@@ -92,13 +93,13 @@ void ribi::maziak::SfmlApp::DrawAbout()
   const sf::Vector2f size{GetMenuSize()};
   SetViewSize(size);
   DrawPicture("MaziakBackground", sf::FloatRect({0.0f, 0.0f}, size));
-  sf::Text text(MenuDialog().GetAbout(), m_font, 14);
+  sf::Text text(m_font, MenuDialog().GetAbout(), 14);
   text.setFillColor(sf::Color::Black);
   const sf::FloatRect bounds{text.getLocalBounds()};
-  text.setPosition(
-    std::round((size.x - bounds.width) / 2.0f),
-    std::round((size.y - bounds.height) / 2.0f)
-  );
+  text.setPosition({
+    std::round((size.x - bounds.size.x) / 2.0f),
+    std::round((size.y - bounds.size.y) / 2.0f)
+  });
   m_window.draw(text);
 }
 
@@ -113,12 +114,12 @@ void ribi::maziak::SfmlApp::DrawEnd(const std::string& text, const std::string& 
   const float text_width{text_size.x * text_scale};
   DrawPicture(
     text,
-    sf::FloatRect((size.x - text_width) / 2.0f, 100.0f, text_width, text_size.y * text_scale)
+    sf::FloatRect({(size.x - text_width) / 2.0f, 100.0f}, {text_width, text_size.y * text_scale})
   );
   const float picture_size{360.0f};
   DrawPicture(
     picture,
-    sf::FloatRect((size.x - picture_size) / 2.0f, 230.0f, picture_size, picture_size)
+    sf::FloatRect({(size.x - picture_size) / 2.0f, 230.0f}, {picture_size, picture_size})
   );
 }
 
@@ -146,7 +147,7 @@ void ribi::maziak::SfmlApp::DrawMaze()
         get_player_x(game) - (view_width / 2) + col,
         get_player_y(game) - (view_height / 2) + row
       );
-      const sf::FloatRect target(col, row, 1.0f, 1.0f);
+      const sf::FloatRect target(sf::Vector2f(col, row), {1.0f, 1.0f});
       //Some sprites are partially transparent
       DrawPicture("Empty", target);
       for (const Sprite sprite: game.GetSprites(
@@ -170,11 +171,11 @@ void ribi::maziak::SfmlApp::DrawMenu()
   const bool is_hard{m_difficulty == Difficulty::hard};
   DrawPicture(
     is_easy ? "PlayerWon1" : (is_medium ? "PlayerLookDown" : "PlayerScared"),
-    sf::FloatRect(35.0f, 9.0f, 150.0f, 150.0f)
+    sf::FloatRect({35.0f, 9.0f}, {150.0f, 150.0f})
   );
   DrawPicture(
     is_easy ? "Fight2" : (is_medium ? "Fight3" : "Fight4"),
-    sf::FloatRect(467.0f, 9.0f, 150.0f, 150.0f)
+    sf::FloatRect({467.0f, 9.0f}, {150.0f, 150.0f})
   );
   DrawPicture(is_easy ? "Easy_selected" : "Easy_not_selected", GetMenuItemRect(MenuItem::easy));
   DrawPicture(is_medium ? "Medium_selected" : "Medium_not_selected", GetMenuItemRect(MenuItem::medium));
@@ -189,11 +190,11 @@ void ribi::maziak::SfmlApp::DrawPicture(const std::string& name, const sf::Float
 {
   const sf::Texture& texture{GetTexture(name)};
   sf::Sprite sprite(texture);
-  sprite.setPosition(target.left, target.top);
-  sprite.setScale(
-    target.width / texture.getSize().x,
-    target.height / texture.getSize().y
-  );
+  sprite.setPosition(target.position);
+  sprite.setScale({
+    target.size.x / texture.getSize().x,
+    target.size.y / texture.getSize().y
+  });
   m_window.draw(sprite);
 }
 
@@ -202,8 +203,7 @@ void ribi::maziak::SfmlApp::Exec()
   Stopwatch stopwatch;
   while (m_window.isOpen())
   {
-    sf::Event event;
-    while (m_window.isOpen() && m_window.pollEvent(event)) HandleEvent(event);
+    while (const std::optional<sf::Event> event = m_window.pollEvent()) HandleEvent(*event);
     if (!m_window.isOpen()) return;
     //When the program has been paused, do not catch up
     const double secs{std::min(0.25, stopwatch.GetElapsedSecs())};
@@ -251,7 +251,7 @@ sf::FloatRect ribi::maziak::GetMenuItemRect(const MenuItem item)
   //There is some space between the difficulties and the other items
   const int index{static_cast<int>(item)};
   const int row{index < static_cast<int>(MenuItem::start) ? index : index + 1};
-  return sf::FloatRect(9.0f, 168.0f + (row * 62.0f), 634.0f, 56.0f);
+  return sf::FloatRect({9.0f, 168.0f + (row * 62.0f)}, {634.0f, 56.0f});
 }
 
 sf::Vector2f ribi::maziak::GetMenuSize() noexcept
@@ -273,48 +273,48 @@ const sf::Texture& ribi::maziak::SfmlApp::GetTexture(const std::string& name)
 
 void ribi::maziak::SfmlApp::HandleEvent(const sf::Event& event)
 {
-  switch (event.type)
+  if (event.is<sf::Event::Closed>())
   {
-    case sf::Event::Closed:
-      m_window.close();
-      break;
-    case sf::Event::LostFocus:
-      //The release of a key will not be noticed
-      m_keys.clear();
-      break;
-    case sf::Event::KeyPressed:
-      HandleKeyPressed(event.key.code);
-      break;
-    case sf::Event::KeyReleased:
-      switch (event.key.code)
-      {
-        case sf::Keyboard::Up: m_keys.erase(Key::up); break;
-        case sf::Keyboard::Right: m_keys.erase(Key::right); break;
-        case sf::Keyboard::Down: m_keys.erase(Key::down); break;
-        case sf::Keyboard::Left: m_keys.erase(Key::left); break;
-        default: break;
-      }
-      break;
-    case sf::Event::MouseButtonPressed:
-      if (m_screen == Screen::menu)
-      {
-        SetViewSize(GetMenuSize());
-        ClickMenu(m_window.mapPixelToCoords({event.mouseButton.x, event.mouseButton.y}));
-      }
-      else if (m_screen != Screen::maze)
-      {
-        //Any key or click closes the other screens
-        HandleKeyPressed(sf::Keyboard::Space);
-      }
-      break;
-    default:
-      break;
+    m_window.close();
+  }
+  else if (event.is<sf::Event::FocusLost>())
+  {
+    //The release of a key will not be noticed
+    m_keys.clear();
+  }
+  else if (const auto * const pressed = event.getIf<sf::Event::KeyPressed>())
+  {
+    HandleKeyPressed(pressed->code);
+  }
+  else if (const auto * const released = event.getIf<sf::Event::KeyReleased>())
+  {
+    switch (released->code)
+    {
+      case sf::Keyboard::Key::Up: m_keys.erase(Key::up); break;
+      case sf::Keyboard::Key::Right: m_keys.erase(Key::right); break;
+      case sf::Keyboard::Key::Down: m_keys.erase(Key::down); break;
+      case sf::Keyboard::Key::Left: m_keys.erase(Key::left); break;
+      default: break;
+    }
+  }
+  else if (const auto * const click = event.getIf<sf::Event::MouseButtonPressed>())
+  {
+    if (m_screen == Screen::menu)
+    {
+      SetViewSize(GetMenuSize());
+      ClickMenu(m_window.mapPixelToCoords(click->position));
+    }
+    else if (m_screen != Screen::maze)
+    {
+      //Any key or click closes the other screens
+      HandleKeyPressed(sf::Keyboard::Key::Space);
+    }
   }
 }
 
 void ribi::maziak::SfmlApp::HandleKeyPressed(const sf::Keyboard::Key key)
 {
-  if (key == sf::Keyboard::M && (m_screen == Screen::menu || m_screen == Screen::maze))
+  if (key == sf::Keyboard::Key::M && (m_screen == Screen::menu || m_screen == Screen::maze))
   {
     ToggleMusic();
     return;
@@ -338,11 +338,11 @@ void ribi::maziak::SfmlApp::HandleKeyPressed(const sf::Keyboard::Key key)
   }
   switch (key)
   {
-    case sf::Keyboard::Up: m_keys.insert(Key::up); break;
-    case sf::Keyboard::Right: m_keys.insert(Key::right); break;
-    case sf::Keyboard::Down: m_keys.insert(Key::down); break;
-    case sf::Keyboard::Left: m_keys.insert(Key::left); break;
-    case sf::Keyboard::Escape: SetScreen(Screen::menu); return;
+    case sf::Keyboard::Key::Up: m_keys.insert(Key::up); break;
+    case sf::Keyboard::Key::Right: m_keys.insert(Key::right); break;
+    case sf::Keyboard::Key::Down: m_keys.insert(Key::down); break;
+    case sf::Keyboard::Key::Left: m_keys.insert(Key::left); break;
+    case sf::Keyboard::Key::Escape: SetScreen(Screen::menu); return;
     default: return;
   }
   m_session->Respond(m_keys);
@@ -353,17 +353,17 @@ void ribi::maziak::SfmlApp::HandleMenuKey(const sf::Keyboard::Key key)
 {
   switch (key)
   {
-    case sf::Keyboard::Up:
+    case sf::Keyboard::Key::Up:
       SelectMenuItem(m_difficulty == Difficulty::hard ? MenuItem::medium : MenuItem::easy);
       break;
-    case sf::Keyboard::Down:
+    case sf::Keyboard::Key::Down:
       SelectMenuItem(m_difficulty == Difficulty::easy ? MenuItem::medium : MenuItem::hard);
       break;
-    case sf::Keyboard::S: SelectMenuItem(MenuItem::start); break;
-    case sf::Keyboard::I: SelectMenuItem(MenuItem::instructions); break;
-    case sf::Keyboard::A: SelectMenuItem(MenuItem::about); break;
-    case sf::Keyboard::Q:
-    case sf::Keyboard::Escape: SelectMenuItem(MenuItem::quit); break;
+    case sf::Keyboard::Key::S: SelectMenuItem(MenuItem::start); break;
+    case sf::Keyboard::Key::I: SelectMenuItem(MenuItem::instructions); break;
+    case sf::Keyboard::Key::A: SelectMenuItem(MenuItem::about); break;
+    case sf::Keyboard::Key::Q:
+    case sf::Keyboard::Key::Escape: SelectMenuItem(MenuItem::quit); break;
     default: break;
   }
 }
@@ -373,11 +373,11 @@ void ribi::maziak::SfmlApp::OpenWindow(const bool is_full_screen)
   m_is_full_screen = is_full_screen;
   if (is_full_screen)
   {
-    m_window.create(sf::VideoMode::getDesktopMode(), "Maziak", sf::Style::Fullscreen);
+    m_window.create(sf::VideoMode::getDesktopMode(), "Maziak", sf::State::Fullscreen);
   }
   else
   {
-    m_window.create(sf::VideoMode(GetMenuSize().x, GetMenuSize().y), "Maziak");
+    m_window.create(sf::VideoMode(sf::Vector2u(GetMenuSize())), "Maziak");
   }
   m_window.setFramerateLimit(60);
   //The game itself determines how fast the player walks when a key is held
@@ -385,7 +385,7 @@ void ribi::maziak::SfmlApp::OpenWindow(const bool is_full_screen)
   sf::Image icon;
   if (icon.loadFromFile(m_resources_folder + "/docs/pics/R.png"))
   {
-    m_window.setIcon(icon.getSize().x, icon.getSize().y, icon.getPixelsPtr());
+    m_window.setIcon(icon.getSize(), icon.getPixelsPtr());
   }
 }
 
@@ -397,7 +397,7 @@ void ribi::maziak::SfmlApp::PlayMusic(const std::string& track)
   {
     throw std::runtime_error("Cannot load the music " + track);
   }
-  m_music.setLoop(true);
+  m_music.setLooping(true);
   m_music.setVolume(m_is_music_on ? 40.0f : 0.0f);
   m_music.play();
 }
@@ -460,7 +460,7 @@ void ribi::maziak::SfmlApp::SetViewSize(const sf::Vector2f& size)
   const float height{size.y * scale / window_height};
   sf::View view(sf::FloatRect({0.0f, 0.0f}, size));
   view.setViewport(
-    sf::FloatRect((1.0f - width) / 2.0f, (1.0f - height) / 2.0f, width, height)
+    sf::FloatRect({(1.0f - width) / 2.0f, (1.0f - height) / 2.0f}, {width, height})
   );
   m_window.setView(view);
 }

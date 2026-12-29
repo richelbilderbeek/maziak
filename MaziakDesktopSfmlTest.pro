@@ -5,8 +5,8 @@ include(MaziakDesktopSfml.pri)
 
 SOURCES += sfmlmaziakapp_test.cpp
 
-CONFIG += c++17
-QMAKE_CXXFLAGS += -std=c++17
+CONFIG += c++20
+QMAKE_CXXFLAGS += -std=c++20
 
 # High warning levels
 # SFML does not go well with -Weffc++
@@ -31,11 +31,14 @@ CONFIG(release, debug|release) {
 # Qt is not used, only its build system
 CONFIG -= qt
 
-# SFML. On Windows, set the environment variable SFML_DIR
-# to the folder that SFML has been unzipped to
-win32 {
-  INCLUDEPATH += $$(SFML_DIR)/include
-  LIBS += -L$$(SFML_DIR)/lib
+# SFML 3, see scripts/install_sfml.sh.
+# If SFML is not installed in a default folder, such as on Windows,
+# set the environment variable SFML_DIR to the folder it is installed to
+SFML_FOLDER = $$(SFML_DIR)
+!isEmpty(SFML_FOLDER) {
+  INCLUDEPATH += $$SFML_FOLDER/include
+  LIBS += -L$$SFML_FOLDER/lib
+  !win32: QMAKE_RPATHDIR += $$SFML_FOLDER/lib
 }
 LIBS += -lsfml-audio -lsfml-graphics -lsfml-window -lsfml-system
 

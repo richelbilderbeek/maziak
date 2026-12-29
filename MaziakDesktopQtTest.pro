@@ -5,8 +5,8 @@ include(MaziakDesktopQtTest.pri)
 SOURCES += qtmain_test.cpp
 
 
-CONFIG += c++17
-QMAKE_CXXFLAGS += -std=c++17
+CONFIG += c++20
+QMAKE_CXXFLAGS += -std=c++20
 
 # High warning levels
 # Qt does not go well with -Weffc++

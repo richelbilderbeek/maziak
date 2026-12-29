@@ -1,5 +1,6 @@
 #include "sfmlmaziakapp.h"
 
+#include <cstdint>
 #include <cstdlib>
 #include <filesystem>
 #include <set>
@@ -13,18 +14,12 @@
 
 using namespace ribi::maziak;
 
-//No sound card is needed: the music is played by a silent one.
+//No sound card is needed: without one, SFML plays the music silently.
 //These tests need a screen, use for example 'xvfb-run' when there is none.
 //If the environment variable MAZIAK_SCREENSHOTS is set to a folder,
 //the screenshots are saved there
 
 namespace {
-
-///Use a silent sound card, also when there is a real one
-struct SilentSoundCard
-{
-  SilentSoundCard() { setenv("ALSOFT_DRIVERS", "null", 1); }
-};
 
 SfmlApp CreateApp(const int rng_seed = 42)
 {
@@ -33,17 +28,15 @@ SfmlApp CreateApp(const int rng_seed = 42)
 
 void Press(SfmlApp& app, const sf::Keyboard::Key key)
 {
-  sf::Event event;
-  event.type = sf::Event::KeyPressed;
-  event.key.code = key;
+  sf::Event::KeyPressed event;
+  event.code = key;
   app.HandleEvent(event);
 }
 
 void Release(SfmlApp& app, const sf::Keyboard::Key key)
 {
-  sf::Event event;
-  event.type = sf::Event::KeyReleased;
-  event.key.code = key;
+  sf::Event::KeyReleased event;
+  event.code = key;
   app.HandleEvent(event);
 }
 
@@ -51,11 +44,9 @@ void Click(SfmlApp& app, const MenuItem item)
 {
   //The window has the size of the menu
   const sf::FloatRect rect{GetMenuItemRect(item)};
-  sf::Event event;
-  event.type = sf::Event::MouseButtonPressed;
-  event.mouseButton.button = sf::Mouse::Left;
-  event.mouseButton.x = rect.left + (rect.width / 2.0f);
-  event.mouseButton.y = rect.top + (rect.height / 2.0f);
+  sf::Event::MouseButtonPressed event;
+  event.button = sf::Mouse::Button::Left;
+  event.position = sf::Vector2i(rect.getCenter());
   app.HandleEvent(event);
 }
 
@@ -65,20 +56,19 @@ int DrawAndCountColors(SfmlApp& app, const std::string& name)
   //Capture before the next draw, so draw twice to fill all buffers
   app.Draw();
   app.Draw();
-  sf::Texture texture;
-  texture.create(app.GetWindow().getSize().x, app.GetWindow().getSize().y);
+  sf::Texture texture(app.GetWindow().getSize());
   texture.update(app.GetWindow());
   const sf::Image image{texture.copyToImage()};
   if (const char * const folder = std::getenv("MAZIAK_SCREENSHOTS"))
   {
-    image.saveToFile(std::string(folder) + "/" + name + ".png");
+    BOOST_CHECK(image.saveToFile(std::string(folder) + "/" + name + ".png"));
   }
-  std::set<sf::Uint32> colors;
+  std::set<std::uint32_t> colors;
   for (unsigned int y = 0; y != image.getSize().y; ++y)
   {
     for (unsigned int x = 0; x != image.getSize().x; ++x)
     {
-      colors.insert(image.getPixel(x, y).toInteger());
+      colors.insert(image.getPixel(sf::Vector2u(x, y)).toInteger());
     }
   }
   return colors.size();
@@ -88,21 +78,20 @@ sf::Image GetScreenshot(SfmlApp& app)
 {
   app.Draw();
   app.Draw();
-  sf::Texture texture;
-  texture.create(app.GetWindow().getSize().x, app.GetWindow().getSize().y);
+  sf::Texture texture(app.GetWindow().getSize());
   texture.update(app.GetWindow());
   return texture.copyToImage();
 }
 
 ///The colors in a part of a screenshot
-std::set<sf::Uint32> GetColors(const sf::Image& image, const sf::FloatRect& rect)
+std::set<std::uint32_t> GetColors(const sf::Image& image, const sf::FloatRect& rect)
 {
-  std::set<sf::Uint32> colors;
-  for (int y = rect.top; y < rect.top + rect.height; ++y)
+  std::set<std::uint32_t> colors;
+  for (int y = rect.position.y; y < rect.position.y + rect.size.y; ++y)
   {
-    for (int x = rect.left; x < rect.left + rect.width; ++x)
+    for (int x = rect.position.x; x < rect.position.x + rect.size.x; ++x)
     {
-      colors.insert(image.getPixel(x, y).toInteger());
+      colors.insert(image.getPixel(sf::Vector2u(x, y)).toInteger());
     }
   }
   return colors;
@@ -111,11 +100,11 @@ std::set<sf::Uint32> GetColors(const sf::Image& image, const sf::FloatRect& rect
 ///Is a part of two screenshots the same?
 bool IsSame(const sf::Image& a, const sf::Image& b, const sf::FloatRect& rect)
 {
-  for (int y = rect.top; y < rect.top + rect.height; ++y)
+  for (int y = rect.position.y; y < rect.position.y + rect.size.y; ++y)
   {
-    for (int x = rect.left; x < rect.left + rect.width; ++x)
+    for (int x = rect.position.x; x < rect.position.x + rect.size.x; ++x)
     {
-      if (a.getPixel(x, y) != b.getPixel(x, y)) return false;
+      if (a.getPixel(sf::Vector2u(x, y)) != b.getPixel(sf::Vector2u(x, y))) return false;
     }
   }
   return true;
@@ -127,7 +116,7 @@ sf::FloatRect GetMenuRect() { return sf::FloatRect({0.0f, 0.0f}, GetMenuSize());
 ///Start a game and win it
 void WinGame(SfmlApp& app)
 {
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   teleport_to(app.GetSession().GetGame(), MazeSquare::exit);
   app.Advance(0.2);
 }
@@ -135,7 +124,7 @@ void WinGame(SfmlApp& app)
 ///Start a game and lose it, by fighting twice
 void LoseGame(SfmlApp& app)
 {
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   for (int i = 0; i != 2; ++i)
   {
     teleport_to(app.GetSession().GetGame(), MazeSquare::enemy);
@@ -145,25 +134,23 @@ void LoseGame(SfmlApp& app)
 
 } //~namespace
 
-BOOST_GLOBAL_FIXTURE(SilentSoundCard);
-
 BOOST_AUTO_TEST_CASE(sfml_menu_selects_difficulty_with_keyboard)
 {
   SfmlApp app{CreateApp()};
   BOOST_CHECK(app.GetScreen() == Screen::menu);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::easy);
-  Press(app, sf::Keyboard::Up);
+  Press(app, sf::Keyboard::Key::Up);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::easy);
   BOOST_CHECK(DrawAndCountColors(app, "menu_easy") >= 3);
-  Press(app, sf::Keyboard::Down);
+  Press(app, sf::Keyboard::Key::Down);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::medium);
   BOOST_CHECK(DrawAndCountColors(app, "menu_medium") >= 3);
-  Press(app, sf::Keyboard::Down);
+  Press(app, sf::Keyboard::Key::Down);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::hard);
   BOOST_CHECK(DrawAndCountColors(app, "menu_hard") >= 3);
-  Press(app, sf::Keyboard::Down);
+  Press(app, sf::Keyboard::Key::Down);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::hard);
-  Press(app, sf::Keyboard::Up);
+  Press(app, sf::Keyboard::Key::Up);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::medium);
 }
 
@@ -186,7 +173,7 @@ BOOST_AUTO_TEST_CASE(sfml_menu_items_can_be_clicked)
   BOOST_CHECK(app.GetScreen() == Screen::menu);
   Click(app, MenuItem::start);
   BOOST_CHECK(app.GetScreen() == Screen::maze);
-  Press(app, sf::Keyboard::Escape);
+  Press(app, sf::Keyboard::Key::Escape);
   BOOST_CHECK(app.GetScreen() == Screen::menu);
   Click(app, MenuItem::quit);
   BOOST_CHECK(!app.GetWindow().isOpen());
@@ -195,31 +182,31 @@ BOOST_AUTO_TEST_CASE(sfml_menu_items_can_be_clicked)
 BOOST_AUTO_TEST_CASE(sfml_menu_keys)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::I);
+  Press(app, sf::Keyboard::Key::I);
   BOOST_CHECK(app.GetScreen() == Screen::instructions);
   BOOST_CHECK(DrawAndCountColors(app, "instructions") >= 3);
-  Press(app, sf::Keyboard::Space);
-  Press(app, sf::Keyboard::A);
+  Press(app, sf::Keyboard::Key::Space);
+  Press(app, sf::Keyboard::Key::A);
   BOOST_CHECK(app.GetScreen() == Screen::about);
   BOOST_CHECK(DrawAndCountColors(app, "about") >= 3);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   BOOST_CHECK(app.GetScreen() == Screen::menu);
-  Press(app, sf::Keyboard::Q);
+  Press(app, sf::Keyboard::Key::Q);
   BOOST_CHECK(!app.GetWindow().isOpen());
 }
 
 BOOST_AUTO_TEST_CASE(sfml_maze_is_full_screen_and_player_walks)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   BOOST_CHECK(app.GetScreen() == Screen::maze);
-  BOOST_CHECK_EQUAL(app.GetWindow().getSize().x, sf::VideoMode::getDesktopMode().width);
-  BOOST_CHECK_EQUAL(app.GetWindow().getSize().y, sf::VideoMode::getDesktopMode().height);
+  BOOST_CHECK_EQUAL(app.GetWindow().getSize().x, sf::VideoMode::getDesktopMode().size.x);
+  BOOST_CHECK_EQUAL(app.GetWindow().getSize().y, sf::VideoMode::getDesktopMode().size.y);
   BOOST_CHECK_EQUAL(get_n_cols(app.GetSession().GetGame()), 19);
   BOOST_CHECK(DrawAndCountColors(app, "maze") >= 3);
   const Coordinat start{get_player_coordinat(app.GetSession().GetGame())};
   bool has_walked{false};
-  for (const auto key: { sf::Keyboard::Up, sf::Keyboard::Right, sf::Keyboard::Down, sf::Keyboard::Left })
+  for (const auto key: { sf::Keyboard::Key::Up, sf::Keyboard::Key::Right, sf::Keyboard::Key::Down, sf::Keyboard::Key::Left })
   {
     Press(app, key);
     Release(app, key);
@@ -235,10 +222,10 @@ BOOST_AUTO_TEST_CASE(sfml_maze_is_full_screen_and_player_walks)
 BOOST_AUTO_TEST_CASE(sfml_each_game_has_a_new_maze)
 {
   SfmlApp app{CreateApp(-1)};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   const Maze a{app.GetSession().GetGame().GetMaze()};
-  Press(app, sf::Keyboard::Escape);
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::Escape);
+  Press(app, sf::Keyboard::Key::S);
   const Maze b{app.GetSession().GetGame().GetMaze()};
   BOOST_CHECK(!(a == b));
 }
@@ -246,7 +233,7 @@ BOOST_AUTO_TEST_CASE(sfml_each_game_has_a_new_maze)
 BOOST_AUTO_TEST_CASE(sfml_solution_is_shown_temporarily)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   teleport_to(app.GetSession().GetGame(), MazeSquare::prisoner);
   app.Advance(0.2);
   BOOST_CHECK(app.GetSession().GetGame().GetDoShowSolution());
@@ -258,7 +245,7 @@ BOOST_AUTO_TEST_CASE(sfml_solution_is_shown_temporarily)
 BOOST_AUTO_TEST_CASE(sfml_treasure_is_shown)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   Game& game{app.GetSession().GetGame()};
   const Coordinat c{FindFirst(game, MazeSquare::treasure)};
   for (const Coordinat& n: { get_above(c), get_below(c), get_left(c), get_right(c) })
@@ -271,7 +258,7 @@ BOOST_AUTO_TEST_CASE(sfml_treasure_is_shown)
 BOOST_AUTO_TEST_CASE(sfml_game_won_screen_is_animated_and_can_be_closed)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   teleport_to(app.GetSession().GetGame(), MazeSquare::exit);
   app.Advance(0.2);
   BOOST_CHECK(app.GetScreen() == Screen::game_won);
@@ -280,17 +267,17 @@ BOOST_AUTO_TEST_CASE(sfml_game_won_screen_is_animated_and_can_be_closed)
   app.Advance(0.5);
   BOOST_CHECK_EQUAL(app.GetCheeringFrame(), 1);
   BOOST_CHECK(DrawAndCountColors(app, "game_won_2") >= 3);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   BOOST_CHECK(app.GetScreen() == Screen::game_won);
   app.Advance(2.5);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   BOOST_CHECK(app.GetScreen() == Screen::menu);
 }
 
 BOOST_AUTO_TEST_CASE(sfml_game_over_screen)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   for (int i = 0; i != 2; ++i)
   {
     teleport_to(app.GetSession().GetGame(), MazeSquare::enemy);
@@ -355,14 +342,12 @@ BOOST_AUTO_TEST_CASE(sfml_maze_size_increases_with_difficulty)
 BOOST_AUTO_TEST_CASE(sfml_losing_focus_releases_keys)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
-  for (const auto key: { sf::Keyboard::Up, sf::Keyboard::Right, sf::Keyboard::Down, sf::Keyboard::Left })
+  Press(app, sf::Keyboard::Key::S);
+  for (const auto key: { sf::Keyboard::Key::Up, sf::Keyboard::Key::Right, sf::Keyboard::Key::Down, sf::Keyboard::Key::Left })
   {
     Press(app, key);
   }
-  sf::Event event;
-  event.type = sf::Event::LostFocus;
-  app.HandleEvent(event);
+  app.HandleEvent(sf::Event::FocusLost());
   const Coordinat here{get_player_coordinat(app.GetSession().GetGame())};
   app.Advance(0.5);
   BOOST_CHECK(get_player_coordinat(app.GetSession().GetGame()) == here);
@@ -371,16 +356,14 @@ BOOST_AUTO_TEST_CASE(sfml_losing_focus_releases_keys)
 BOOST_AUTO_TEST_CASE(sfml_other_events_are_ignored)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::X);
-  Release(app, sf::Keyboard::X);
-  sf::Event event;
-  event.type = sf::Event::MouseLeft;
-  app.HandleEvent(event);
+  Press(app, sf::Keyboard::Key::X);
+  Release(app, sf::Keyboard::Key::X);
+  app.HandleEvent(sf::Event::MouseLeft());
   BOOST_CHECK(app.GetScreen() == Screen::menu);
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   const Coordinat here{get_player_coordinat(app.GetSession().GetGame())};
-  Press(app, sf::Keyboard::X);
-  Release(app, sf::Keyboard::X);
+  Press(app, sf::Keyboard::Key::X);
+  Release(app, sf::Keyboard::Key::X);
   BOOST_CHECK(app.GetScreen() == Screen::maze);
   BOOST_CHECK(get_player_coordinat(app.GetSession().GetGame()) == here);
 }
@@ -388,9 +371,7 @@ BOOST_AUTO_TEST_CASE(sfml_other_events_are_ignored)
 BOOST_AUTO_TEST_CASE(sfml_window_can_be_closed)
 {
   SfmlApp app{CreateApp()};
-  sf::Event event;
-  event.type = sf::Event::Closed;
-  app.HandleEvent(event);
+  app.HandleEvent(sf::Event::Closed());
   BOOST_CHECK(!app.GetWindow().isOpen());
 }
 
@@ -400,10 +381,10 @@ BOOST_AUTO_TEST_CASE(sfml_window_can_be_closed)
 BOOST_AUTO_TEST_CASE(sfml_requirements_new_maze)
 {
   SfmlApp app{CreateApp(-1)};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   const Maze first{app.GetSession().GetGame().GetMaze()};
-  Press(app, sf::Keyboard::Escape);
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::Escape);
+  Press(app, sf::Keyboard::Key::S);
   BOOST_CHECK(!(app.GetSession().GetGame().GetMaze() == first));
 }
 
@@ -415,7 +396,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_three_difficulties)
   for (int i = 0; i != 5; ++i)
   {
     difficulties.insert(app.GetDifficulty());
-    Press(app, sf::Keyboard::Down);
+    Press(app, sf::Keyboard::Key::Down);
   }
   BOOST_CHECK(
     difficulties == std::set<Difficulty>({Difficulty::easy, Difficulty::medium, Difficulty::hard})
@@ -442,7 +423,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_menu_items)
   SfmlApp app{CreateApp()};
   const sf::Image image{GetScreenshot(app)};
   //The background without any items
-  const std::set<sf::Uint32> background{GetColors(image, sf::FloatRect(0.0f, 0.0f, 652.0f, 8.0f))};
+  const std::set<std::uint32_t> background{GetColors(image, sf::FloatRect({0.0f, 0.0f}, {652.0f, 8.0f}))};
   for (const MenuItem item: {
     MenuItem::easy, MenuItem::medium, MenuItem::hard, MenuItem::start,
     MenuItem::instructions, MenuItem::about, MenuItem::quit }
@@ -460,7 +441,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_selected_difficulty)
   const auto easy = GetColors(image, GetMenuItemRect(MenuItem::easy));
   const auto medium = GetColors(image, GetMenuItemRect(MenuItem::medium));
   const auto hard = GetColors(image, GetMenuItemRect(MenuItem::hard));
-  const sf::Uint32 selected_color{sf::Color(0, 128, 0).toInteger()};
+  const std::uint32_t selected_color{sf::Color(0, 128, 0).toInteger()};
   BOOST_CHECK_EQUAL(easy.count(selected_color), 1);
   BOOST_CHECK_EQUAL(medium.count(selected_color), 0);
   BOOST_CHECK_EQUAL(hard.count(selected_color), 0);
@@ -470,9 +451,9 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_selected_difficulty)
 BOOST_AUTO_TEST_CASE(sfml_requirements_up_and_down)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::Down);
+  Press(app, sf::Keyboard::Key::Down);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::medium);
-  Press(app, sf::Keyboard::Up);
+  Press(app, sf::Keyboard::Key::Up);
   BOOST_CHECK(app.GetDifficulty() == Difficulty::easy);
 }
 
@@ -480,9 +461,9 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_up_and_down)
 BOOST_AUTO_TEST_CASE(sfml_requirements_menu_keys)
 {
   const std::vector<std::pair<sf::Keyboard::Key, Screen>> keys{
-    {sf::Keyboard::S, Screen::maze},
-    {sf::Keyboard::I, Screen::instructions},
-    {sf::Keyboard::A, Screen::about}
+    {sf::Keyboard::Key::S, Screen::maze},
+    {sf::Keyboard::Key::I, Screen::instructions},
+    {sf::Keyboard::Key::A, Screen::about}
   };
   for (const auto& p: keys)
   {
@@ -490,7 +471,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_menu_keys)
     Press(app, p.first);
     BOOST_CHECK(app.GetScreen() == p.second);
   }
-  for (const auto key: { sf::Keyboard::Q, sf::Keyboard::Escape })
+  for (const auto key: { sf::Keyboard::Key::Q, sf::Keyboard::Key::Escape })
   {
     SfmlApp app{CreateApp()};
     Press(app, key);
@@ -517,7 +498,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_menu_mouse)
   {
     Click(app, p.first);
     BOOST_CHECK(app.GetScreen() == p.second);
-    Press(app, sf::Keyboard::Escape);
+    Press(app, sf::Keyboard::Key::Escape);
   }
   Click(app, MenuItem::quit);
   BOOST_CHECK(!app.GetWindow().isOpen());
@@ -528,12 +509,12 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_menu_pictures)
 {
   SfmlApp app{CreateApp()};
   const sf::Image easy{GetScreenshot(app)};
-  Press(app, sf::Keyboard::Down);
+  Press(app, sf::Keyboard::Key::Down);
   const sf::Image medium{GetScreenshot(app)};
-  Press(app, sf::Keyboard::Down);
+  Press(app, sf::Keyboard::Key::Down);
   const sf::Image hard{GetScreenshot(app)};
-  const sf::FloatRect player(35.0f, 9.0f, 150.0f, 150.0f);
-  const sf::FloatRect fight(467.0f, 9.0f, 150.0f, 150.0f);
+  const sf::FloatRect player({35.0f, 9.0f}, {150.0f, 150.0f});
+  const sf::FloatRect fight({467.0f, 9.0f}, {150.0f, 150.0f});
   for (const auto& rect: { player, fight })
   {
     BOOST_CHECK(!IsSame(easy, medium, rect));
@@ -546,13 +527,13 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_background)
 {
   SfmlApp app{CreateApp()};
   //At the top, there is only background
-  const sf::FloatRect top(0.0f, 0.0f, 652.0f, 8.0f);
+  const sf::FloatRect top({0.0f, 0.0f}, {652.0f, 8.0f});
   const sf::Image menu{GetScreenshot(app)};
   BOOST_CHECK(GetColors(menu, top).size() > 1);
-  Press(app, sf::Keyboard::I);
+  Press(app, sf::Keyboard::Key::I);
   BOOST_CHECK(IsSame(menu, GetScreenshot(app), top));
-  Press(app, sf::Keyboard::Space);
-  Press(app, sf::Keyboard::A);
+  Press(app, sf::Keyboard::Key::Space);
+  Press(app, sf::Keyboard::Key::A);
   BOOST_CHECK(IsSame(menu, GetScreenshot(app), top));
 }
 
@@ -560,15 +541,15 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_background)
 BOOST_AUTO_TEST_CASE(sfml_requirements_back_to_menu)
 {
   SfmlApp app{CreateApp()};
-  for (const auto key: { sf::Keyboard::I, sf::Keyboard::A })
+  for (const auto key: { sf::Keyboard::Key::I, sf::Keyboard::Key::A })
   {
     Press(app, key);
-    Press(app, sf::Keyboard::Space);
+    Press(app, sf::Keyboard::Key::Space);
     BOOST_CHECK(app.GetScreen() == Screen::menu);
   }
   WinGame(app);
   app.Advance(3.0);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   BOOST_CHECK(app.GetScreen() == Screen::menu);
 }
 
@@ -577,9 +558,9 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_instructions)
 {
   //The instructions are a picture, which has more colors than the background
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::I);
+  Press(app, sf::Keyboard::Key::I);
   const sf::Image image{GetScreenshot(app)};
-  const sf::FloatRect top(0.0f, 0.0f, 652.0f, 8.0f);
+  const sf::FloatRect top({0.0f, 0.0f}, {652.0f, 8.0f});
   BOOST_CHECK(GetColors(image, GetMenuRect()).size() > GetColors(image, top).size());
 }
 
@@ -587,22 +568,22 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_instructions)
 BOOST_AUTO_TEST_CASE(sfml_requirements_full_screen)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
-  BOOST_CHECK_EQUAL(app.GetWindow().getSize().x, sf::VideoMode::getDesktopMode().width);
-  BOOST_CHECK_EQUAL(app.GetWindow().getSize().y, sf::VideoMode::getDesktopMode().height);
+  Press(app, sf::Keyboard::Key::S);
+  BOOST_CHECK_EQUAL(app.GetWindow().getSize().x, sf::VideoMode::getDesktopMode().size.x);
+  BOOST_CHECK_EQUAL(app.GetWindow().getSize().y, sf::VideoMode::getDesktopMode().size.y);
 }
 
 /// Tests R11.2: The player sees 11 x 11 squares of the maze, with the player in the center
 BOOST_AUTO_TEST_CASE(sfml_requirements_view)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   BOOST_CHECK_EQUAL(app.GetSession().GetViewWidth(), 11);
   BOOST_CHECK_EQUAL(app.GetSession().GetViewHeight(), 11);
   //The center changes when the player changes: here it loses its sword
   const float size = app.GetWindow().getSize().y / 11;
   const sf::FloatRect center(
-    (app.GetWindow().getSize().x - size) / 2.0f, (app.GetWindow().getSize().y - size) / 2.0f, size, size
+    {(app.GetWindow().getSize().x - size) / 2.0f, (app.GetWindow().getSize().y - size) / 2.0f}, {size, size}
   );
   const sf::Image before{GetScreenshot(app)};
   const Coordinat start{get_player_coordinat(app.GetSession().GetGame())};
@@ -616,17 +597,17 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_view)
 BOOST_AUTO_TEST_CASE(sfml_requirements_maze_keys)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   const Coordinat start{get_player_coordinat(app.GetSession().GetGame())};
   bool has_walked{false};
-  for (const auto key: { sf::Keyboard::Up, sf::Keyboard::Right, sf::Keyboard::Down, sf::Keyboard::Left })
+  for (const auto key: { sf::Keyboard::Key::Up, sf::Keyboard::Key::Right, sf::Keyboard::Key::Down, sf::Keyboard::Key::Left })
   {
     Press(app, key);
     Release(app, key);
     if (get_player_coordinat(app.GetSession().GetGame()) != start) has_walked = true;
   }
   BOOST_CHECK(has_walked);
-  Press(app, sf::Keyboard::Escape);
+  Press(app, sf::Keyboard::Key::Escape);
   BOOST_CHECK(app.GetScreen() == Screen::menu);
 }
 
@@ -634,7 +615,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_maze_keys)
 BOOST_AUTO_TEST_CASE(sfml_requirements_frame_rate)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   app.Draw(); //Loads the pictures
   const sf::Clock clock;
   for (int i = 0; i != 60; ++i) app.Draw();
@@ -650,9 +631,9 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_game_over)
   LoseGame(app);
   BOOST_CHECK(app.GetScreen() == Screen::game_over);
   const sf::Image image{GetScreenshot(app)};
-  const auto background = GetColors(image, sf::FloatRect(0.0f, 0.0f, 652.0f, 90.0f));
-  const auto text = GetColors(image, sf::FloatRect(0.0f, 100.0f, 652.0f, 100.0f));
-  const auto tombstone = GetColors(image, sf::FloatRect(146.0f, 230.0f, 360.0f, 360.0f));
+  const auto background = GetColors(image, sf::FloatRect({0.0f, 0.0f}, {652.0f, 90.0f}));
+  const auto text = GetColors(image, sf::FloatRect({0.0f, 100.0f}, {652.0f, 100.0f}));
+  const auto tombstone = GetColors(image, sf::FloatRect({146.0f, 230.0f}, {360.0f, 360.0f}));
   BOOST_CHECK(text.size() > background.size());
   BOOST_CHECK(tombstone.size() > background.size());
 }
@@ -664,9 +645,9 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_game_won)
   WinGame(app);
   BOOST_CHECK(app.GetScreen() == Screen::game_won);
   const sf::Image image{GetScreenshot(app)};
-  const auto background = GetColors(image, sf::FloatRect(0.0f, 0.0f, 652.0f, 90.0f));
-  const auto text = GetColors(image, sf::FloatRect(0.0f, 100.0f, 652.0f, 100.0f));
-  const auto player = GetColors(image, sf::FloatRect(146.0f, 230.0f, 360.0f, 360.0f));
+  const auto background = GetColors(image, sf::FloatRect({0.0f, 0.0f}, {652.0f, 90.0f}));
+  const auto text = GetColors(image, sf::FloatRect({0.0f, 100.0f}, {652.0f, 100.0f}));
+  const auto player = GetColors(image, sf::FloatRect({146.0f, 230.0f}, {360.0f, 360.0f}));
   BOOST_CHECK(text.size() > background.size());
   BOOST_CHECK(player.size() > background.size());
 }
@@ -686,12 +667,12 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_close_end_screens)
 {
   SfmlApp app{CreateApp()};
   WinGame(app);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   app.Advance(2.4);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   BOOST_CHECK(app.GetScreen() == Screen::game_won);
   app.Advance(0.2);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   BOOST_CHECK(app.GetScreen() == Screen::menu);
   LoseGame(app);
   app.Advance(2.6);
@@ -707,7 +688,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_blocky_pictures)
   WinGame(app);
   BOOST_CHECK(GetColors(GetScreenshot(app), GetMenuRect()).size() < 10);
   app.Advance(3.0);
-  Press(app, sf::Keyboard::Space);
+  Press(app, sf::Keyboard::Key::Space);
   LoseGame(app);
   BOOST_CHECK(GetColors(GetScreenshot(app), GetMenuRect()).size() < 10);
 }
@@ -726,18 +707,18 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_menu_music)
 {
   const SfmlApp app{CreateApp()};
   BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
-  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Playing);
-  BOOST_CHECK(app.GetMusic().getLoop());
+  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Status::Playing);
+  BOOST_CHECK(app.GetMusic().isLooping());
 }
 
 /// Tests R18.2: The game has music that fits the style of the game
 BOOST_AUTO_TEST_CASE(sfml_requirements_maze_music)
 {
   SfmlApp app{CreateApp()};
-  Press(app, sf::Keyboard::S);
+  Press(app, sf::Keyboard::Key::S);
   BOOST_CHECK_EQUAL(app.GetMusicTrack(), "maze");
-  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Playing);
-  Press(app, sf::Keyboard::Escape);
+  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Status::Playing);
+  Press(app, sf::Keyboard::Key::Escape);
   BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
 }
 
@@ -746,10 +727,10 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_toggle_music)
 {
   SfmlApp app{CreateApp()};
   BOOST_CHECK(app.GetMusic().getVolume() > 0.0f);
-  Press(app, sf::Keyboard::M);
+  Press(app, sf::Keyboard::Key::M);
   BOOST_CHECK_EQUAL(app.GetMusic().getVolume(), 0.0f);
-  Press(app, sf::Keyboard::S); //Stays off in the maze
+  Press(app, sf::Keyboard::Key::S); //Stays off in the maze
   BOOST_CHECK_EQUAL(app.GetMusic().getVolume(), 0.0f);
-  Press(app, sf::Keyboard::M);
+  Press(app, sf::Keyboard::Key::M);
   BOOST_CHECK(app.GetMusic().getVolume() > 0.0f);
 }

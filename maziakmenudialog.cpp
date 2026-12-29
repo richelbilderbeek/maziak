@@ -95,6 +95,6 @@ std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noe
     "2017-03-12: version 3.2: Added tests, simplified code",
     "2026-12-29: version 3.3: Desktop version uses SFML. Each game has a new maze. Prisoners show the way temporarily. Added a treasure chest",
     "2026-12-29: version 3.4: Enemies walk at most one square at a time, in all directions",
-    "2026-12-29: version 3.5: Added music"
+    "2026-12-29: version 3.5: Added music. Desktop version uses SFML 3"
   };
 }

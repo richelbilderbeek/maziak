@@ -9,17 +9,31 @@ on:
 
 jobs:
   build_linux:
-    # Ubuntu 24.04 has SFML 2, later versions have SFML 3
+    # An older version of Ubuntu, so that the game runs on more computers
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
 
-      - name: Install SFML and Qt
+      - name: Install Qt and what SFML needs
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev libgl-dev libboost-dev libsfml-dev patchelf
+          sudo apt-get install -y qt6-base-dev libgl-dev libboost-dev patchelf libx11-dev libxrandr-dev libxi-dev libxcursor-dev libudev-dev
+
+      - name: Cache SFML
+        id: cache_sfml
+        uses: actions/cache@v4
+        with:
+          path: sfml
+          key: sfml-${{ runner.os }}-ubuntu-24.04-${{ hashFiles('scripts/install_sfml.sh') }}
+
+      - name: Install SFML
+        if: steps.cache_sfml.outputs.cache-hit != 'true'
+        shell: bash
+        run: ./scripts/install_sfml.sh "$PWD/sfml"
 
       - name: Build the desktop version
+        env:
+          SFML_DIR: ${{ github.workspace }}/sfml
         run: |
           mkdir build_sfml
           cd build_sfml
@@ -33,13 +47,11 @@ jobs:
           cp build_sfml/MaziakDesktopSfml LICENSE maziak/
           cp -r docs/pics docs/music maziak/docs/
           cp -r fonts maziak/
-          cp -L /usr/lib/x86_64-linux-gnu/libsfml-{audio,graphics,window,system}.so.2.6 maziak/lib/
-          # The libraries that are needed to play music
-          ldd maziak/lib/libsfml-audio.so.2.6 | grep -oE '/[^ ]*lib(openal|sndio|bsd|md|vorbis[a-z]*|ogg|FLAC)\.so[^ ]*' | xargs -I{} cp -L {} maziak/lib/
+          cp -P sfml/lib/libsfml-*.so.3* maziak/lib/
           patchelf --set-rpath '$ORIGIN/lib' maziak/MaziakDesktopSfml
-          patchelf --set-rpath '$ORIGIN' maziak/lib/*
+          for library in maziak/lib/*.so.*.*.*; do patchelf --set-rpath '$ORIGIN' "$library"; done
           ls maziak/lib
-          ldd maziak/MaziakDesktopSfml | grep -E "sfml|openal"
+          ldd maziak/MaziakDesktopSfml | grep sfml
           tar -czf maziak_linux.tar.gz maziak
 
       - uses: actions/upload-artifact@v4

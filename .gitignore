@@ -38,3 +38,5 @@ MaziakDesktop
 build/
 coverage.xml
 itch_build
+sfml/
+site/
