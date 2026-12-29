@@ -14,6 +14,7 @@ SOURCES += \
     $$PWD/maziakplayermove_test.cpp \
     $$PWD/maziaksprite_test.cpp \
     $$PWD/maziakgame_test.cpp \
+    $$PWD/maziaksession_test.cpp \
     $$PWD/maziakcoordinat_test.cpp \
     $$PWD/maziakplay_test.cpp
 

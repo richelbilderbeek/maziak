@@ -36,24 +36,16 @@ ribi::maziak::QtDisplay::QtDisplay(
   const int view_height,
   QWidget *parent
 ) : QDialog(parent),
-    m_game(Maze(n_cols, n_rows, rng_seed)),
+    m_session(Game(Maze(n_cols, n_rows, rng_seed)), view_width, view_height),
+    m_has_ended{false},
     m_keys{},
     m_sprites{},
-    m_timer_animate_prisoners{},
-    m_timer_show_solution{},
-    m_view_height{view_height},
-    m_view_width{view_width}
+    m_timer_tick{}
 {
   {
     QTimer * const timer{new QTimer(this)};
     QObject::connect(timer, SIGNAL(timeout()), this, SLOT(Tick()));
     timer->setInterval(1000 / 60);
-    timer->start();
-  }
-  {
-    QTimer * const timer{new QTimer(this)};
-    QObject::connect(timer, SIGNAL(timeout()), this, SLOT(Respond()));
-    timer->setInterval(100);
     timer->start();
   }
 }
@@ -67,11 +59,6 @@ ribi::maziak::CreateDefaultKeys() noexcept
   m.insert(std::make_pair(Qt::Key_Down ,Key::down ));
   m.insert(std::make_pair(Qt::Key_Left ,Key::left ));
   return m;
-}
-
-bool ribi::maziak::QtDisplay::GetDoShowSolution()
-{
-  return m_timer_show_solution.GetElapsedSecs() < 5.0;
 }
 
 int ribi::maziak::get_n_cols(const QtDisplay& q) noexcept
@@ -97,8 +84,10 @@ void ribi::maziak::QtDisplay::keyPressEvent(QKeyEvent* e)
     case Qt::Key_Right: m_keys.insert(Key::right); break;
     case Qt::Key_Down : m_keys.insert(Key::down ); break;
     case Qt::Key_Left : m_keys.insert(Key::left ); break;
+    case Qt::Key_Escape: close(); return;
   }
-  Respond();
+  m_session.Respond(m_keys);
+  CheckEnd();
 }
 
 void ribi::maziak::QtDisplay::keyReleaseEvent(QKeyEvent * e)
@@ -112,51 +101,24 @@ void ribi::maziak::QtDisplay::keyReleaseEvent(QKeyEvent * e)
   }
 }
 
-int ribi::maziak::QtDisplay::GetEnemiesFrame() noexcept
-{
-  static int frame = 0;
-  if (m_timer_animate_enemies.GetElapsedSecs() > 0.9)
-  {
-    ++frame;
-    m_timer_animate_enemies = Stopwatch();
-    m_game.MakeEnemiesMove(m_view_width,m_view_height);
-  }
-  return frame;
-}
-
-int ribi::maziak::QtDisplay::GetPrisonersFrame() noexcept
-{
-  static int frame = 0;
-  if (m_timer_animate_prisoners.GetElapsedSecs() > 0.8)
-  {
-    frame = (frame + 1) % 2;
-    m_timer_animate_prisoners = Stopwatch();
-  }
-  //The prisoners have two frames
-  assert(frame == 0 || frame == 1);
-  return frame;
-}
-
 void ribi::maziak::QtDisplay::paintEvent(QPaintEvent *)
 {
   QPainter painter(this);
-  const int block_width{rect().width() / m_view_width};
-  const int block_height{rect().height() / m_view_height};
+  const int block_width{rect().width() / GetViewWidth()};
+  const int block_height{rect().height() / GetViewHeight()};
   //Draw maze
   {
-    for (int row=0; row!=m_view_height; ++row)
+    for (int row=0; row!=GetViewHeight(); ++row)
     {
-      for (int col=0; col!=m_view_width; ++col)
+      for (int col=0; col!=GetViewWidth(); ++col)
       {
         //col_maze and row_maze are the indices in the true/'non-visual' maze
-        const int col_maze{get_player_x(m_game) - (m_view_width  / 2) + col};
-        const int row_maze{get_player_y(m_game) - (m_view_height / 2) + row};
-        const int prisoners_frame{GetPrisonersFrame()};
-        assert(prisoners_frame  == 0 || prisoners_frame  == 1);
-        const auto sprites = m_game.GetSprites(
+        const int col_maze{get_player_x(GetGame()) - (GetViewWidth()  / 2) + col};
+        const int row_maze{get_player_y(GetGame()) - (GetViewHeight() / 2) + row};
+        const auto sprites = GetGame().GetSprites(
           Coordinat(col_maze, row_maze),
-          GetEnemiesFrame(),
-          prisoners_frame
+          m_session.GetEnemyFrame(),
+          m_session.GetPrisonerFrame()
         );
         const QRect target_rect(
           col * block_width,
@@ -178,6 +140,14 @@ void ribi::maziak::QtDisplay::paintEvent(QPaintEvent *)
   }
 }
 
+void ribi::maziak::QtDisplay::CheckEnd()
+{
+  if (m_has_ended || GetGame().GetState() == GameState::playing) return;
+  m_has_ended = true;
+  if (GetGame().GetState() == GameState::has_won) OnGameWon();
+  else OnGameOver();
+}
+
 void ribi::maziak::QtDisplay::OnGameOver()
 {
   this->hide();
@@ -197,29 +167,12 @@ void ribi::maziak::QtDisplay::OnGameWon()
   close();
 }
 
-void ribi::maziak::QtDisplay::Respond()
-{
-  m_game.AnimateFighting();
-  m_game.PressKeys(m_keys);
-  m_game.RespondToCurrentSquare();
-  if (m_game.GetState() == GameState::has_won)
-  {
-    OnGameWon();
-    return;
-  }
-  if (m_game.GetState() == GameState::game_over)
-  {
-    OnGameOver();
-    return;
-  }
-}
-
-void ribi::maziak::QtDisplay::StartShowSolution()
-{
-  m_timer_show_solution = Stopwatch();
-}
-
 void ribi::maziak::QtDisplay::Tick()
 {
+  //When the program has been paused, e.g. a hidden browser tab, do not catch up
+  const double secs{std::min(0.25, m_timer_tick.GetElapsedSecs())};
+  m_timer_tick = Stopwatch();
+  m_session.Advance(secs, m_keys);
   this->repaint();
+  CheckEnd();
 }

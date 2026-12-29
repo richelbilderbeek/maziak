@@ -15,6 +15,7 @@
 #include "qtmaziaksprites.h"
 #include "maziakplayerdirection.h"
 #include "maziakplayermove.h"
+#include "maziaksession.h"
 #include "maziakstopwatch.h"
 
 
@@ -42,53 +43,43 @@ public:
     QWidget *parent = 0
   );
 
-  const auto& GetGame() const noexcept { return m_game; }
+  const auto& GetGame() const noexcept { return m_session.GetGame(); }
+  auto& GetSession() noexcept { return m_session; }
 
   ///The number of blocks the player can view, vertically
-  auto GetViewHeight() const noexcept { return m_view_height; }
+  auto GetViewHeight() const noexcept { return m_session.GetViewHeight(); }
 
   ///The number of blocks the player can view, horizontally
-  auto GetViewWidth() const noexcept { return m_view_width; }
+  auto GetViewWidth() const noexcept { return m_session.GetViewWidth(); }
 
 
 public slots:
 
-  ///Process the keys and movements. Must result in a speed that can be
-  ///followed by a human
-  void Respond();
-
-  ///The heartbeat of the game, shows the game state,
+  ///The heartbeat of the game: lets the time pass and shows the game state,
   ///must be called 60 times per second
   void Tick();
 
 
 private:
 
-  ///The game logic
-  Game m_game;
+  ///The game that is played in real time
+  Session m_session;
+
+  ///Is the dialog at the end of the game shown?
+  bool m_has_ended;
 
   ///The keys that are pressed
   std::set<Key> m_keys;
 
   const Sprites m_sprites;
-  Stopwatch m_timer_animate_enemies;
-  Stopwatch m_timer_animate_prisoners;
-  Stopwatch m_timer_show_solution;
 
-  ///The number of blocks the player can view, vertically
-  const int m_view_height;
+  ///Measures the time since the previous tick
+  Stopwatch m_timer_tick;
 
-  ///The number of blocks the player can view, horizontally
-  const int m_view_width;
-
-  bool GetDoShowSolution();
-  int GetEnemiesFrame() noexcept;
-  int GetPrisonersFrame() noexcept;
-
+  ///Show the dialog at the end of the game, if the game has ended
+  void CheckEnd();
   void OnGameOver();
   void OnGameWon();
-  void OnTimerStartShowingSolution();
-  void StartShowSolution();
 
   void resizeEvent(QResizeEvent*);
   void keyPressEvent(QKeyEvent * e);

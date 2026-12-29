@@ -13,6 +13,7 @@ class QtSprites_test : public QObject
 private slots:
   void all_sprites_are_present();
   void images_are_correct();
+  void background_is_present();
 };
 
 } //~namespace maziak

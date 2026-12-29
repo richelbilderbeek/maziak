@@ -16,6 +16,7 @@
 #include <QMessageBox>
 #include <QMouseEvent>
 
+#include "maziakhelper.h"
 #include "maziakmenudialog.h"
 #include "qtmaziakinstructionsdialog.h"
 #include "maziakgame.h"
@@ -245,6 +246,11 @@ int ribi::maziak::QtMenuDialog::GetMazeSize() const
   throw std::logic_error("Unsupported value of mDifficulty");
 }
 
+int ribi::maziak::QtMenuDialog::GetNextMazeSeed() const
+{
+  return m_rng_seed < 0 ? CreateRandomSeed() : m_rng_seed;
+}
+
 void ribi::maziak::QtMenuDialog::OnAbout()
 {
   this->hide();
@@ -286,7 +292,7 @@ void ribi::maziak::QtMenuDialog::OnStart()
   QtDisplay d(
     GetMazeSize(),
     GetMazeSize(),
-    std::abs(m_rng_seed), //m_rng_seed may be any number.
+    GetNextMazeSeed(),
     11,
     11
   );

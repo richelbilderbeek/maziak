@@ -13,6 +13,7 @@ std::string ribi::maziak::to_str(const MazeSquare s) noexcept
     case MazeSquare::prisoner: return "prisoner";
     case MazeSquare::sword: return "sword";
     case MazeSquare::exit: return "exit";
+    case MazeSquare::treasure: return "treasure";
     default: break;
   }
   assert(s == MazeSquare::start);

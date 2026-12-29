@@ -17,10 +17,11 @@ enum class MazeSquare
   prisoner,
   sword,
   exit,
-  start //Initial starting position
+  start, //Initial starting position
+  treasure
 };
 
-constexpr std::array<MazeSquare, 7> get_all_maze_squares()
+constexpr std::array<MazeSquare, 8> get_all_maze_squares()
 {
   return
   {
@@ -30,7 +31,8 @@ constexpr std::array<MazeSquare, 7> get_all_maze_squares()
     MazeSquare::prisoner,
     MazeSquare::sword,
     MazeSquare::exit,
-    MazeSquare::start
+    MazeSquare::start,
+    MazeSquare::treasure
   };
 }
 
@@ -45,6 +47,7 @@ constexpr char to_char(const MazeSquare s) noexcept
     case MazeSquare::prisoner: return ':';
     case MazeSquare::sword: return '+';
     case MazeSquare::exit: return '!';
+    case MazeSquare::treasure: return '$';
     default: break;
   }
   assert(s == MazeSquare::start);

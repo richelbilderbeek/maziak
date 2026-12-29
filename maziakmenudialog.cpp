@@ -6,6 +6,7 @@
 #include <stdexcept>
 
 #include "maziakgame.h"
+#include "maziakhelper.h"
 #include "maziakterminal.h"
 
 ribi::maziak::MenuDialog::MenuDialog()
@@ -24,7 +25,7 @@ int ribi::maziak::MenuDialog::Execute(const std::vector<std::string>& argv) noex
   const int argc = static_cast<int>(argv.size());
   if (argc == 1)
   {
-    Terminal terminal{CreateTestGame1()};
+    Terminal terminal{Game{Maze(19, 15, CreateRandomSeed())}};
     terminal.Execute();
     return 0;
   }
@@ -53,7 +54,7 @@ std::string ribi::maziak::MenuDialog::GetAbout() const noexcept
   return
     "Maziak, version " + GetVersion() + "\n"
     "a simple maze game\n"
-    "Copyright (C) 2007-2017 Richel Bilderbeek\n"
+    "Copyright (C) 2007-2026 Richel Bilderbeek\n"
     "\n"
     "Maziak can be downloaded from https://github.com/richelbilderbeek/maziak\n"
     "Licenced under GPL 3.0"
@@ -76,7 +77,7 @@ std::string ribi::maziak::MenuDialog::GetHelp() const noexcept
 
 std::string ribi::maziak::MenuDialog::GetVersion() const noexcept
 {
-  return "3.2";
+  return "3.3";
 }
 
 std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noexcept
@@ -92,5 +93,6 @@ std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noe
     "2014-01-06: version 3.0: Seperated GUI from game logic, allow console gaming",
     "2015-12-11: version 3.1: Minor update",
     "2017-03-12: version 3.2: Added tests, simplified code",
+    "2026-12-29: version 3.3: Desktop version uses SFML. Each game has a new maze. Prisoners show the way temporarily. Added a treasure chest",
   };
 }

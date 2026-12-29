@@ -9,6 +9,8 @@
         <file alias="pics/Enemy2.png">docs/pics/Enemy2.png</file>
         <file alias="pics/Enemy1.png">docs/pics/Enemy1.png</file>
         <file alias="pics/Exit.png">docs/pics/Exit.png</file>
+        <file alias="pics/MaziakBackground.png">docs/pics/MaziakBackground.png</file>
+        <file alias="pics/Treasure.png">docs/pics/Treasure.png</file>
         <file alias="pics/Sword.png">docs/pics/Sword.png</file>
         <file alias="pics/Prisoner2.png">docs/pics/Prisoner2.png</file>
         <file alias="pics/Prisoner1.png">docs/pics/Prisoner1.png</file>

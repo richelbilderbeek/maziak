@@ -33,6 +33,10 @@ public:
   auto GetDifficulty() const noexcept { return m_difficulty; }
   auto GetRngSeed() const noexcept { return m_rng_seed; }
 
+  ///The random number generator seed for the next maze:
+  ///a random one, unless this dialog was given a seed
+  int GetNextMazeSeed() const;
+
   #ifndef NDEBUG
   void DisablePopups() noexcept { m_allow_popups = false; }
   const auto& GetUi() const noexcept { return *ui; }

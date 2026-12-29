@@ -27,3 +27,20 @@ void ribi::maziak::QtDisplay_test::display()
   QtDisplay q(n_cols, n_rows, rng_seed, view_width, view_height);
   q.show();
 }
+
+void ribi::maziak::QtDisplay_test::solution_is_shown_temporarily()
+{
+  QtDisplay q(19, 19, 42, 11, 11);
+  q.show();
+  teleport_to(q.GetSession().GetGame(), MazeSquare::prisoner);
+  QTRY_VERIFY(q.GetGame().GetDoShowSolution());
+  QTRY_VERIFY_WITH_TIMEOUT(!q.GetGame().GetDoShowSolution(), 10000);
+}
+
+void ribi::maziak::QtDisplay_test::escape_closes()
+{
+  QtDisplay q(19, 19, 42, 11, 11);
+  q.show();
+  QTest::keyClick(&q, Qt::Key_Escape);
+  QVERIFY(!q.isVisible());
+}

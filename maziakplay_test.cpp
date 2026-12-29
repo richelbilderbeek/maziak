@@ -147,6 +147,8 @@ BOOST_AUTO_TEST_CASE(maziak_terminal_is_played_until_quit)
   Terminal t{create_test_terminal1()};
   t.Execute();
   BOOST_CHECK(console.GetOutput().find("Please enter") != std::string::npos);
+  BOOST_CHECK(console.GetOutput().find("a: move left") != std::string::npos);
+  BOOST_CHECK(console.GetOutput().find("d: move right") != std::string::npos);
 }
 
 BOOST_AUTO_TEST_CASE(maziak_terminal_is_played_until_end_of_input)
@@ -260,4 +262,74 @@ BOOST_AUTO_TEST_CASE(maziak_find_first_throws_if_absent)
     while (true) m.Set(FindFirst(m, MazeSquare::sword), MazeSquare::empty),
     std::invalid_argument
   );
+}
+
+BOOST_AUTO_TEST_CASE(maziak_terminal_shows_the_solution_temporarily_when_played)
+{
+  //Waiting at the square of the prisoner
+  for (const int n_turns: { 1, 19, 21 })
+  {
+    std::string input;
+    for (int i = 0; i != n_turns; ++i) input += "x\n";
+    Console console(input);
+    Terminal t{create_test_terminal1()};
+    teleport_to(t, MazeSquare::prisoner);
+    t.Execute();
+    BOOST_CHECK_EQUAL(t.GetGame().GetDoShowSolution(), n_turns <= 20);
+  }
+}
+
+BOOST_AUTO_TEST_CASE(maziak_console_game_has_a_new_maze_each_time)
+{
+  //The first maze shown differs between games.
+  //As only a part of the maze is visible, play multiple games
+  std::set<std::string> outputs;
+  for (int i = 0; i != 10; ++i)
+  {
+    Console console("q\n");
+    MenuDialog().Execute({"maziak"});
+    outputs.insert(console.GetOutput());
+  }
+  BOOST_CHECK(outputs.size() > 1);
+}
+
+BOOST_AUTO_TEST_CASE(maziak_player_takes_the_treasure)
+{
+  Game g{CreateTestGame1()};
+  BOOST_CHECK_EQUAL(Count(MazeSquare::treasure, g.GetMaze()), 1);
+  const Coordinat c{FindFirst(g, MazeSquare::treasure)};
+  BOOST_CHECK(g.GetSprites(c).back() == Sprite::treasure);
+  teleport_to(g, MazeSquare::treasure);
+  g.RespondToCurrentSquare();
+  BOOST_CHECK_EQUAL(Count(MazeSquare::treasure, g.GetMaze()), 0);
+  BOOST_CHECK(g.GetState() == GameState::playing);
+}
+
+BOOST_AUTO_TEST_CASE(maziak_wide_and_high_mazes_can_be_played)
+{
+  for (const auto& size: { Coordinat(39, 7), Coordinat(7, 39), Coordinat(19, 15) })
+  {
+    for (int seed = 0; seed != 20; ++seed)
+    {
+      const Maze m(size.first, size.second, seed);
+      //Each square is either a wall or can reach the exit
+      std::set<Coordinat> reachable{FindExit(m)};
+      std::vector<Coordinat> todo{FindExit(m)};
+      while (!todo.empty())
+      {
+        const Coordinat c{todo.back()};
+        todo.pop_back();
+        for (const Coordinat& n: { get_above(c), get_below(c), get_left(c), get_right(c) })
+        {
+          if (!m.CanGet(n) || m.Get(n) == MazeSquare::wall || reachable.count(n)) continue;
+          reachable.insert(n);
+          todo.push_back(n);
+        }
+      }
+      const int n_squares{size.first * size.second};
+      BOOST_CHECK_EQUAL(static_cast<int>(reachable.size()), n_squares - Count(MazeSquare::wall, m));
+      Game g{m};
+      for (int i = 0; i != 20; ++i) g.MakeEnemiesMove(100, 100);
+    }
+  }
 }

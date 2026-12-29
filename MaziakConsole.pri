@@ -18,6 +18,7 @@ SOURCES += \
     $$PWD/maziakspritegrid.cpp \
     $$PWD/maziakintgrid.cpp \
     $$PWD/maziakgame.cpp \
+    $$PWD/maziaksession.cpp \
     $$PWD/maziakcoordinat.cpp \
     $$PWD/maziakplayer.cpp
 
@@ -40,6 +41,7 @@ HEADERS  += \
     $$PWD/maziakspritegrid.h \
     $$PWD/maziakintgrid.h \
     $$PWD/maziakgame.h \
+    $$PWD/maziaksession.h \
     $$PWD/maziakcoordinat.h \
     $$PWD/maziakplayer.h \
     $$PWD/maziakstopwatch.h

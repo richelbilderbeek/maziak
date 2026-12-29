@@ -18,6 +18,7 @@ BOOST_AUTO_TEST_CASE(maziak_maze_square_to_char)
   static_assert(to_char(MazeSquare::sword   ) == '+', "");
   static_assert(to_char(MazeSquare::exit    ) == '!', "");
   static_assert(to_char(MazeSquare::start   ) == '.', "");
+  static_assert(to_char(MazeSquare::treasure) == '$', "");
 }
 
 BOOST_AUTO_TEST_CASE(maziak_maze_square_to_str)

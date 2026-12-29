@@ -58,10 +58,11 @@ enum class Sprite
   prisoner1,
   prisoner2,
   sword,
+  treasure,
   exit
 };
 
-constexpr std::array<Sprite, 44> get_all_sprites() noexcept
+constexpr std::array<Sprite, 45> get_all_sprites() noexcept
 {
   return
   {
@@ -108,6 +109,7 @@ constexpr std::array<Sprite, 44> get_all_sprites() noexcept
     Sprite::prisoner1,
     Sprite::prisoner2,
     Sprite::sword,
+    Sprite::treasure,
     Sprite::exit
   };
 }

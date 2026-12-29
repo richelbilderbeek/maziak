@@ -50,6 +50,7 @@ char ribi::maziak::to_char(const ribi::maziak::Sprite sprite) noexcept //!OCLINT
     case Sprite::prisoner1: return ':';
     case Sprite::prisoner2: return ';';
     case Sprite::sword: return '+';
+    case Sprite::treasure: return '$';
     default: break;
   }
   assert(sprite == Sprite::exit);
@@ -103,6 +104,7 @@ std::string ribi::maziak::to_str(const Sprite sprite) noexcept //!OCLINT cannot 
     case Sprite::prisoner1: return "prisoner1";
     case Sprite::prisoner2: return "prisoner2";
     case Sprite::sword: return "sword";
+    case Sprite::treasure: return "treasure";
     default: break;
   }
   assert(sprite == Sprite::exit);

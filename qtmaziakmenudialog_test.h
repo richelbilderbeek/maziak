@@ -13,6 +13,7 @@ class QtMenuDialog_test : public QObject
 private slots:
   void about_is_triggered_by_a();
   void display();
+  void each_game_has_a_new_maze();
   void down_increases_difficulty();
   void instructions_is_triggered_by_i();
   void quit_is_triggered_by_esc();

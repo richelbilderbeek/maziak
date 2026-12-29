@@ -12,6 +12,7 @@ class QtGameWonDialog_test : public QObject
 
 private slots:
   void display();
+  void player_is_animated();
 };
 
 } //~namespace maziak

@@ -13,6 +13,8 @@ class QtDisplay_test : public QObject
 private slots:
   void constructor();
   void display();
+  void solution_is_shown_temporarily();
+  void escape_closes();
 };
 
 } //~namespace maziak

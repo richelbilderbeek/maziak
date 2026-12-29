@@ -18,7 +18,9 @@ ribi::maziak::QtGameWonDialog::QtGameWonDialog(QWidget *parent) :
   QDialog(parent),
   ui(new Ui::QtMaziakGameWonDialog),
   m_timer{new QTimer(this)},
-  m_allow_close(false)
+  m_animation_timer{new QTimer(this)},
+  m_allow_close(false),
+  m_frame{0}
 {
   ui->setupUi(this);
 
@@ -30,11 +32,26 @@ ribi::maziak::QtGameWonDialog::QtGameWonDialog(QWidget *parent) :
     &ribi::maziak::QtGameWonDialog::onTimer
   );
   m_timer->start();
+
+  m_animation_timer->setInterval(400);
+  QObject::connect(
+    m_animation_timer,
+    &QTimer::timeout,
+    this,
+    &ribi::maziak::QtGameWonDialog::onAnimationTimer
+  );
+  m_animation_timer->start();
 }
 
 ribi::maziak::QtGameWonDialog::~QtGameWonDialog() noexcept
 {
   delete ui;
+}
+
+void ribi::maziak::QtGameWonDialog::onAnimationTimer()
+{
+  m_frame = (m_frame + 1) % 2;
+  ShowPlayer();
 }
 
 void ribi::maziak::QtGameWonDialog::onTimer()
@@ -56,17 +73,21 @@ void ribi::maziak::QtGameWonDialog::keyPressEvent(QKeyEvent*)
 void ribi::maziak::QtGameWonDialog::showEvent(QShowEvent *)
 {
   //Rescale the pixmaps in a blocky retro way
-  for (auto p : { ui->label_picture, ui->label_text } )
-  {
-    p->setPixmap(
-      p->pixmap().scaled(
-        p->width(),
-        p->height(),
-        Qt::KeepAspectRatio, Qt::FastTransformation
-      )
-    );
-  }
+  ui->label_text->setPixmap(
+    ui->label_text->pixmap().scaled(
+      ui->label_text->size(), Qt::KeepAspectRatio, Qt::FastTransformation
+    )
+  );
+  ShowPlayer();
 }
 
-
-
+void ribi::maziak::QtGameWonDialog::ShowPlayer()
+{
+  //Rescale the pixmap in a blocky retro way
+  const QPixmap pixmap(
+    m_frame == 0 ? ":/maziak/pics/PlayerWon1.png" : ":/maziak/pics/PlayerWon2.png"
+  );
+  ui->label_picture->setPixmap(
+    pixmap.scaled(ui->label_picture->size(), Qt::KeepAspectRatio, Qt::FastTransformation)
+  );
+}

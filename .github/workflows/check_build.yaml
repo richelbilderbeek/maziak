@@ -32,7 +32,7 @@ jobs:
       - name: Install Qt and other dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev libboost-all-dev
+          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev libboost-all-dev libsfml-dev xvfb
 
 
       - name: Build the tests, with code coverage
@@ -60,8 +60,30 @@ jobs:
           fail_ci_if_error: false
           token: ${{ secrets.CODECOV_TOKEN }}
 
-      - name: Build the game
+      - name: Build and test the desktop version, which uses SFML
         run: |
           make distclean
-          qmake6 MaziakDesktopQt.pro
-          make --silent -j$(nproc)
+          mkdir -p build/sfml_test screenshots
+          cd build/sfml_test
+          qmake6 ../../MaziakDesktopSfmlTest.pro
+          make --silent -j$(nproc) debug
+          cd ../..
+          MAZIAK_SCREENSHOTS=screenshots xvfb-run -a -s "-screen 0 1280x800x24" build/sfml_test/MaziakDesktopSfmlTest
+
+      - name: Upload the screenshots of the desktop version
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maziak_desktop_screenshots
+          path: screenshots
+          if-no-files-found: ignore
+
+      - name: Build and test the browser version, which uses Qt
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          mkdir -p build/qt_test
+          cd build/qt_test
+          qmake6 ../../MaziakDesktopQtTest.pro
+          make --silent -j$(nproc) debug
+          ./MaziakDesktopQtTest

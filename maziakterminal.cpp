@@ -29,7 +29,7 @@ void ribi::maziak::Terminal::Execute()
     const std::set<Key> keys{RequestKeys()};
     if (keys.count(Key::quit)) return;
     m_game.PressKeys(keys);
-    m_game.RespondToCurrentSquare();
+    RespondToCurrentSquare();
     Tick();
   }
   std::cout << *this << '\n';
@@ -53,7 +53,7 @@ std::set<ribi::maziak::Key> ribi::maziak::Terminal::RequestKeys()
     {
       std::cout
         << "Please enter one of the following characters:" << '\n'
-        << "a: move right" << '\n'
+        << "a: move left" << '\n'
         << "s: move down" << '\n'
         << "d: move right" << '\n'
         << "w: move up" << '\n'
@@ -107,8 +107,12 @@ void ribi::maziak::Terminal::Tick()
   }
   if (m_t % 4 == 2) this->TogglePrisoners();
   if (m_t % 4 == 3) this->ToggleEnemies();
-  --m_do_show_solution_cnt;
-  m_game.SetDoShowSolution(m_do_show_solution_cnt >= 0);
+  //Hide the solution after some time
+  if (m_game.GetDoShowSolution())
+  {
+    --m_do_show_solution_cnt;
+    if (m_do_show_solution_cnt < 0) m_game.SetDoShowSolution(false);
+  }
 }
 
 void ribi::maziak::Terminal::TogglePrisoners() noexcept

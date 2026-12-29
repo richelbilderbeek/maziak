@@ -1,16 +1,24 @@
-#include <cassert>
-#include <memory>
-#include "maziakintgrid.h"
-#include "maziakmenudialog.h"
-#include "sfmlmaziakgamedialog.h"
-int main(int, char *[])
-{
-  #ifdef NDEBUG
-  //Must be really release mode
-  assert(1 == 2);
-  #endif
-  using namespace ribi::maziak;
-  ribi::maziak::SfmlGameDialog w;
-  w.Exec();
-}
+#include <exception>
+#include <iostream>
+#include <string>
 
+#include "sfmlmaziakapp.h"
+
+int main(int argc, char * argv[])
+{
+  try
+  {
+    ribi::maziak::SfmlApp app(ribi::maziak::FindResourcesFolder(argv[0]));
+    if (argc == 2 && std::string(argv[1]) == "--profile")
+    {
+      app.Profile(10.0);
+      return 0;
+    }
+    app.Exec();
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << "Error: " << e.what() << '\n';
+    return 1;
+  }
+}

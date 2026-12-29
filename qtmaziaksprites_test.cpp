@@ -23,3 +23,8 @@ void ribi::maziak::QtSprites_test::images_are_correct()
   }
 }
 
+
+void ribi::maziak::QtSprites_test::background_is_present()
+{
+  QVERIFY(!QPixmap(":/maziak/pics/MaziakBackground.png").isNull());
+}

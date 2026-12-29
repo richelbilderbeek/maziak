@@ -99,6 +99,7 @@ struct Game
   /// * If at a prisoner: show the solution
   /// * If at an enemy: start fighting animation
   /// * If at a sword: take the sword
+  /// * If at a treasure: take the treasure
   /// * If at the exit: game is done
   void RespondToCurrentSquare();
 

@@ -1,84 +1,40 @@
-# Builds the entire project
+# The desktop version of the game
 
-################################################################################
-# Files
-################################################################################
-# Source code of the project
-include(MaziakDesktopSfml.pri)
 include(MaziakConsole.pri)
+include(MaziakDesktopSfml.pri)
 
-# Entry point for this project
 SOURCES += main_sfml.cpp
-
-################################################################################
-# Compiling, linking and tools
-################################################################################
 
 CONFIG += c++17
 QMAKE_CXXFLAGS += -std=c++17
 
 # High warning levels
-# SFML goes bad with -Weffc++
-QMAKE_CXXFLAGS += -Wall -Wextra -Wnon-virtual-dtor -pedantic -Werror
+# SFML does not go well with -Weffc++
+QMAKE_CXXFLAGS += -Wall -Wextra -Wshadow -Wnon-virtual-dtor -pedantic -Werror
 
-!macx{
-  QMAKE_CXXFLAGS += -Wshadow
-}
-
-# Debug and release settings
+# Debug and release mode
 CONFIG += debug_and_release
+
+# In release mode, define NDEBUG
 CONFIG(release, debug|release) {
-
   DEFINES += NDEBUG
-
-  # GNU/Linux
-  unix:!macx {
-    # gprof
-    QMAKE_CXXFLAGS += -pg
-    QMAKE_LFLAGS += -pg
-  }
 }
 
-CONFIG(debug, debug|release) {
-
-  # GNU/Linux
-  unix:!macx {
-    # gcov
-    QMAKE_CXXFLAGS += -fprofile-arcs -ftest-coverage
-    LIBS += -lgcov
-
-    # helgrind, for helgrind and memcheck
-    QMAKE_LFLAGS += -pthread -Wl,--no-as-needed
-
-    # UBSAN
+# In debug mode, turn on UBSAN
+!win32 {
+  CONFIG(debug, debug|release) {
     QMAKE_CXXFLAGS += -fsanitize=undefined
     QMAKE_LFLAGS += -fsanitize=undefined
-    LIBS += -lubsan
   }
 }
 
-################################################################################
-# Qt5
-################################################################################
-QT += core gui
+# Qt is not used, only its build system
+CONFIG -= qt
 
-# QResources give this error
-QMAKE_CXXFLAGS += -Wno-unused-variable
-
-# Fixes
-#/usr/include/boost/math/constants/constants.hpp:277: error: unable to find numeric literal operator 'operator""Q'
-#   BOOST_DEFINE_MATH_CONSTANT(half, 5.000000000000000000000000000000000000e-01, "5.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-01")
-#   ^
-!mac{
-  QMAKE_CXXFLAGS += -fext-numeric-literals
+# SFML. On Windows, set the environment variable SFML_DIR
+# to the folder that SFML has been unzipped to
+win32 {
+  INCLUDEPATH += $$(SFML_DIR)/include
+  LIBS += -L$$(SFML_DIR)/lib
 }
-
-# Prevent Qt for failing with this error:
-# qrc_[*].cpp:400:44: error: ‘qInitResources_[*]__init_variable__’ defined but not used
-# [*]: the resource filename
-QMAKE_CXXFLAGS += -Wno-unused-variable
-
-################################################################################
-# SFML
-################################################################################
-LIBS += -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
+LIBS += -lsfml-graphics -lsfml-window -lsfml-system

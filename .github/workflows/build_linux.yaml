@@ -1,4 +1,5 @@
-# Check that the Qt version of the game builds on Linux
+# Check that the game builds on Linux:
+# the desktop version, that uses SFML, and the Qt version, that is used in browsers
 name: Build on Linux
 
 on:
@@ -11,12 +12,19 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Install Qt
+      - name: Install SFML and Qt
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev libgl-dev libboost-dev
+          sudo apt-get install -y qt6-base-dev libgl-dev libboost-dev libsfml-dev
 
-      - name: Build
+      - name: Build the desktop version
+        run: |
+          mkdir build_sfml
+          cd build_sfml
+          qmake6 ../MaziakDesktopSfml.pro
+          make -j4
+
+      - name: Build the Qt version
         run: |
           mkdir build
           cd build

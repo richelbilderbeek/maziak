@@ -77,19 +77,19 @@ std::vector<std::vector<MazeSquare>> CreatePopulatedMaze(
     0123456789012345678
 
  0  XXXXXXXXXXXXXXXXXXX
- 1  X!  X X+X.      X X
- 2  XXX X X XXX XXXXX X
- 3  XZX X X XZ  X:X X X
- 4  X X X X XXX X X X X
- 5  X   X X         X X
- 6  X XXX XXX XXXXXXX X
- 7  X                 X
- 8  X X XXXXX XXX XXXXX
- 9  X X X X X  +X     X
-10  X XXX XXX XXX XXXXX
-11  X X         X     X
-12  X X X X XXX XXXXX X
-13  X X+X X+X    ZX   X
+ 1  X!        X       X
+ 2  XXXXXXXXX X XXXXX X
+ 3  X X   X X       X X
+ 4  X XXX X XXXXX X X X
+ 5  X X X         X+X+X
+ 6  X X XXXXX XXX XXXXX
+ 7  X          ZX    ZX
+ 8  XXXXXXXXX XXXXXXXXX
+ 9  X              +X+X
+10  X X X X X XXXXXXX X
+11  X+X X.X X      :X X
+12  XXX XXXXXXX XXXXX X
+13  X$  XZ            X
 14  XXXXXXXXXXXXXXXXXXX
 
 */

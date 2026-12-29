@@ -38,6 +38,16 @@ void ribi::maziak::QtMenuDialog_test::down_increases_difficulty()
   QVERIFY(d.GetDifficulty() == Difficulty::hard);
 }
 
+void ribi::maziak::QtMenuDialog_test::each_game_has_a_new_maze()
+{
+  const QtMenuDialog d;
+  const int a{d.GetNextMazeSeed()};
+  const int b{d.GetNextMazeSeed()};
+  const int c{d.GetNextMazeSeed()};
+  QVERIFY(a != b || b != c);
+  QCOMPARE(QtMenuDialog(42).GetNextMazeSeed(), 42);
+}
+
 void ribi::maziak::QtMenuDialog_test::instructions_is_triggered_by_i()
 {
   QtMenuDialog d;

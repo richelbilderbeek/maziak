@@ -1,5 +1,13 @@
 # Screenshots
 
+![Maziak, version 3.3](screenshots/GameMaziak_3_3.png)
+
+![Maziak, version 3.3, a prisoner has shown the way to the exit](screenshots/GameMaziakSolution_3_3.png)
+
+![Maziak, version 3.3, the player is next to the treasure chest](screenshots/GameMaziakTreasure_3_3.png)
+
+![Maziak menu, version 3.3](screenshots/GameMaziakMenu_3_3.png)
+
 ![Maziak](screenshots/GameMaziak.png)
 
 ![Maziak, version 2.0](screenshots/GameMaziak_2_0.png)

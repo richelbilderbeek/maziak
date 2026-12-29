@@ -44,7 +44,7 @@ ribi::maziak::IntGrid
   const int mid_x = n_cols/2;
   const int mid_y = n_rows/2;
 
-  maze[mid_x][mid_y] = 0;
+  maze[mid_y][mid_x] = 0;
 
   std::vector<Coordinat > v;
   v.push_back(std::make_pair(mid_x,mid_y));

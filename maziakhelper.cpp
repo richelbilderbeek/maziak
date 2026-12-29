@@ -1,5 +1,8 @@
 #include "maziakhelper.h"
 
+#include <limits>
+#include <random>
+
 std::string ribi::maziak::CamelCasify(const std::string& s) noexcept
 {
   std::string t;
@@ -22,3 +25,10 @@ std::string ribi::maziak::CamelCasify(const std::string& s) noexcept
   return t;
 }
 
+
+int ribi::maziak::CreateRandomSeed()
+{
+  std::random_device device;
+  std::uniform_int_distribution<int> distribution(0, std::numeric_limits<int>::max());
+  return distribution(device);
+}

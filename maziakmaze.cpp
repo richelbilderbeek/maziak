@@ -33,15 +33,15 @@ void ribi::maziak::Maze::MakeEnemiesMove(
   const int minx = std::max(0,x - view_width );
   const int miny = std::max(0,y - view_height);
   const int maxy = std::min(get_n_rows(*this),y + view_height);
-  const int maxx = std::min(get_n_rows(*this),x + view_width);
+  const int maxx = std::min(get_n_cols(*this),x + view_width);
   assert(miny >= 0);
   assert(miny <= get_n_rows(*this));
   assert(maxy >= 0);
   assert(maxy <= get_n_rows(*this));
   assert(minx >= 0);
-  assert(minx <= get_n_rows(*this));
+  assert(minx <= get_n_cols(*this));
   assert(maxx >= 0);
-  assert(maxx <= get_n_rows(*this));
+  assert(maxx <= get_n_cols(*this));
   assert(miny <= maxy);
   assert(minx <= maxx);
   for (int row=miny; row!=maxy; ++row)
@@ -53,7 +53,7 @@ void ribi::maziak::Maze::MakeEnemiesMove(
       //msEnemy1 changes to msEnemy2
       //Only msEnemy2 moves, after moving turning to msEnemy1
       assert(col >= 0);
-      assert(col < get_n_rows(*this));
+      assert(col < get_n_cols(*this));
       const MazeSquare s = Get(Coordinat(col,row));
 
       if (s == MazeSquare::enemy)
@@ -242,6 +242,14 @@ std::vector<std::vector<ribi::maziak::MazeSquare>> ribi::maziak::CreatePopulated
       assert(maze[y][x] == MazeSquare::empty);
       maze[y][x] = MazeSquare::enemy;
       ++deadEndIterator;
+    }
+    //Place one treasure in the maze, if there is a dead end left
+    if (deadEndIterator != dead_ends.end())
+    {
+      const int x = (*deadEndIterator).first;
+      const int y = (*deadEndIterator).second;
+      assert(maze[y][x] == MazeSquare::empty);
+      maze[y][x] = MazeSquare::treasure;
     }
   }
   return maze;

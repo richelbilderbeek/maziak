@@ -138,6 +138,7 @@ ribi::maziak::Sprite ribi::maziak::GetSpriteAboveFloor(
       return prisoner_frame % 2 == 0 ? Sprite::prisoner1 : Sprite::prisoner2;
     }
     case MazeSquare::sword: return Sprite::sword;
+    case MazeSquare::treasure: return Sprite::treasure;
     default: break;
   }
   assert(maze.Get(c) == MazeSquare::exit);
@@ -360,6 +361,9 @@ void ribi::maziak::Game::RespondToCurrentSquare()
     case MazeSquare::sword:
       m_maze.Set(c, MazeSquare::empty);
       m_player.SetHasSword(true);
+      break;
+    case MazeSquare::treasure:
+      m_maze.Set(c, MazeSquare::empty);
       break;
     case MazeSquare::enemy:
       m_player.StartFighting();

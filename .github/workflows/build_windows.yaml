@@ -1,4 +1,4 @@
-# Build the Qt version of the game on Windows,
+# Build the desktop version of the game, that uses SFML, on Windows,
 # creating a Windows executable as a workflow artifact
 name: Build on Windows
 
@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Qt is only used for its build system, qmake.
       # Use MinGW (GCC), as the project uses GCC compiler flags
       - uses: jurplel/install-qt-action@v4
         with:
@@ -20,21 +21,33 @@ jobs:
           tools: 'tools_mingw1310'
           cache: true
 
+      # The SFML version must be built with the same version of GCC, which is 13.1.0
+      - name: Install SFML
+        shell: bash
+        run: |
+          curl -fsSL -o sfml.zip https://www.sfml-dev.org/files/SFML-2.6.1-windows-gcc-13.1.0-mingw-64-bit.zip
+          unzip -q sfml.zip
+
       - name: Build
         shell: cmd
         run: |
+          set SFML_DIR=%CD%\SFML-2.6.1
           mkdir build
           cd build
-          qmake ..\MaziakDesktopQt.pro
+          qmake ..\MaziakDesktopSfml.pro
           mingw32-make -j4 release
 
-      - name: Collect the executable and the Qt libraries it needs
-        shell: cmd
+      - name: Collect the executable and the files it needs
+        shell: bash
         run: |
-          mkdir maziak
-          copy build\release\MaziakDesktopQt.exe maziak\
-          copy LICENSE maziak\
-          windeployqt --release --no-translations maziak\MaziakDesktopQt.exe
+          mkdir -p maziak/docs
+          cp build/release/MaziakDesktopSfml.exe LICENSE maziak/
+          cp -r docs/pics maziak/docs/
+          cp -r fonts maziak/
+          cp SFML-2.6.1/bin/sfml-{graphics,window,system}-2.dll maziak/
+          mingw_folder=$(dirname "$(which g++)")
+          cp "$mingw_folder"/{libgcc_s_seh-1,libstdc++-6,libwinpthread-1}.dll maziak/
+          ls -R maziak | head -20
 
       - uses: actions/upload-artifact@v4
         with:
