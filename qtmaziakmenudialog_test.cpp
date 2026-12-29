@@ -1,6 +1,10 @@
 #include "qtmaziakmenudialog_test.h"
 
 #include <cassert>
+#include <string>
+
+#include <QApplication>
+#include <QTimer>
 
 #include "qtmaziakmenudialog.h"
 #include "ui_qtmaziakmenudialog.h"
@@ -210,4 +214,102 @@ void ribi::maziak::QtMenuDialog_test::up_decreases_difficulty()
   //Up again and nothing happens
   QTest::keyClick(&d, Qt::Key_Up, Qt::NoModifier);
   assert(d.GetDifficulty() == Difficulty::easy);
+}
+
+namespace {
+
+///Press a key in the menu and close the dialog that then opens.
+///Returns the type of that dialog
+std::string OpenAndCloseDialog(ribi::maziak::QtMenuDialog& d, const Qt::Key key)
+{
+  std::string class_name;
+  QTimer::singleShot(500, [&class_name, &d]()
+    {
+      for (QWidget * const widget: QApplication::topLevelWidgets())
+      {
+        if (widget == &d || !widget->isVisible()) continue;
+        class_name = widget->metaObject()->className();
+        widget->close();
+        return;
+      }
+    }
+  );
+  QTest::keyClick(&d, key);
+  return class_name;
+}
+
+} //~namespace
+
+void ribi::maziak::QtMenuDialog_test::about_is_shown_until_closed()
+{
+  QtMenuDialog d;
+  d.show();
+  QCOMPARE(OpenAndCloseDialog(d, Qt::Key_A), std::string("QMessageBox"));
+  QVERIFY(d.isVisible());
+}
+
+void ribi::maziak::QtMenuDialog_test::instructions_are_shown_until_closed()
+{
+  QtMenuDialog d;
+  d.show();
+  QCOMPARE(OpenAndCloseDialog(d, Qt::Key_I), std::string("ribi::maziak::QtInstructionsDialog"));
+  QVERIFY(d.isVisible());
+}
+
+void ribi::maziak::QtMenuDialog_test::maze_is_shown_until_closed()
+{
+  QtMenuDialog d;
+  d.show();
+  QCOMPARE(OpenAndCloseDialog(d, Qt::Key_S), std::string("ribi::maziak::QtDisplay"));
+  QVERIFY(d.isVisible());
+}
+
+void ribi::maziak::QtMenuDialog_test::menu_items_can_be_clicked()
+{
+  QtMenuDialog d;
+  d.DisablePopups();
+  d.show();
+  for (const QWidget * const widget: {
+    d.GetUi().widget_start, d.GetUi().widget_instructions, d.GetUi().widget_about }
+  )
+  {
+    QTest::mouseClick(&d, Qt::LeftButton, Qt::NoModifier, widget->geometry().center());
+    QVERIFY(d.isVisible());
+  }
+  QTest::mouseClick(&d, Qt::LeftButton, Qt::NoModifier, d.GetUi().widget_quit->geometry().center());
+  QVERIFY(!d.isVisible());
+}
+
+void ribi::maziak::QtMenuDialog_test::other_keys_are_ignored()
+{
+  QtMenuDialog d;
+  d.show();
+  QTest::keyClick(&d, Qt::Key_X);
+  QVERIFY(d.isVisible());
+  QVERIFY(d.GetDifficulty() == Difficulty::easy);
+}
+
+void ribi::maziak::QtMenuDialog_test::each_difficulty_is_drawn_differently()
+{
+  QtMenuDialog d;
+  d.show();
+  const QImage easy{d.grab().toImage()};
+  QTest::keyClick(&d, Qt::Key_Down);
+  const QImage medium{d.grab().toImage()};
+  QTest::keyClick(&d, Qt::Key_Down);
+  const QImage hard{d.grab().toImage()};
+  QVERIFY(easy != medium);
+  QVERIFY(medium != hard);
+  QVERIFY(easy != hard);
+}
+
+void ribi::maziak::QtMenuDialog_test::maze_size_increases_with_difficulty()
+{
+  QtMenuDialog d;
+  d.show();
+  QCOMPARE(d.GetMazeSize(), 19);
+  QTest::keyClick(&d, Qt::Key_Down);
+  QCOMPARE(d.GetMazeSize(), 499);
+  QTest::keyClick(&d, Qt::Key_Down);
+  QCOMPARE(d.GetMazeSize(), 999);
 }

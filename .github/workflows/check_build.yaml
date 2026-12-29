@@ -4,23 +4,7 @@ name: Check build
 
 on:
   push:
-    paths:
-      - .github/workflows/check_build.yaml
-      - "**.cpp"
-      - "**.h"
-      - "**.pro"
-      - "**.pri"
-      - "**.qrc"
-      - "**.ui"
   pull_request:
-    paths:
-      - .github/workflows/check_build.yaml
-      - "**.cpp"
-      - "**.h"
-      - "**.pro"
-      - "**.pri"
-      - "**.qrc"
-      - "**.ui"
   workflow_dispatch:
 
 jobs:
@@ -32,24 +16,15 @@ jobs:
       - name: Install Qt and other dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev libboost-all-dev libsfml-dev xvfb
+          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev libboost-all-dev libsfml-dev xvfb xdotool
 
-
-      - name: Build the tests, with code coverage
-        run: |
-          qmake6 "CONFIG+=debug" "QMAKE_CXXFLAGS+=--coverage" "QMAKE_LFLAGS+=--coverage" MaziakConsoleTest.pro
-          make --silent -j$(nproc)
-
-      - name: Run the tests
-        env:
-          QT_QPA_PLATFORM: offscreen
-        run: |
-          ./MaziakConsoleTest
-
+      # Builds all programs, runs these and all tests.
+      # This includes the tests of the requirements
       - name: Measure code coverage, fail if below 100%
         run: |
           pip install gcovr
-          gcovr --root . --exclude '.*_test\.cpp' --exclude '.*moc_.*' --exclude '.*qrc_.*' --exclude '.*ui_.*' --exclude '.*\.moc' --exclude-noncode-lines --print-summary --xml coverage.xml --fail-under-line 100
+          mkdir screenshots
+          MAZIAK_SCREENSHOTS=screenshots ./scripts/measure_coverage.sh
 
       - name: Upload code coverage to Codecov
         if: always()
@@ -60,16 +35,6 @@ jobs:
           fail_ci_if_error: false
           token: ${{ secrets.CODECOV_TOKEN }}
 
-      - name: Build and test the desktop version, which uses SFML
-        run: |
-          make distclean
-          mkdir -p build/sfml_test screenshots
-          cd build/sfml_test
-          qmake6 ../../MaziakDesktopSfmlTest.pro
-          make --silent -j$(nproc) debug
-          cd ../..
-          MAZIAK_SCREENSHOTS=screenshots xvfb-run -a -s "-screen 0 1280x800x24" build/sfml_test/MaziakDesktopSfmlTest
-
       - name: Upload the screenshots of the desktop version
         if: always()
         uses: actions/upload-artifact@v4
@@ -77,13 +42,3 @@ jobs:
           name: maziak_desktop_screenshots
           path: screenshots
           if-no-files-found: ignore
-
-      - name: Build and test the browser version, which uses Qt
-        env:
-          QT_QPA_PLATFORM: offscreen
-        run: |
-          mkdir -p build/qt_test
-          cd build/qt_test
-          qmake6 ../../MaziakDesktopQtTest.pro
-          make --silent -j$(nproc) debug
-          ./MaziakDesktopQtTest

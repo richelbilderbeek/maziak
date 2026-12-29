@@ -31,6 +31,9 @@ public:
   ~QtMenuDialog() noexcept;
 
   auto GetDifficulty() const noexcept { return m_difficulty; }
+  ///The width and height of the maze
+  int GetMazeSize() const;
+
   auto GetRngSeed() const noexcept { return m_rng_seed; }
 
   ///The random number generator seed for the next maze:
@@ -49,7 +52,6 @@ private:
   Difficulty m_difficulty;
   const int m_rng_seed;
 
-  int GetMazeSize() const;
   void keyPressEvent(QKeyEvent * event);
   void mousePressEvent(QMouseEvent * event);
   void paintEvent(QPaintEvent*);

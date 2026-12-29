@@ -1,5 +1,10 @@
 #include "qtmaziakdisplay_test.h"
+#include <QApplication>
+#include <QTimer>
+
 #include "qtmaziakdisplay.h"
+#include "qtmaziakgameoverdialog.h"
+#include "qtmaziakgamewondialog.h"
 #include "maziakgame.h"
 
 void ribi::maziak::QtDisplay_test::constructor()
@@ -43,4 +48,61 @@ void ribi::maziak::QtDisplay_test::escape_closes()
   q.show();
   QTest::keyClick(&q, Qt::Key_Escape);
   QVERIFY(!q.isVisible());
+}
+
+void ribi::maziak::QtDisplay_test::player_walks_with_arrow_keys()
+{
+  QtDisplay q(19, 19, 42, 11, 11);
+  q.show();
+  const Coordinat start{get_player_coordinat(q.GetGame())};
+  bool has_walked{false};
+  for (const auto key: { Qt::Key_Up, Qt::Key_Right, Qt::Key_Down, Qt::Key_Left })
+  {
+    QTest::keyClick(&q, key);
+    if (get_player_coordinat(q.GetGame()) != start) has_walked = true;
+  }
+  QVERIFY(has_walked);
+}
+
+void ribi::maziak::QtDisplay_test::game_won_dialog_is_shown_and_can_be_closed()
+{
+  QtDisplay q(19, 19, 42, 11, 11);
+  q.show();
+  teleport_to(q.GetSession().GetGame(), MazeSquare::exit);
+  //The dialog can be closed after 2.5 seconds
+  bool is_shown{false};
+  QTimer::singleShot(3000, [&is_shown]()
+    {
+      QWidget * const dialog{QApplication::activeModalWidget()};
+      is_shown = dynamic_cast<QtGameWonDialog*>(dialog) != nullptr;
+      QTest::keyClick(dialog, Qt::Key_Space);
+    }
+  );
+  q.exec();
+  QVERIFY(is_shown);
+  QVERIFY(q.GetGame().GetState() == GameState::has_won);
+}
+
+void ribi::maziak::QtDisplay_test::game_over_dialog_is_shown_and_can_be_closed()
+{
+  QtDisplay q(19, 19, 42, 11, 11);
+  q.show();
+  //The first fight uses up the sword, the second fight is lost
+  Session& session{q.GetSession()};
+  for (int i = 0; i != 2; ++i)
+  {
+    teleport_to(session.GetGame(), MazeSquare::enemy);
+    for (int j = 0; j != 20; ++j) session.Respond({});
+  }
+  QVERIFY(q.GetGame().GetState() == GameState::game_over);
+  bool is_shown{false};
+  QTimer::singleShot(3000, [&is_shown]()
+    {
+      QWidget * const dialog{QApplication::activeModalWidget()};
+      is_shown = dynamic_cast<QtGameOverDialog*>(dialog) != nullptr;
+      QTest::keyClick(dialog, Qt::Key_Space);
+    }
+  );
+  q.exec();
+  QVERIFY(is_shown);
 }

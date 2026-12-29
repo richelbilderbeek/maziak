@@ -12,6 +12,7 @@ class QtGameOverDialog_test : public QObject
 
 private slots:
   void display();
+  void can_be_clicked_away_after_some_time();
 };
 
 } //~namespace maziak

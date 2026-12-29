@@ -32,7 +32,6 @@ class QtDisplay : public QDialog
 
 public:
 
-  typedef unsigned int WORD;
 
   explicit QtDisplay(
     const int n_cols,
@@ -87,7 +86,6 @@ private:
   void paintEvent(QPaintEvent * event);
 };
 
-std::map<QtDisplay::WORD,Key> CreateDefaultKeys() noexcept;
 
 int get_n_cols(const QtDisplay& q) noexcept;
 int get_n_rows(const QtDisplay& q) noexcept;

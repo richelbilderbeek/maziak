@@ -22,6 +22,8 @@ ribi::maziak::GameState ribi::maziak::Player::AnimateFighting() noexcept
     {
       if (!HasSword())
       {
+        //Keep showing the last frame of the fight
+        m_fighting_frame = 12;
         return GameState::game_over;
       }
       m_fighting_frame = 0;

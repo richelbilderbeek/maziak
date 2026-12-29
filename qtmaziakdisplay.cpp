@@ -50,17 +50,6 @@ ribi::maziak::QtDisplay::QtDisplay(
   }
 }
 
-std::map<ribi::maziak::QtDisplay::WORD,ribi::maziak::Key>
-ribi::maziak::CreateDefaultKeys() noexcept
-{
-  std::map<QtDisplay::WORD, Key> m;
-  m.insert(std::make_pair(Qt::Key_Up   ,Key::up   ));
-  m.insert(std::make_pair(Qt::Key_Right,Key::right));
-  m.insert(std::make_pair(Qt::Key_Down ,Key::down ));
-  m.insert(std::make_pair(Qt::Key_Left ,Key::left ));
-  return m;
-}
-
 int ribi::maziak::get_n_cols(const QtDisplay& q) noexcept
 {
   return get_n_cols(q.GetGame());
@@ -152,7 +141,6 @@ void ribi::maziak::QtDisplay::OnGameOver()
 {
   this->hide();
   QtGameOverDialog * const f{new QtGameOverDialog(this)};
-  f->show();
   f->exec();
   close();
 }
@@ -161,8 +149,6 @@ void ribi::maziak::QtDisplay::OnGameWon()
 {
   this->hide();
   QtGameWonDialog * const f{new QtGameWonDialog(this)};
-  this->hide();
-  f->show();
   f->exec();
   close();
 }

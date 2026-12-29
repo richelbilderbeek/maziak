@@ -15,6 +15,9 @@ private slots:
   void display();
   void solution_is_shown_temporarily();
   void escape_closes();
+  void player_walks_with_arrow_keys();
+  void game_won_dialog_is_shown_and_can_be_closed();
+  void game_over_dialog_is_shown_and_can_be_closed();
 };
 
 } //~namespace maziak

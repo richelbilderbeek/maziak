@@ -100,27 +100,13 @@ void ribi::maziak::QtMenuDialog::keyPressEvent(QKeyEvent * event)
   switch (event->key())
   {
     case Qt::Key_Up:
-    {
-      switch (m_difficulty)
-      {
-        case Difficulty::easy: return;
-        case Difficulty::medium: m_difficulty = Difficulty::easy; repaint(); return;
-        case Difficulty::hard: m_difficulty = Difficulty::medium; repaint(); return;
-      }
-      assert(!"Should not get here"); //!OCLINT accepted idiom
+      m_difficulty = m_difficulty == Difficulty::hard ? Difficulty::medium : Difficulty::easy;
+      repaint();
       return;
-    }
     case Qt::Key_Down:
-    {
-      switch (m_difficulty)
-      {
-        case Difficulty::easy: m_difficulty = Difficulty::medium; repaint(); return;
-        case Difficulty::medium: m_difficulty = Difficulty::hard; repaint(); return;
-        case Difficulty::hard: return;
-      }
-      assert(!"Should not get here"); //!OCLINT accepted idiom
+      m_difficulty = m_difficulty == Difficulty::easy ? Difficulty::medium : Difficulty::hard;
+      repaint();
       return;
-    }
     case Qt::Key_S: OnStart(); break;
     case Qt::Key_I: OnInstructions(); break;
     case Qt::Key_A: OnAbout(); break;
@@ -154,8 +140,6 @@ void ribi::maziak::QtMenuDialog::paintEvent(QPaintEvent*)
       case Difficulty::hard:
         pixmap = QPixmap(":/maziak/pics/PlayerScared.png");
         break;
-      default:
-        assert(!"Should not get here");
     }
     assert(!pixmap.isNull());
     painter.drawPixmap(ui->widget_top_left->geometry(),pixmap);
@@ -174,8 +158,6 @@ void ribi::maziak::QtMenuDialog::paintEvent(QPaintEvent*)
       case Difficulty::hard:
         pixmap = QPixmap(":/maziak/pics/Fight4.png");
         break;
-      default:
-        assert(!"Should not get here");
     }
     assert(!pixmap.isNull());
     painter.drawPixmap(ui->widget_top_right->geometry(),pixmap);
@@ -237,13 +219,11 @@ int ribi::maziak::QtMenuDialog::GetMazeSize() const
 {
   switch (m_difficulty)
   {
-    case Difficulty::easy  : return  19;
-    //case Difficulty::easy  : return  99;
+    case Difficulty::easy: return 19;
     case Difficulty::medium: return 499;
-    case Difficulty::hard  : return 999;
+    case Difficulty::hard: break;
   }
-  assert(!"Should not get here");
-  throw std::logic_error("Unsupported value of mDifficulty");
+  return 999;
 }
 
 int ribi::maziak::QtMenuDialog::GetNextMazeSeed() const

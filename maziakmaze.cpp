@@ -44,34 +44,30 @@ void ribi::maziak::Maze::MakeEnemiesMove(
   assert(maxx <= get_n_cols(*this));
   assert(miny <= maxy);
   assert(minx <= maxx);
+  //First collect the enemies, so that each enemy moves at most one square
+  std::vector<Coordinat> enemies;
   for (int row=miny; row!=maxy; ++row)
   {
-    assert(row >= 0);
-    assert(row < get_n_rows(*this));
     for (int col=minx; col!=maxx; ++col)
     {
-      //msEnemy1 changes to msEnemy2
-      //Only msEnemy2 moves, after moving turning to msEnemy1
-      assert(col >= 0);
-      assert(col < get_n_cols(*this));
-      const MazeSquare s = Get(Coordinat(col,row));
-
-      if (s == MazeSquare::enemy)
-      {
-        //msEnemy 2 tries to walk and becomes msEnemy1
-        std::vector<Coordinat > moves;
-        if (row > y && row >        1 && Get(Coordinat(col,row-1)) == MazeSquare::empty) moves.push_back(std::make_pair(col,row-1));
-        if (col < x && col < maxx - 1 && Get(Coordinat(col+1,row)) == MazeSquare::empty) moves.push_back(std::make_pair(col+1,row));
-        if (row < y && row < maxy - 1 && Get(Coordinat(col,row+1)) == MazeSquare::empty) moves.push_back(std::make_pair(col,row+1));
-        if (col > x && col >        1 && Get(Coordinat(col-1,row)) == MazeSquare::empty) moves.push_back(std::make_pair(col-1,row));
-        //Pick a random move
-        if (!moves.empty())
-        {
-          std::shuffle(std::begin(moves),std::end(moves), rng_engine);
-          Set(moves[0], MazeSquare::enemy);
-          Set(Coordinat(col,row), MazeSquare::empty);
-        }
-      }
+      if (Get(Coordinat(col,row)) == MazeSquare::enemy) enemies.push_back(Coordinat(col,row));
+    }
+  }
+  for (const Coordinat& enemy: enemies)
+  {
+    const int col{enemy.first};
+    const int row{enemy.second};
+    std::vector<Coordinat> moves;
+    if (row > y && row >        1 && Get(Coordinat(col,row-1)) == MazeSquare::empty) moves.push_back(std::make_pair(col,row-1));
+    if (col < x && col < maxx - 1 && Get(Coordinat(col+1,row)) == MazeSquare::empty) moves.push_back(std::make_pair(col+1,row));
+    if (row < y && row < maxy - 1 && Get(Coordinat(col,row+1)) == MazeSquare::empty) moves.push_back(std::make_pair(col,row+1));
+    if (col > x && col >        1 && Get(Coordinat(col-1,row)) == MazeSquare::empty) moves.push_back(std::make_pair(col-1,row));
+    //Pick a random move
+    if (!moves.empty())
+    {
+      std::shuffle(std::begin(moves),std::end(moves), rng_engine);
+      Set(moves[0], MazeSquare::enemy);
+      Set(enemy, MazeSquare::empty);
     }
   }
 }
