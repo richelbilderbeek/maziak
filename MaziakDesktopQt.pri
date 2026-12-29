@@ -4,7 +4,8 @@ SOURCES += \
     $$PWD/qtmaziakinstructionsdialog.cpp \
     $$PWD/qtmaziakgamewondialog.cpp \
     $$PWD/qtmaziakgameoverdialog.cpp \
-    $$PWD/qtmaziaksprites.cpp
+    $$PWD/qtmaziaksprites.cpp \
+    $$PWD/qtmusic.cpp
 
 HEADERS  += \
     $$PWD/qtmaziakmenudialog.h \
@@ -12,7 +13,8 @@ HEADERS  += \
     $$PWD/qtmaziakinstructionsdialog.h \
     $$PWD/qtmaziakgamewondialog.h \
     $$PWD/qtmaziakgameoverdialog.h \
-    $$PWD/qtmaziaksprites.h
+    $$PWD/qtmaziaksprites.h \
+    $$PWD/qtmusic.h
 
 
 FORMS += \

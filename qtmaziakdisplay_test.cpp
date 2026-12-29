@@ -5,6 +5,7 @@
 #include "qtmaziakdisplay.h"
 #include "qtmaziakgameoverdialog.h"
 #include "qtmaziakgamewondialog.h"
+#include "qtmusic.h"
 #include "maziakgame.h"
 
 void ribi::maziak::QtDisplay_test::constructor()
@@ -105,4 +106,15 @@ void ribi::maziak::QtDisplay_test::game_over_dialog_is_shown_and_can_be_closed()
   );
   q.exec();
   QVERIFY(is_shown);
+}
+
+void ribi::maziak::QtDisplay_test::music_can_be_toggled()
+{
+  QtDisplay q(19, 19, 42, 11, 11);
+  q.show();
+  const bool is_on{QtMusic::Get().IsOn()};
+  QTest::keyClick(&q, Qt::Key_M);
+  QCOMPARE(QtMusic::Get().IsOn(), !is_on);
+  QTest::keyClick(&q, Qt::Key_M);
+  QCOMPARE(QtMusic::Get().IsOn(), is_on);
 }

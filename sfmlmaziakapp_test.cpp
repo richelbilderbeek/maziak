@@ -13,11 +13,18 @@
 
 using namespace ribi::maziak;
 
+//No sound card is needed: the music is played by a silent one.
 //These tests need a screen, use for example 'xvfb-run' when there is none.
 //If the environment variable MAZIAK_SCREENSHOTS is set to a folder,
 //the screenshots are saved there
 
 namespace {
+
+///Use a silent sound card, also when there is a real one
+struct SilentSoundCard
+{
+  SilentSoundCard() { setenv("ALSOFT_DRIVERS", "null", 1); }
+};
 
 SfmlApp CreateApp(const int rng_seed = 42)
 {
@@ -137,6 +144,8 @@ void LoseGame(SfmlApp& app)
 }
 
 } //~namespace
+
+BOOST_GLOBAL_FIXTURE(SilentSoundCard);
 
 BOOST_AUTO_TEST_CASE(sfml_menu_selects_difficulty_with_keyboard)
 {
@@ -313,14 +322,22 @@ BOOST_AUTO_TEST_CASE(sfml_resources_folder_must_be_found)
   std::filesystem::current_path(folder);
 }
 
-BOOST_AUTO_TEST_CASE(sfml_pictures_must_be_present)
+BOOST_AUTO_TEST_CASE(sfml_music_and_pictures_must_be_present)
 {
-  //A folder with only the font
+  //A folder with only the font, then with the music too
   const auto folder = std::filesystem::temp_directory_path() / "maziak_only_font";
   std::filesystem::create_directories(folder / "fonts");
+  std::filesystem::create_directories(folder / "docs");
   std::filesystem::copy(
     std::filesystem::path(FindResourcesFolder(".")) / "fonts",
     folder / "fonts",
+    std::filesystem::copy_options::recursive | std::filesystem::copy_options::overwrite_existing
+  );
+  //Without music
+  BOOST_CHECK_THROW(SfmlApp(folder.string()), std::runtime_error);
+  std::filesystem::copy(
+    std::filesystem::path(FindResourcesFolder(".")) / "docs" / "music",
+    folder / "docs" / "music",
     std::filesystem::copy_options::recursive | std::filesystem::copy_options::overwrite_existing
   );
   SfmlApp app(folder.string());
@@ -702,4 +719,37 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_profile)
   app.Profile(0.1);
   BOOST_CHECK_EQUAL(get_n_cols(app.GetSession().GetGame()), GetMazeSize(Difficulty::hard));
   BOOST_CHECK(!app.GetWindow().isOpen());
+}
+
+/// Tests R18.1: The starting menu has music that fits the style of the game
+BOOST_AUTO_TEST_CASE(sfml_requirements_menu_music)
+{
+  const SfmlApp app{CreateApp()};
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
+  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Playing);
+  BOOST_CHECK(app.GetMusic().getLoop());
+}
+
+/// Tests R18.2: The game has music that fits the style of the game
+BOOST_AUTO_TEST_CASE(sfml_requirements_maze_music)
+{
+  SfmlApp app{CreateApp()};
+  Press(app, sf::Keyboard::S);
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "maze");
+  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Playing);
+  Press(app, sf::Keyboard::Escape);
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
+}
+
+/// Tests R18.3: `M` turns the music off and on
+BOOST_AUTO_TEST_CASE(sfml_requirements_toggle_music)
+{
+  SfmlApp app{CreateApp()};
+  BOOST_CHECK(app.GetMusic().getVolume() > 0.0f);
+  Press(app, sf::Keyboard::M);
+  BOOST_CHECK_EQUAL(app.GetMusic().getVolume(), 0.0f);
+  Press(app, sf::Keyboard::S); //Stays off in the maze
+  BOOST_CHECK_EQUAL(app.GetMusic().getVolume(), 0.0f);
+  Press(app, sf::Keyboard::M);
+  BOOST_CHECK(app.GetMusic().getVolume() > 0.0f);
 }

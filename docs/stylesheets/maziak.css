@@ -1,0 +1,164 @@
+/* The theme of the website, in the style of the game:
+   black walls, white roads and the sprites and colors of the game */
+
+:root {
+  --maziak-red: #ff0000;
+  --maziak-gold: #b89400;
+  --maziak-yellow: #ffff00;
+  --maziak-green: #008000;
+  --md-text-font: "Courier New", Courier, monospace;
+  --md-typeset-a-color: var(--maziak-green);
+  --md-accent-fg-color: var(--maziak-red);
+}
+
+/* The menu of the game has a maze as background */
+body {
+  background: url("../pics/MaziakBackground.png") repeat;
+  image-rendering: pixelated;
+}
+
+/* The page is a white road, with black walls */
+.md-content__inner {
+  background: #ffffff;
+  border: 12px solid #000000;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 1rem 1rem;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+.md-sidebar__scrollwrap {
+  background: #ffffff;
+}
+
+.md-header,
+.md-footer,
+.md-footer-meta {
+  background: #000000;
+}
+
+.md-header {
+  border-bottom: 4px solid var(--maziak-yellow);
+}
+
+.md-header__title {
+  font-weight: bold;
+}
+
+/* All sprites are 24 x 24 pixels and are shown in a blocky, retro way */
+.md-typeset h1::before,
+.md-typeset h2::before,
+.md-typeset hr::before,
+.md-footer__inner::before {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  content: "";
+  display: inline-block;
+  image-rendering: pixelated;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  color: #000000;
+  font-weight: bold;
+  letter-spacing: 0;
+}
+
+/* The player that cheers */
+.md-typeset h1::before {
+  animation: maziak-player 0.8s steps(1) infinite;
+  background-image: url("../pics/PlayerWon1.png");
+  height: 72px;
+  margin-right: 12px;
+  vertical-align: middle;
+  width: 72px;
+}
+
+@keyframes maziak-player {
+  0% { background-image: url("../pics/PlayerWon1.png"); }
+  50% { background-image: url("../pics/PlayerWon2.png"); }
+}
+
+/* What the player encounters in the maze */
+.md-typeset h2::before {
+  background-image: url("../pics/Sword.png");
+  height: 48px;
+  margin-right: 10px;
+  vertical-align: middle;
+  width: 48px;
+}
+
+.md-typeset h2:nth-of-type(4n + 2)::before {
+  animation: maziak-enemy 1.8s steps(1) infinite;
+  background-image: url("../pics/Enemy1.png");
+}
+
+.md-typeset h2:nth-of-type(4n + 3)::before {
+  animation: maziak-prisoner 1.6s steps(1) infinite;
+  background-image: url("../pics/Prisoner1.png");
+}
+
+.md-typeset h2:nth-of-type(4n)::before {
+  background-image: url("../pics/Treasure.png");
+}
+
+@keyframes maziak-enemy {
+  0% { background-image: url("../pics/Enemy1.png"); }
+  50% { background-image: url("../pics/Enemy2.png"); }
+}
+
+@keyframes maziak-prisoner {
+  0% { background-image: url("../pics/Prisoner1.png"); }
+  50% { background-image: url("../pics/Prisoner2.png"); }
+}
+
+/* Swords as bullets */
+.md-typeset .md-content__inner > ul > li,
+.md-content__inner > ul > li {
+  list-style-image: none;
+  list-style-type: none;
+  position: relative;
+}
+
+.md-content__inner > ul > li::before {
+  background: url("../pics/Sword.png") no-repeat;
+  background-size: 100% 100%;
+  content: "";
+  height: 18px;
+  image-rendering: pixelated;
+  left: -26px;
+  position: absolute;
+  top: 1px;
+  width: 18px;
+}
+
+.md-typeset table:not([class]) {
+  border: 3px solid #000000;
+  border-radius: 0;
+}
+
+.md-typeset table:not([class]) th {
+  background: #000000;
+  color: var(--maziak-yellow);
+}
+
+/* At the end of the page is the exit of the maze */
+.md-footer__inner::before {
+  background-image: url("../pics/Exit.png");
+  height: 72px;
+  margin: 8px;
+  width: 72px;
+}
+
+/* Do not animate for visitors that prefer no movement */
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset h1::before,
+  .md-typeset h2::before {
+    animation: none !important;
+  }
+}
+
+.md-logo img { image-rendering: pixelated; }

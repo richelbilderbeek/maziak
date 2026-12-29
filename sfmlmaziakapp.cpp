@@ -17,7 +17,10 @@ ribi::maziak::SfmlApp::SfmlApp(
 ) : m_difficulty{Difficulty::easy},
     m_font{},
     m_is_full_screen{false},
+    m_is_music_on{true},
     m_keys{},
+    m_music{},
+    m_music_track{},
     m_resources_folder{resources_folder},
     m_rng_seed{rng_seed},
     m_screen{Screen::menu},
@@ -31,6 +34,7 @@ ribi::maziak::SfmlApp::SfmlApp(
     throw std::runtime_error("Cannot load the font");
   }
   OpenWindow(false);
+  PlayMusic("menu");
 }
 
 void ribi::maziak::SfmlApp::Advance(const double secs)
@@ -310,6 +314,11 @@ void ribi::maziak::SfmlApp::HandleEvent(const sf::Event& event)
 
 void ribi::maziak::SfmlApp::HandleKeyPressed(const sf::Keyboard::Key key)
 {
+  if (key == sf::Keyboard::M && (m_screen == Screen::menu || m_screen == Screen::maze))
+  {
+    ToggleMusic();
+    return;
+  }
   switch (m_screen)
   {
     case Screen::menu:
@@ -380,6 +389,25 @@ void ribi::maziak::SfmlApp::OpenWindow(const bool is_full_screen)
   }
 }
 
+void ribi::maziak::SfmlApp::PlayMusic(const std::string& track)
+{
+  if (track == m_music_track) return;
+  m_music_track = track;
+  if (!m_music.openFromFile(m_resources_folder + "/docs/music/" + track + ".wav"))
+  {
+    throw std::runtime_error("Cannot load the music " + track);
+  }
+  m_music.setLoop(true);
+  m_music.setVolume(m_is_music_on ? 40.0f : 0.0f);
+  m_music.play();
+}
+
+void ribi::maziak::SfmlApp::ToggleMusic()
+{
+  m_is_music_on = !m_is_music_on;
+  m_music.setVolume(m_is_music_on ? 40.0f : 0.0f);
+}
+
 void ribi::maziak::SfmlApp::Profile(const double secs)
 {
   StartMaze(GetMazeSize(Difficulty::hard), 31, 42);
@@ -420,6 +448,7 @@ void ribi::maziak::SfmlApp::SetScreen(const Screen screen)
   //Only the maze is shown full screen
   const bool is_full_screen{screen == Screen::maze};
   if (is_full_screen != m_is_full_screen) OpenWindow(is_full_screen);
+  PlayMusic(screen == Screen::maze ? "maze" : "menu");
 }
 
 void ribi::maziak::SfmlApp::SetViewSize(const sf::Vector2f& size)

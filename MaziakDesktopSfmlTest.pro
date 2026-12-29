@@ -37,7 +37,7 @@ win32 {
   INCLUDEPATH += $$(SFML_DIR)/include
   LIBS += -L$$(SFML_DIR)/lib
 }
-LIBS += -lsfml-graphics -lsfml-window -lsfml-system
+LIBS += -lsfml-audio -lsfml-graphics -lsfml-window -lsfml-system
 
 # Boost.Test
 LIBS += -lboost_unit_test_framework

@@ -17,6 +17,8 @@ private slots:
   void instructions_are_shown_until_closed();
   void maze_is_shown_until_closed();
   void menu_items_can_be_clicked();
+  void menu_and_maze_have_music();
+  void unknown_music_is_an_error();
   void other_keys_are_ignored();
   void each_difficulty_is_drawn_differently();
   void maze_size_increases_with_difficulty();

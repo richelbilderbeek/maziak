@@ -9,6 +9,11 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the game, using its sprites
+extra_css = [
+  "stylesheets/maziak.css",
+]
+
 nav = [
   { "Start" = "README.md"},
   "play.md",
@@ -23,8 +28,8 @@ nav = [
 variant = "classic"
 palette.primary = "black"
 
-favicon = "icon.png"
-logo = "icon.png"
+favicon = "pics/Sword.png"
+logo = "pics/Sword.png"
 
 # https://zensical.org/docs/setup/language/
 language = "en"

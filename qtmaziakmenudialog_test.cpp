@@ -8,6 +8,7 @@
 
 #include "qtmaziakmenudialog.h"
 #include "ui_qtmaziakmenudialog.h"
+#include "qtmusic.h"
 
 void ribi::maziak::QtMenuDialog_test::about_is_triggered_by_a()
 {
@@ -312,4 +313,26 @@ void ribi::maziak::QtMenuDialog_test::maze_size_increases_with_difficulty()
   QCOMPARE(d.GetMazeSize(), 499);
   QTest::keyClick(&d, Qt::Key_Down);
   QCOMPARE(d.GetMazeSize(), 999);
+}
+
+void ribi::maziak::QtMenuDialog_test::menu_and_maze_have_music()
+{
+  QtMenuDialog d;
+  d.show();
+  QCOMPARE(QtMusic::Get().GetTrack(), std::string("menu"));
+  std::string track_in_maze;
+  QTimer::singleShot(300, [&track_in_maze]() { track_in_maze = QtMusic::Get().GetTrack(); });
+  OpenAndCloseDialog(d, Qt::Key_S);
+  QCOMPARE(track_in_maze, std::string("maze"));
+  QCOMPARE(QtMusic::Get().GetTrack(), std::string("menu"));
+  const bool is_on{QtMusic::Get().IsOn()};
+  QTest::keyClick(&d, Qt::Key_M);
+  QCOMPARE(QtMusic::Get().IsOn(), !is_on);
+  QTest::keyClick(&d, Qt::Key_M);
+}
+
+void ribi::maziak::QtMenuDialog_test::unknown_music_is_an_error()
+{
+  QVERIFY_THROWS_EXCEPTION(std::runtime_error, QtMusic::Get().Play("nonsense"));
+  QtMusic::Get().Play("menu");
 }

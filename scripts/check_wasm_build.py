@@ -6,7 +6,8 @@ Usage: python3 check_wasm_build.py FOLDER
 FOLDER must contain the 'index.html' of the WebAssembly build.
 Opens the game in headless Chrome, takes a screenshot of the menu,
 presses 'S' to start a game and takes a screenshot of the maze.
-Fails if the page has errors or if the screenshots show nothing.
+Fails if the page has errors, if the screenshots show nothing
+or if there is no music.
 """
 import functools
 import http.server
@@ -46,6 +47,14 @@ with sync_playwright() as p:
     if n_colors(menu) < 10:
         problems.append("the menu screenshot is (nearly) blank")
 
+    # The music may only start after a key press or click
+    page.mouse.click(400, 5)
+    page.wait_for_timeout(1_000)
+    is_playing = "Boolean(window.maziakMusic) && !window.maziakMusic.paused"
+    if not page.evaluate(is_playing):
+        problems.append("there is no music in the menu")
+    menu_track = page.evaluate("window.maziakMusic ? window.maziakMusic.src : ''")
+
     # Start a game
     page.mouse.click(400, 360)
     page.keyboard.press("s")
@@ -55,6 +64,11 @@ with sync_playwright() as p:
     # The maze only uses a few colors, so compare with the menu instead
     if maze == menu:
         problems.append("pressing 'S' did not change the screen")
+
+    if not page.evaluate(is_playing):
+        problems.append("there is no music in the maze")
+    if page.evaluate("window.maziakMusic ? window.maziakMusic.src : ''") == menu_track:
+        problems.append("the maze has the same music as the menu")
 
     browser.close()
 

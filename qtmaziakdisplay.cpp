@@ -25,6 +25,7 @@
 #include "qtmaziakgameoverdialog.h"
 #include "qtmaziakgamewondialog.h"
 #include "maziaksolutionmaze.h"
+#include "qtmusic.h"
 
 
 
@@ -74,6 +75,7 @@ void ribi::maziak::QtDisplay::keyPressEvent(QKeyEvent* e)
     case Qt::Key_Down : m_keys.insert(Key::down ); break;
     case Qt::Key_Left : m_keys.insert(Key::left ); break;
     case Qt::Key_Escape: close(); return;
+    case Qt::Key_M: QtMusic::Get().Toggle(); return;
   }
   m_session.Respond(m_keys);
   CheckEnd();
@@ -133,6 +135,7 @@ void ribi::maziak::QtDisplay::CheckEnd()
 {
   if (m_has_ended || GetGame().GetState() == GameState::playing) return;
   m_has_ended = true;
+  QtMusic::Get().Play("menu");
   if (GetGame().GetState() == GameState::has_won) OnGameWon();
   else OnGameOver();
 }

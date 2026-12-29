@@ -20,6 +20,9 @@ root_folder=$PWD
 build_folder=$root_folder/build/coverage
 rm -rf "$build_folder"
 
+# There is no sound card needed: the music is played by a silent one
+export ALSOFT_DRIVERS=null
+
 # There is no screen needed: everything is shown on a virtual one
 if [ -z "${MAZIAK_HAS_VIRTUAL_SCREEN:-}" ]; then
   export MAZIAK_HAS_VIRTUAL_SCREEN=1

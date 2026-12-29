@@ -1058,3 +1058,22 @@ BOOST_AUTO_TEST_CASE(requirements_visitors_are_counted)
   BOOST_CHECK(FileContains("zensical.toml", "javascripts/goatcounter.js"));
   BOOST_CHECK(FileContains("docs/javascripts/goatcounter.js", "goatcounter.com"));
 }
+
+/// Tests R17.7: The website matches the theme of the game and uses in-game sprites
+BOOST_AUTO_TEST_CASE(requirements_website_theme)
+{
+  BOOST_CHECK(FileContains("zensical.toml", "stylesheets/maziak.css"));
+  const std::string style{Read("docs/stylesheets/maziak.css")};
+  std::set<std::string> pictures;
+  const std::regex picture(R"(\.\./(pics/[A-Za-z0-9]*\.png))");
+  for (std::sregex_iterator i(style.begin(), style.end(), picture); i != std::sregex_iterator(); ++i)
+  {
+    pictures.insert((*i)[1]);
+  }
+  BOOST_CHECK(pictures.size() > 5);
+  for (const std::string& p: pictures)
+  {
+    BOOST_CHECK_MESSAGE(fs::exists(GetRepositoryFolder() / "docs" / p), p);
+    BOOST_CHECK_MESSAGE(FileContains("Maziak.qrc", p), p); //It is an in-game picture
+  }
+}

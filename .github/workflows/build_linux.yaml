@@ -31,12 +31,15 @@ jobs:
         run: |
           mkdir -p maziak/docs maziak/lib
           cp build_sfml/MaziakDesktopSfml LICENSE maziak/
-          cp -r docs/pics maziak/docs/
+          cp -r docs/pics docs/music maziak/docs/
           cp -r fonts maziak/
-          cp -L /usr/lib/x86_64-linux-gnu/libsfml-{graphics,window,system}.so.2.6 maziak/lib/
+          cp -L /usr/lib/x86_64-linux-gnu/libsfml-{audio,graphics,window,system}.so.2.6 maziak/lib/
+          # The libraries that are needed to play music
+          ldd maziak/lib/libsfml-audio.so.2.6 | grep -oE '/[^ ]*lib(openal|sndio|bsd|md|vorbis[a-z]*|ogg|FLAC)\.so[^ ]*' | xargs -I{} cp -L {} maziak/lib/
           patchelf --set-rpath '$ORIGIN/lib' maziak/MaziakDesktopSfml
           patchelf --set-rpath '$ORIGIN' maziak/lib/*
-          ldd maziak/MaziakDesktopSfml | grep sfml
+          ls maziak/lib
+          ldd maziak/MaziakDesktopSfml | grep -E "sfml|openal"
           tar -czf maziak_linux.tar.gz maziak
 
       - uses: actions/upload-artifact@v4

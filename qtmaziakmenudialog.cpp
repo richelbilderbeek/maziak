@@ -21,6 +21,7 @@
 #include "qtmaziakinstructionsdialog.h"
 #include "maziakgame.h"
 #include "qtmaziakdisplay.h"
+#include "qtmusic.h"
 
 #include "ui_qtmaziakmenudialog.h"
 
@@ -41,6 +42,8 @@ ribi::maziak::QtMenuDialog::QtMenuDialog(
   //Put the dialog in the screen's center
   const QRect screen = QGuiApplication::primaryScreen()->geometry();
   this->move( screen.center() - this->rect().center() );
+
+  QtMusic::Get().Play("menu");
 }
 
 ribi::maziak::QtMenuDialog::~QtMenuDialog() noexcept
@@ -110,6 +113,7 @@ void ribi::maziak::QtMenuDialog::keyPressEvent(QKeyEvent * event)
     case Qt::Key_S: OnStart(); break;
     case Qt::Key_I: OnInstructions(); break;
     case Qt::Key_A: OnAbout(); break;
+    case Qt::Key_M: QtMusic::Get().Toggle(); break;
     case Qt::Key_Q:
     case Qt::Key_Escape:
       close(); return;
@@ -276,6 +280,7 @@ void ribi::maziak::QtMenuDialog::OnStart()
     11,
     11
   );
+  QtMusic::Get().Play("maze");
   d.showFullScreen();
   if (m_allow_popups)
   {
@@ -285,5 +290,6 @@ void ribi::maziak::QtMenuDialog::OnStart()
   {
     d.show();
   }
+  QtMusic::Get().Play("menu");
   this->show();
 }

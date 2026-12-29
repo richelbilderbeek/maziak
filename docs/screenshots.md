@@ -1,5 +1,7 @@
 # Screenshots
 
+![Maziak, version 3.5](screenshots/GameMaziak_3_5.png)
+
 ![Maziak, version 3.4](screenshots/GameMaziak_3_4.png)
 
 ![Maziak, version 3.3](screenshots/GameMaziak_3_3.png)

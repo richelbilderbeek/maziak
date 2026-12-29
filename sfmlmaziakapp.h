@@ -6,6 +6,7 @@
 #include <set>
 #include <string>
 
+#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 
 #include "maziakdifficulty.h"
@@ -50,6 +51,12 @@ public:
   ///The animation frame of the cheering player, 0 or 1
   int GetCheeringFrame() const noexcept;
 
+  ///The music that is played
+  const sf::Music& GetMusic() const noexcept { return m_music; }
+
+  ///The name of the music track, such as 'menu' or 'maze'
+  const std::string& GetMusicTrack() const noexcept { return m_music_track; }
+
   Screen GetScreen() const noexcept { return m_screen; }
 
   ///Only valid when in the maze
@@ -61,7 +68,10 @@ private:
   Difficulty m_difficulty;
   sf::Font m_font;
   bool m_is_full_screen;
+  bool m_is_music_on;
   std::set<Key> m_keys;
+  sf::Music m_music;
+  std::string m_music_track;
   const std::string m_resources_folder;
   const int m_rng_seed;
   Screen m_screen;
@@ -92,11 +102,17 @@ private:
   void HandleKeyPressed(const sf::Keyboard::Key key);
   void HandleMenuKey(const sf::Keyboard::Key key);
   void OpenWindow(const bool is_full_screen);
+  ///Repeat a track in 'docs/music', by its name without extension.
+  ///If that track is already playing, it goes on
+  void PlayMusic(const std::string& track);
+
   void SelectMenuItem(const MenuItem item);
   void SetScreen(const Screen screen);
 
   ///Use coordinats from (0,0) to 'size', keeping the aspect ratio
   void SetViewSize(const sf::Vector2f& size);
+
+  void ToggleMusic();
 
   void StartMaze(const int maze_size, const int view_size, const int rng_seed);
 };
