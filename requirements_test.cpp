@@ -931,6 +931,8 @@ BOOST_AUTO_TEST_CASE(requirements_code_coverage)
     if (Contains(filename, "_test.")) continue;
     BOOST_CHECK_MESSAGE(!FileContains(filename, "_EXCL_"), filename);
   }
+  //Codecov, that is used for the badge, must measure this in the same way
+  BOOST_CHECK(FileContains("codecov.yml", "partials_as_hits: true"));
 }
 
 /// Tests R15.1: The game is cross-platform: it runs on Linux and Windows

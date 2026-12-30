@@ -319,3 +319,31 @@ BOOST_AUTO_TEST_CASE(maziak_game_can_get_sprites_path_visible)
   //std::copy(std::begin(measured), std::end(measured),
   // std::ostream_iterator<Sprite>(std::cerr, ", "));
 }
+
+BOOST_AUTO_TEST_CASE(maziak_player_sprites_show_if_the_player_has_a_sword)
+{
+  BOOST_CHECK_EQUAL(GetSpritePlayerDown(PlayerMove::none, false), Sprite::player_look_down);
+  BOOST_CHECK_EQUAL(GetSpritePlayerDown(PlayerMove::none, true), Sprite::player_look_down_sword);
+  BOOST_CHECK_EQUAL(GetSpritePlayerDown(PlayerMove::down1, false), Sprite::player_walk_down1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerDown(PlayerMove::down1, true), Sprite::player_walk_down_sword1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerDown(PlayerMove::down2, false), Sprite::player_walk_down2);
+  BOOST_CHECK_EQUAL(GetSpritePlayerDown(PlayerMove::down2, true), Sprite::player_walk_down_sword2);
+  BOOST_CHECK_EQUAL(GetSpritePlayerLeft(PlayerMove::none, false), Sprite::player_look_left);
+  BOOST_CHECK_EQUAL(GetSpritePlayerLeft(PlayerMove::none, true), Sprite::player_look_left_sword);
+  BOOST_CHECK_EQUAL(GetSpritePlayerLeft(PlayerMove::left1, false), Sprite::player_walk_left1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerLeft(PlayerMove::left1, true), Sprite::player_walk_left_sword1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerLeft(PlayerMove::left2, false), Sprite::player_walk_left2);
+  BOOST_CHECK_EQUAL(GetSpritePlayerLeft(PlayerMove::left2, true), Sprite::player_walk_left_sword2);
+  BOOST_CHECK_EQUAL(GetSpritePlayerRight(PlayerMove::none, false), Sprite::player_look_right);
+  BOOST_CHECK_EQUAL(GetSpritePlayerRight(PlayerMove::none, true), Sprite::player_look_right_sword);
+  BOOST_CHECK_EQUAL(GetSpritePlayerRight(PlayerMove::right1, false), Sprite::player_walk_right1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerRight(PlayerMove::right1, true), Sprite::player_walk_right_sword1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerRight(PlayerMove::right2, false), Sprite::player_walk_right2);
+  BOOST_CHECK_EQUAL(GetSpritePlayerRight(PlayerMove::right2, true), Sprite::player_walk_right_sword2);
+  BOOST_CHECK_EQUAL(GetSpritePlayerUp(PlayerMove::none, false), Sprite::player_look_up);
+  BOOST_CHECK_EQUAL(GetSpritePlayerUp(PlayerMove::none, true), Sprite::player_look_up_sword);
+  BOOST_CHECK_EQUAL(GetSpritePlayerUp(PlayerMove::up1, false), Sprite::player_walk_up1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerUp(PlayerMove::up1, true), Sprite::player_walk_up_sword1);
+  BOOST_CHECK_EQUAL(GetSpritePlayerUp(PlayerMove::up2, false), Sprite::player_walk_up2);
+  BOOST_CHECK_EQUAL(GetSpritePlayerUp(PlayerMove::up2, true), Sprite::player_walk_up_sword2);
+}

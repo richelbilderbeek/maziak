@@ -1,0 +1,15 @@
+# A line is covered when it is run by a test,
+# as in the check that the code coverage is 100%, in scripts/measure_coverage.sh.
+#
+# By default, Codecov does not count a line of which a branch is not taken.
+# In C++, this includes the branches that are added by the compiler
+# (such as for exceptions) and the asserts, that never fail in a working program
+parsers:
+  cobertura:
+    partials_as_hits: true
+
+coverage:
+  status:
+    project:
+      default:
+        target: 100%
