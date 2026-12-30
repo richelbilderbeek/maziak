@@ -179,20 +179,21 @@ The requirements of these requirements.
 | R16.4 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L996) |
 | R16.5 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1002) |
 | R16.6 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1008) |
+| R16.7 | The game's code coverage is displayed as a badge in the root `README.md` file | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1014) |
 
 ## 17. Website
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R17.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1014) |
-| R17.2 | The 'Play' page has the game, playable in the browser, and tells which keys to use | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1020) |
-| R17.3 | The 'Screenshots' page has screenshots of the game, of the current and older versions | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1027) |
-| R17.4 | The 'History' page has the history of the game and links to the original game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1034) |
-| R17.5 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1041) |
-| R17.6 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1055) |
-| R17.7 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme ([issue #21](https://github.com/richelbilderbeek/maziak/issues/21)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1062) |
-| R17.8 | The website must have a logo, that is the main character ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1081), [2](pics/Logo.png) |
-| R17.9 | The screenshots at the website, except for the historic ones at the 'Screenshots' page, are of the current version of the game ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1088) |
+| R17.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1021) |
+| R17.2 | The 'Play' page has the game, playable in the browser, and tells which keys to use | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1027) |
+| R17.3 | The 'Screenshots' page has screenshots of the game, of the current and older versions | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1034) |
+| R17.4 | The 'History' page has the history of the game and links to the original game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1041) |
+| R17.5 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1048) |
+| R17.6 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1062) |
+| R17.7 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme ([issue #21](https://github.com/richelbilderbeek/maziak/issues/21)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1069) |
+| R17.8 | The website must have a logo, that is the main character ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1088), [2](pics/Logo.png) |
+| R17.9 | The screenshots at the website, except for the historic ones at the 'Screenshots' page, are of the current version of the game ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1095) |
 
 ## 18. Music
 

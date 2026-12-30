@@ -1011,6 +1011,13 @@ BOOST_AUTO_TEST_CASE(requirements_ci_links)
   BOOST_CHECK(FileContains(".github/workflows/check_links.yaml", "link-check"));
 }
 
+/// Tests R16.7: The game's code coverage is displayed as a badge in the root `README.md` file
+BOOST_AUTO_TEST_CASE(requirements_readme_coverage_badge)
+{
+  BOOST_CHECK(FileContains("README.md", "codecov.io/gh/richelbilderbeek/"));
+  BOOST_CHECK(FileContains("README.md", "badge.svg"));
+}
+
 /// Tests R17.1: There is a Zensical website about the game, that is updated by a CI script
 BOOST_AUTO_TEST_CASE(requirements_website)
 {
