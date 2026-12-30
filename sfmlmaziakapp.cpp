@@ -471,8 +471,7 @@ void ribi::maziak::SfmlApp::StartMaze(
   const int rng_seed
 )
 {
-  m_session.reset(
-    new Session(Game(Maze(maze_size, maze_size, rng_seed)), view_size, view_size)
-  );
+  const Game game(Maze(maze_size, maze_size, rng_seed));
+  m_session = std::make_unique<Session>(game, view_size, view_size);
   SetScreen(Screen::maze);
 }
