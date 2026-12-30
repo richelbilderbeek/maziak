@@ -40,8 +40,11 @@ jobs:
           mkdir screenshots
           MAZIAK_SCREENSHOTS=screenshots ./scripts/measure_coverage.sh
 
+      # Codecov assigns a commit to only one branch: the first that uploads it.
+      # As 'main' and 'develop' are at the same commit, only upload from 'main',
+      # else the badge, that shows the code coverage of 'main', is outdated
       - name: Upload code coverage to Codecov
-        if: always()
+        if: always() && github.ref == 'refs/heads/main'
         uses: codecov/codecov-action@v5
         with:
           files: coverage.xml
