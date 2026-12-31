@@ -1,14 +1,14 @@
 # Screenshots
 
-![Maziak, version 3.7](screenshots/GameMaziak_3_7.png)
+![Maziak, version 3.8](screenshots/GameMaziak_3_8.png)
 
-![Maziak, version 3.7, a prisoner has shown the way to the exit](screenshots/GameMaziakSolution_3_7.png)
+![Maziak, version 3.8, a prisoner has shown the way to the exit](screenshots/GameMaziakSolution_3_8.png)
 
-![Maziak, version 3.7, the player is next to the treasure chest](screenshots/GameMaziakTreasure_3_7.png)
+![Maziak, version 3.8, the player is next to the treasure chest](screenshots/GameMaziakTreasure_3_8.png)
 
-![Maziak menu, version 3.7](screenshots/GameMaziakMenu_3_7.png)
+![Maziak menu, version 3.8](screenshots/GameMaziakMenu_3_8.png)
 
-![Maziak instructions, version 3.7](screenshots/GameMaziakInstructions_3_7.png)
+![Maziak instructions, version 3.8](screenshots/GameMaziakInstructions_3_8.png)
 
 ![Maziak, version 3.5](screenshots/GameMaziak_3_5.png)
 

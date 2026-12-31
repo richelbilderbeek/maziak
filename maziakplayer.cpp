@@ -134,6 +134,10 @@ void ribi::maziak::Player::PressKeys(
 
   for(const Key key: keys)
   {
+    //Do not pass an enemy, neither one that has walked onto the player,
+    //nor one that the player has walked onto by a previous key:
+    //the fight must start first
+    if (m.Get(m_coordinat) == MazeSquare::enemy) return;
     PressKey(key, m, do_show_solution);
   }
 }

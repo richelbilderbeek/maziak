@@ -54,40 +54,41 @@ The requirements of these requirements.
 | R4.1 | The player starts at the start of the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L520) |
 | R4.2 | The player starts with a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L526) |
 | R4.3 | The player can walk up, down, left and right, one square at a time | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L532) |
-| R4.4 | The player cannot walk through walls, nor out of the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L553) |
-| R4.5 | The player is animated when walking. When not walking, the player stands still, looking in the direction last chosen | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L561) |
-| R4.6 | The player looks different with and without a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L582) |
+| R4.4 | The player cannot walk through walls, nor out of the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L554) |
+| R4.5 | The player is animated when walking. When not walking, the player stands still, looking in the direction last chosen | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L562) |
+| R4.6 | The player looks different with and without a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L584) |
 
 ## 5. Swords
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R5.1 | The player takes a sword by walking onto it, after which the sword is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L591) |
-| R5.2 | The player can carry one sword: a player that has a sword cannot walk onto another one | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L604) |
-| R5.3 | A sword defeats one enemy, after which the sword is gone | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L613), [2](pics/InstructionScreen.png) |
+| R5.1 | The player takes a sword by walking onto it, after which the sword is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L593) |
+| R5.2 | The player can carry one sword: a player that has a sword cannot walk onto another one | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L606) |
+| R5.3 | A sword defeats one enemy, after which the sword is gone | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L615), [2](pics/InstructionScreen.png) |
 
 ## 6. Enemies and fights
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R6.1 | Enemies near the player walk towards the player, over empty squares. All other enemies stand still | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L622) |
-| R6.2 | Enemies are animated | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L653) |
-| R6.3 | A fight starts when the player walks onto an enemy, after which the enemy is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L661) |
-| R6.4 | A player that has a sword wins the fight and the game continues | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L672), [2](pics/InstructionScreen.png) |
-| R6.5 | A fight is animated, differently for a player with and without a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L681) |
-| R6.6 | The player cannot walk during a fight | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L692) |
+| R6.1 | Enemies near the player walk towards the player, over empty squares. All other enemies stand still | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L624) |
+| R6.2 | Enemies are animated | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L655) |
+| R6.3 | A fight starts when the player walks onto an enemy, after which the enemy is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L663) |
+| R6.4 | A player that has a sword wins the fight and the game continues | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L674), [2](pics/InstructionScreen.png) |
+| R6.5 | A fight is animated, differently for a player with and without a sword | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L683) |
+| R6.6 | The player cannot walk during a fight | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L694) |
 | R6.7 | The game plays fitting sound effects when the main character fights an enemy, matching the animation | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L752) |
+| R6.8 | The player must be unable to pass an enemy without an encounter, i.e. the player cannot run through an enemy | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L705) |
 
 ## 7. Prisoners
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R7.1 | A prisoner shows the way to the exit when the player walks onto it, after which the prisoner is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L703) |
-| R7.2 | The way to the exit is shown temporarily: 5 seconds for the desktop and browser version and 20 turns for [the console version](#13-console-version) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L715) |
-| R7.3 | The way to the exit starts at the square where the player freed the prisoner | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L735) |
-| R7.4 | While the way to the exit is shown, the player cannot walk onto another prisoner. After that, the player can | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L745) |
-| R7.5 | Prisoners are animated, at another pace than the enemies ([issue #14](https://github.com/richelbilderbeek/maziak/issues/14), [issue #20](https://github.com/richelbilderbeek/maziak/issues/20)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L754) |
-| R7.6 | When the main character moves over the yellow road, the background behind the character must show so (i.e. it must be yellow, not white) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L784), [2](screenshots/GameMaziakYellowRoad_3_7.png) |
+| R7.1 | A prisoner shows the way to the exit when the player walks onto it, after which the prisoner is gone from the maze | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L754) |
+| R7.2 | The way to the exit is shown temporarily: 5 seconds for the desktop and browser version and 20 turns for [the console version](#13-console-version) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L766) |
+| R7.3 | The way to the exit starts at the square where the player freed the prisoner | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L786) |
+| R7.4 | While the way to the exit is shown, the player cannot walk onto another prisoner. After that, the player can | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L796) |
+| R7.5 | Prisoners are animated, at another pace than the enemies ([issue #14](https://github.com/richelbilderbeek/maziak/issues/14), [issue #20](https://github.com/richelbilderbeek/maziak/issues/20)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L805) |
+| R7.6 | When the main character moves over the yellow road, the background behind the character must show so (i.e. it must be yellow, not white) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L784), [2](screenshots/GameMaziakYellowRoad_3_8.png) |
 
 ## 8. Difficulty
 
@@ -101,13 +102,13 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R9.1 | The menu shows the three difficulties, start, instructions, about and quit | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L429), [2](screenshots/GameMaziakMenu_3_7.png) |
-| R9.2 | The selected difficulty has another color than the others | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L445), [2](screenshots/GameMaziakMenu_3_7.png) |
+| R9.1 | The menu shows the three difficulties, start, instructions, about and quit | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L429), [2](screenshots/GameMaziakMenu_3_8.png) |
+| R9.2 | The selected difficulty has another color than the others | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L445), [2](screenshots/GameMaziakMenu_3_8.png) |
 | R9.3 | The up and down arrow keys select an easier and harder difficulty | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L459) |
 | R9.4 | `S` starts the game, `I` shows [the instructions](#10-instructions-and-about-screen), `A` shows [the about screen](#10-instructions-and-about-screen), `Q` and `Escape` quit | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L469) |
 | R9.5 | Each item in the menu can be clicked with the mouse | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L491) |
 | R9.6 | The menu shows a player and a fight, that look more dangerous at a higher difficulty | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L516) |
-| R9.7 | The menu, [instructions and about screen](#10-instructions-and-about-screen) have a maze as background | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L534), [2](screenshots/GameMaziakMenu_3_7.png) |
+| R9.7 | The menu, [instructions and about screen](#10-instructions-and-about-screen) have a maze as background | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L534), [2](screenshots/GameMaziakMenu_3_8.png) |
 | R9.8 | After [the instructions, the about screen](#10-instructions-and-about-screen) ([issue #7](https://github.com/richelbilderbeek/maziak/issues/7)) and a game, the menu is shown again | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L549) |
 
 ## 10. Instructions and about screen
@@ -115,18 +116,18 @@ The requirements of these requirements.
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
 | R10.1 | The instructions show the player, exit, enemy, sword and prisoner, with what these do, and what happens when these meet | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L565), [2](pics/InstructionScreen.png) |
-| R10.2 | The about screen shows the version, the copyright, where to download the game and the license | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L765) |
+| R10.2 | The about screen shows the version, the copyright, where to download the game and the license | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L816) |
 
 ## 11. Maze screen
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
 | R11.1 | In the desktop version, the maze is shown full screen | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L576) |
-| R11.2 | The player sees 11 x 11 squares of the maze, with the player in the center | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L585), [2](screenshots/GameMaziak_3_7.png) |
+| R11.2 | The player sees 11 x 11 squares of the maze, with the player in the center | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L585), [2](screenshots/GameMaziak_3_8.png) |
 | R11.3 | In the desktop and browser version, the player walks with the arrow keys and goes back to [the menu](#9-menu-screen) with `Escape` | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L605) |
 | R11.4 | The game is drawn 60 times per second | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L623) |
-| R11.5 | The game goes at a speed that a human can follow | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L775) |
-| R11.6 | There is a tile with a treasure chest ([issue #19](https://github.com/richelbilderbeek/maziak/issues/19)). The player takes it by walking onto it, after which it is gone from the maze. Taking it has no other effect, similar to the game that Maziak is based on | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L791), [2](screenshots/GameMaziakTreasure_3_7.png) |
+| R11.5 | The game goes at a speed that a human can follow | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L826) |
+| R11.6 | There is a tile with a treasure chest ([issue #19](https://github.com/richelbilderbeek/maziak/issues/19)). The player takes it by walking onto it, after which it is gone from the maze. Taking it has no other effect, similar to the game that Maziak is based on | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L842), [2](screenshots/GameMaziakTreasure_3_8.png) |
 
 ## 12. End of game screens
 
@@ -144,63 +145,63 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R13.1 | The game can be played in a console, with the maze drawn as text | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L804) |
-| R13.2 | The keys are `w` (up), `a` (left), `s` (down), `d` (right) and `q` (quit), followed by enter. Any other key waits | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L811) |
-| R13.3 | Pressing only enter shows the keys | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L831) |
-| R13.4 | At the end of the game, it shows 'You won the game' or 'GAME OVER' | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L842) |
-| R13.5 | The command-line arguments `--about`, `--help`, `--history` and `--version` show information about the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L857) |
+| R13.1 | The game can be played in a console, with the maze drawn as text | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L855) |
+| R13.2 | The keys are `w` (up), `a` (left), `s` (down), `d` (right) and `q` (quit), followed by enter. Any other key waits | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L862) |
+| R13.3 | Pressing only enter shows the keys | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L882) |
+| R13.4 | At the end of the game, it shows 'You won the game' or 'GAME OVER' | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L893) |
+| R13.5 | The command-line arguments `--about`, `--help`, `--history` and `--version` show information about the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L908) |
 
 ## 14. Technical
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R14.1 | The code is at <https://github.com/richelbilderbeek/maziak> | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L866) |
-| R14.2 | Written in a modern version of C++ ([issue #23](https://github.com/richelbilderbeek/maziak/issues/23)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L872) |
-| R14.3 | The game logic is separate from the user interface | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L878) |
-| R14.4 | The desktop version uses a modern version of SFML. The browser version uses a modern version of Qt ([issue #17](https://github.com/richelbilderbeek/maziak/issues/17), [issue #23](https://github.com/richelbilderbeek/maziak/issues/23)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L890) |
-| R14.5 | The code compiles without warnings | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L899) |
+| R14.1 | The code is at <https://github.com/richelbilderbeek/maziak> | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L917) |
+| R14.2 | Written in a modern version of C++ ([issue #23](https://github.com/richelbilderbeek/maziak/issues/23)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L923) |
+| R14.3 | The game logic is separate from the user interface | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L929) |
+| R14.4 | The desktop version uses a modern version of SFML. The browser version uses a modern version of Qt ([issue #17](https://github.com/richelbilderbeek/maziak/issues/17), [issue #23](https://github.com/richelbilderbeek/maziak/issues/23)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L941) |
+| R14.5 | The code compiles without warnings | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L950) |
 | R14.6 | The speed of the desktop version can be measured with the command-line argument `--profile`, which shows the biggest maze for 10 seconds | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L705) |
-| R14.7 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L909) |
-| R14.8 | Maziak has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L916) |
-| R14.9 | The root `README.md` gives the commands to build and run the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L938) |
-| R14.10 | There is a script `docs/scripts/build_and_run.sh` that builds and runs the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L946) |
+| R14.7 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L960) |
+| R14.8 | Maziak has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L967) |
+| R14.9 | The root `README.md` gives the commands to build and run the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L989) |
+| R14.10 | There is a script `docs/scripts/build_and_run.sh` that builds and runs the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L997) |
 
 ## 15. Platforms and release
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R15.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L956) |
-| R15.2 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L963) |
-| R15.3 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/maziak) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L969) |
-| R15.4 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L975) |
-| R15.5 | A new release is created when a version tag is pushed, with the desktop version for Linux and Windows and the browser version. A CI script checks that the game has the same version as the tag | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L983) |
+| R15.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1007) |
+| R15.2 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1014) |
+| R15.3 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/maziak) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1020) |
+| R15.4 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1026) |
+| R15.5 | A new release is created when a version tag is pushed, with the desktop version for Linux and Windows and the browser version. A CI script checks that the game has the same version as the tag | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1034) |
 
 ## 16. Continuous integration
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R16.1 | A CI script checks that the game builds and that its tests pass, for the game logic, the desktop version and the browser version | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L993) |
-| R16.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1004) |
-| R16.3 | A CI script checks that the browser version starts, by starting a game in a browser | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1010) |
-| R16.4 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1016) |
-| R16.5 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1022) |
-| R16.6 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1028) |
-| R16.7 | The game's code coverage is displayed as a badge in the root `README.md` file | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1034) |
+| R16.1 | A CI script checks that the game builds and that its tests pass, for the game logic, the desktop version and the browser version | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1044) |
+| R16.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1055) |
+| R16.3 | A CI script checks that the browser version starts, by starting a game in a browser | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1061) |
+| R16.4 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1067) |
+| R16.5 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1073) |
+| R16.6 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1079) |
+| R16.7 | The game's code coverage is displayed as a badge in the root `README.md` file | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1085) |
 
 ## 17. Website
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R17.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1041) |
-| R17.2 | The 'Play' page has the game, playable in the browser, and tells which keys to use | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1047) |
-| R17.3 | The 'Screenshots' page has screenshots of the game, of the current and older versions | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1054) |
-| R17.4 | The 'History' page has the history of the game and links to the original game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1061) |
-| R17.5 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1068) |
-| R17.6 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1082) |
-| R17.7 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme ([issue #21](https://github.com/richelbilderbeek/maziak/issues/21)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1089) |
-| R17.8 | The website must have a logo, that is the main character ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1108), [2](pics/Logo.png) |
-| R17.9 | The screenshots at the website, except for the historic ones at the 'Screenshots' page, are of the current version of the game ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1115) |
-| R17.10 | The website describes how to build and run the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1144) |
+| R17.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1092) |
+| R17.2 | The 'Play' page has the game, playable in the browser, and tells which keys to use | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1098) |
+| R17.3 | The 'Screenshots' page has screenshots of the game, of the current and older versions | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1105) |
+| R17.4 | The 'History' page has the history of the game and links to the original game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1112) |
+| R17.5 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1119) |
+| R17.6 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1133) |
+| R17.7 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme ([issue #21](https://github.com/richelbilderbeek/maziak/issues/21)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1140) |
+| R17.8 | The website must have a logo, that is the main character ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1159), [2](pics/Logo.png) |
+| R17.9 | The screenshots at the website, except for the historic ones at the 'Screenshots' page, are of the current version of the game ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1166) |
+| R17.10 | The website describes how to build and run the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1195) |
 
 ## 18. Music and sound
 

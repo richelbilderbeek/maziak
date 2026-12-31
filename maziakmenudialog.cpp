@@ -77,7 +77,7 @@ std::string ribi::maziak::MenuDialog::GetHelp() const noexcept
 
 std::string ribi::maziak::MenuDialog::GetVersion() const noexcept
 {
-  return "3.7";
+  return "3.8";
 }
 
 std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noexcept
@@ -97,6 +97,7 @@ std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noe
     "2026-12-29: version 3.4: Enemies walk at most one square at a time, in all directions",
     "2026-12-29: version 3.5: Added music. Desktop version uses SFML 3",
     "2026-12-31: version 3.6: Added sound effects to the fights. The way to the exit is also shown behind the player",
-    "2026-12-31: version 3.7: Added a song to the 'Game Over' and 'Congratulations' screens"
+    "2026-12-31: version 3.7: Added a song to the 'Game Over' and 'Congratulations' screens",
+    "2026-12-31: version 3.8: The player cannot pass an enemy without a fight"
   };
 }

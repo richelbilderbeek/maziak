@@ -536,6 +536,7 @@ BOOST_AUTO_TEST_CASE(requirements_player_walks)
   std::set<Key> walked;
   for (const Coordinat& c: GetOpenSquares(g.GetMaze()))
   {
+    if (g.Get(c) == MazeSquare::enemy) continue; //There would be a fight
     const std::vector<Coordinat> neighbors{GetNeighbors(c)};
     const std::vector<Key> keys{ Key::up, Key::down, Key::left, Key::right };
     for (int i = 0; i != 4; ++i)
@@ -565,6 +566,7 @@ BOOST_AUTO_TEST_CASE(requirements_player_is_animated)
   //Find a place to walk to the right
   for (const Coordinat& c: GetOpenSquares(g.GetMaze()))
   {
+    if (g.Get(c) == MazeSquare::enemy) continue; //There would be a fight
     if (g.Get(get_right(c)) != MazeSquare::empty) continue;
     if (g.Get(get_right(get_right(c))) != MazeSquare::empty) continue;
     g.SetPlayerPosition(c);
@@ -698,6 +700,55 @@ BOOST_AUTO_TEST_CASE(requirements_player_cannot_walk_during_fight)
   const Coordinat c{get_player_coordinat(g)};
   for (const Key key: { Key::up, Key::right, Key::down, Key::left }) g.PressKeys({key});
   BOOST_CHECK(get_player_coordinat(g) == c);
+}
+
+/// Tests R6.8: The player cannot pass an enemy without a fight
+BOOST_AUTO_TEST_CASE(requirements_cannot_pass_an_enemy)
+{
+  const std::vector<Key> keys{ Key::up, Key::down, Key::left, Key::right };
+  const Maze maze(39, 39, 42);
+  int n_enemies{0};
+  int n_corners{0};
+  for (const Coordinat& c: GetOpenSquares(maze))
+  {
+    const std::vector<Coordinat> neighbors{GetNeighbors(c)};
+    if (maze.Get(c) == MazeSquare::enemy)
+    {
+      //An enemy walks onto the player, that tries to walk on
+      for (const Coordinat& neighbor: neighbors)
+      {
+        if (maze.Get(neighbor) != MazeSquare::empty) continue;
+        for (const Key key: keys)
+        {
+          Session s(Game{maze}, 11, 11);
+          s.GetGame().SetPlayerPosition(neighbor);
+          s.GetGame().MakeEnemiesMove(11, 11);
+          if (s.GetGame().GetPlayerSquare() != MazeSquare::enemy) continue;
+          s.Respond({key});
+          BOOST_CHECK(s.GetGame().GetPlayer().IsFighting());
+          BOOST_CHECK(get_player_coordinat(s.GetGame()) == neighbor);
+          ++n_enemies;
+        }
+      }
+    }
+    else if (maze.Get(c) == MazeSquare::empty)
+    {
+      //The player walks around a corner with an enemy, using two keys at once
+      const Coordinat above{get_above(c)};
+      if (maze.Get(above) != MazeSquare::empty) continue;
+      if (maze.Get(get_right(above)) != MazeSquare::empty) continue;
+      Maze maze_with_enemy{maze};
+      maze_with_enemy.Set(above, MazeSquare::enemy);
+      Session s(Game{maze_with_enemy}, 11, 11);
+      s.GetGame().SetPlayerPosition(c);
+      s.Respond({Key::up, Key::right});
+      BOOST_CHECK(s.GetGame().GetPlayer().IsFighting());
+      BOOST_CHECK(get_player_coordinat(s.GetGame()) == above);
+      ++n_corners;
+    }
+  }
+  BOOST_CHECK(n_enemies > 0);
+  BOOST_CHECK(n_corners > 0);
 }
 
 /// Tests R7.1: A prisoner shows the way to the exit, after which the prisoner is gone from the maze
