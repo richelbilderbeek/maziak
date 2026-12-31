@@ -4,6 +4,7 @@
 #include <string>
 
 #include <QApplication>
+#include <QLabel>
 #include <QTimer>
 
 #include "qtmaziakmenudialog.h"
@@ -245,7 +246,26 @@ void ribi::maziak::QtMenuDialog_test::about_is_shown_until_closed()
 {
   QtMenuDialog d;
   d.show();
+  //The URL of the website can be clicked
+  bool has_link{false};
+  QTimer::singleShot(200, [&has_link]()
+    {
+      for (QWidget * const widget: QApplication::topLevelWidgets())
+      {
+        if (!widget->isVisible()) continue;
+        for (const QLabel * const label: widget->findChildren<QLabel*>())
+        {
+          if (label->text().contains("href=\"https://richelbilderbeek.github.io/maziak/\""))
+          {
+            has_link = label->openExternalLinks()
+              && (label->textInteractionFlags() & Qt::LinksAccessibleByMouse);
+          }
+        }
+      }
+    }
+  );
   QCOMPARE(OpenAndCloseDialog(d, Qt::Key_A), std::string("QMessageBox"));
+  QVERIFY(has_link);
   QVERIFY(d.isVisible());
 }
 
@@ -323,7 +343,7 @@ void ribi::maziak::QtMenuDialog_test::menu_and_maze_have_music()
   std::string track_in_maze;
   QTimer::singleShot(300, [&track_in_maze]() { track_in_maze = QtMusic::Get().GetTrack(); });
   OpenAndCloseDialog(d, Qt::Key_S);
-  QCOMPARE(track_in_maze, std::string("maze"));
+  QCOMPARE(track_in_maze, std::string("maze_easy"));
   QCOMPARE(QtMusic::Get().GetTrack(), std::string("menu"));
   const bool is_on{QtMusic::Get().IsOn()};
   QTest::keyClick(&d, Qt::Key_M);

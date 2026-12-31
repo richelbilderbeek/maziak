@@ -30,5 +30,6 @@ cp "$picture_folder/instructions.png" "docs/screenshots/GameMaziakInstructions_$
 cp "$picture_folder/solution.png" "docs/screenshots/GameMaziakSolution_$version.png"
 cp "$picture_folder/treasure.png" "docs/screenshots/GameMaziakTreasure_$version.png"
 cp "$picture_folder/yellow_road.png" "docs/screenshots/GameMaziakYellowRoad_$version.png"
+cp "$picture_folder/about.png" "docs/screenshots/GameMaziakAbout_$version.png"
 rm -r "$build_folder" "$picture_folder"
 echo "Created the screenshots of version ${version/_/.}"

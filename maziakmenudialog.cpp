@@ -56,6 +56,7 @@ std::string ribi::maziak::MenuDialog::GetAbout() const noexcept
     "a simple maze game\n"
     "Copyright (C) 2007-2026 Richel Bilderbeek\n"
     "\n"
+    "Website: " + GetWebsite() + "\n"
     "Maziak can be downloaded from https://github.com/richelbilderbeek/maziak\n"
     "Licenced under GPL 3.0"
   ;
@@ -73,6 +74,11 @@ std::string ribi::maziak::MenuDialog::GetHelp() const noexcept
     "  maziak --history  show the version history\n"
     "  maziak --version  show the version"
   ;
+}
+
+std::string ribi::maziak::MenuDialog::GetWebsite() const noexcept
+{
+  return "https://richelbilderbeek.github.io/maziak/";
 }
 
 std::string ribi::maziak::MenuDialog::GetVersion() const noexcept
@@ -98,6 +104,6 @@ std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noe
     "2026-12-29: version 3.5: Added music. Desktop version uses SFML 3",
     "2026-12-31: version 3.6: Added sound effects to the fights. The way to the exit is also shown behind the player",
     "2026-12-31: version 3.7: Added a song to the 'Game Over' and 'Congratulations' screens",
-    "2026-12-31: version 3.8: The player cannot pass an enemy without a fight"
+    "2026-12-31: version 3.8: The player cannot pass an enemy without a fight. Each difficulty has its own music. The 'About' screen links to the website"
   };
 }

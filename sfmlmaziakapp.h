@@ -58,6 +58,9 @@ public:
   ///The name of the music track, such as 'menu' or 'maze'
   const std::string& GetMusicTrack() const noexcept { return m_music_track; }
 
+  ///Where the URL of the website is in the about screen, in a menu of size GetMenuSize
+  sf::FloatRect GetWebsiteRect() const;
+
   Screen GetScreen() const noexcept { return m_screen; }
 
   ///The sound effect that is played last, if any
@@ -104,6 +107,10 @@ private:
   void CheckEnd();
 
   void ClickMenu(const sf::Vector2f& position);
+
+  ///The complete text of the about screen, at the center of the screen
+  sf::Text CreateAboutText() const;
+
   void DrawAbout();
   void DrawEnd(const std::string& text, const std::string& picture);
   void DrawInstructions();

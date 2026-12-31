@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <vector>
 
+#include "maziakbrowser.h"
 #include "maziakhelper.h"
 #include "maziakmenudialog.h"
 #include "maziakstopwatch.h"
@@ -102,11 +103,9 @@ void ribi::maziak::SfmlApp::Draw()
   m_window.display();
 }
 
-void ribi::maziak::SfmlApp::DrawAbout()
+sf::Text ribi::maziak::SfmlApp::CreateAboutText() const
 {
   const sf::Vector2f size{GetMenuSize()};
-  SetViewSize(size);
-  DrawPicture("MaziakBackground", sf::FloatRect({0.0f, 0.0f}, size));
   sf::Text text(m_font, MenuDialog().GetAbout(), 14);
   text.setFillColor(sf::Color::Black);
   const sf::FloatRect bounds{text.getLocalBounds()};
@@ -114,7 +113,33 @@ void ribi::maziak::SfmlApp::DrawAbout()
     std::round((size.x - bounds.size.x) / 2.0f),
     std::round((size.y - bounds.size.y) / 2.0f)
   });
-  m_window.draw(text);
+  return text;
+}
+
+void ribi::maziak::SfmlApp::DrawAbout()
+{
+  const sf::Vector2f size{GetMenuSize()};
+  SetViewSize(size);
+  DrawPicture("MaziakBackground", sf::FloatRect({0.0f, 0.0f}, size));
+  //Draw the text in three parts, as the URL of the website looks like a link
+  const sf::Text text{CreateAboutText()};
+  const std::string about{MenuDialog().GetAbout()};
+  const std::string website{MenuDialog().GetWebsite()};
+  const std::size_t website_begin{about.find(website)};
+  //Skip the newline after the URL
+  const std::size_t rest_begin{website_begin + website.size() + 1};
+  const sf::FloatRect rect{GetWebsiteRect()};
+  sf::Text part{text};
+  part.setString(about.substr(0, website_begin));
+  m_window.draw(part);
+  part.setString(about.substr(rest_begin));
+  part.setPosition({text.getPosition().x, rect.position.y + rect.size.y});
+  m_window.draw(part);
+  part.setString(website);
+  part.setPosition(rect.position);
+  part.setFillColor(sf::Color::Blue);
+  part.setStyle(sf::Text::Underlined);
+  m_window.draw(part);
 }
 
 void ribi::maziak::SfmlApp::DrawEnd(const std::string& text, const std::string& picture)
@@ -268,6 +293,24 @@ sf::FloatRect ribi::maziak::GetMenuItemRect(const MenuItem item)
   return sf::FloatRect({9.0f, 168.0f + (row * 62.0f)}, {634.0f, 56.0f});
 }
 
+sf::FloatRect ribi::maziak::SfmlApp::GetWebsiteRect() const
+{
+  const sf::Text text{CreateAboutText()};
+  const std::string website{MenuDialog().GetWebsite()};
+  //The text before the URL
+  const std::string about{MenuDialog().GetAbout()};
+  const std::string before{about.substr(0, about.find(website))};
+  const float row = std::count(before.begin(), before.end(), '\n');
+  const float col = before.size() - (before.rfind('\n') + 1);
+  //All characters of the font have the same width
+  const float width{m_font.getGlyph('x', text.getCharacterSize(), false).advance};
+  const float height{m_font.getLineSpacing(text.getCharacterSize())};
+  return sf::FloatRect(
+    text.getPosition() + sf::Vector2f(col * width, row * height),
+    {website.size() * width, height}
+  );
+}
+
 sf::Vector2f ribi::maziak::GetMenuSize() noexcept
 {
   return sf::Vector2f(652.0f, 667.0f);
@@ -313,10 +356,15 @@ void ribi::maziak::SfmlApp::HandleEvent(const sf::Event& event)
   }
   else if (const auto * const click = event.getIf<sf::Event::MouseButtonPressed>())
   {
+    SetViewSize(GetMenuSize());
+    const sf::Vector2f position{m_window.mapPixelToCoords(click->position)};
     if (m_screen == Screen::menu)
     {
-      SetViewSize(GetMenuSize());
-      ClickMenu(m_window.mapPixelToCoords(click->position));
+      ClickMenu(position);
+    }
+    else if (m_screen == Screen::about && GetWebsiteRect().contains(position))
+    {
+      OpenInBrowser(MenuDialog().GetWebsite());
     }
     else if (m_screen != Screen::maze)
     {
@@ -482,7 +530,7 @@ void ribi::maziak::SfmlApp::SetScreen(const Screen screen)
   if (is_full_screen != m_is_full_screen) OpenWindow(is_full_screen);
   switch (screen)
   {
-    case Screen::maze: PlayMusic("maze"); break;
+    case Screen::maze: PlayMusic(GetMazeTrack(m_difficulty)); break;
     case Screen::game_over: PlayMusic("game_over"); break;
     case Screen::game_won: PlayMusic("game_won"); break;
     default: PlayMusic("menu"); break;

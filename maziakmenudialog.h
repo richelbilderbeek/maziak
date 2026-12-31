@@ -25,6 +25,9 @@ struct MenuDialog final
   ///Text on how to use the program from the command line
   std::string GetHelp() const noexcept;
 
+  ///The URL of the website of the game, which is in the text of GetAbout
+  std::string GetWebsite() const noexcept;
+
   std::string GetVersion() const noexcept;
   std::vector<std::string> GetVersionHistory() const noexcept;
 };

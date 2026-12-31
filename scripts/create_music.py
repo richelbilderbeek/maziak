@@ -51,8 +51,8 @@ MENU = {
     "snares": [2, 6],
 }
 
-# Sneaking around in a maze with enemies: a slow melody over a restless bass
-MAZE = {
+# An easy maze. Sneaking around in a maze with enemies: a slow melody over a restless bass
+MAZE_EASY = {
     "beats_per_minute": 112,
     "chords": "Am Am F E Am Am Dm E F G Am Am Dm Am E E".split(),
     "melody": """
@@ -64,6 +64,44 @@ MAZE = {
     "bass": [0, 0, 12, 0, 7, 0, 12, 7],
     "kicks": [0, 3],
     "snares": [6],
+}
+
+# A medium maze: a bigger adventure, with a faster melody that keeps on searching
+MAZE_MEDIUM = {
+    "beats_per_minute": 128,
+    "chords": "Dm F C Am Dm F E E Am C G Dm F Dm E Am".split(),
+    "melody": """
+        D5:2 A4:1 D5:1 F5:2 E5:2 | F5:2 C5:1 F5:1 A5:2 G5:2 |
+        G5:3 E5:1 C5:4 | E5:2 C5:2 A4:4 |
+        D5:2 A4:1 D5:1 F5:2 A5:2 | A5:3 G5:1 F5:2 C5:2 |
+        E5:2 D5:2 B4:2 G#4:2 | B4:8 |
+        C5:2 A4:1 C5:1 E5:2 A5:2 | G5:3 E5:1 C5:2 E5:2 |
+        D5:2 B4:1 D5:1 G5:2 F5:2 | F5:2 E5:2 D5:4 |
+        A5:2 F5:1 A5:1 C5:2 F5:2 | F5:2 D5:2 A4:2 D5:2 |
+        E5:2 B4:2 G#4:2 B4:2 | A4:8
+    """,
+    "bass": [0, 0, 7, 0, 12, 0, 7, 0],
+    "kicks": [0, 3, 4],
+    "snares": [2, 6],
+}
+
+# A hard maze: enemies everywhere, with a hurried melody over a pounding bass
+MAZE_HARD = {
+    "beats_per_minute": 164,
+    "chords": "Am Am F E Am Dm E E F G Am F Dm E Am E".split(),
+    "melody": """
+        A5:1 E5:1 C5:1 E5:1 A5:2 G#5:2 | A5:1 E5:1 C5:1 E5:1 B5:2 C6:2 |
+        C6:2 A5:2 F5:2 A5:2 | B5:2 G#5:2 E5:4 |
+        A5:1 G5:1 E5:1 C5:1 A4:4 | D5:1 F5:1 A5:2 F5:2 D5:2 |
+        E5:1 G#5:1 B5:2 G#5:2 E5:2 | B5:1 A5:1 G#5:2 E5:4 |
+        F5:2 C5:1 F5:1 A5:2 C6:2 | B5:2 G5:1 B5:1 D6:2 B5:2 |
+        C6:3 B5:1 A5:2 E5:2 | A5:2 F5:2 C5:4 |
+        D5:1 E5:1 F5:1 E5:1 D5:2 A5:2 | G#5:2 B5:2 E5:4 |
+        A5:1 E5:1 A4:2 C5:2 E5:2 | G#4:2 B4:2 E5:4
+    """,
+    "bass": [0, 0, 0, 12, 0, 0, 0, 7],
+    "kicks": [0, 3, 4],
+    "snares": [2, 6, 7],
 }
 
 # The player has won: the march of the menu again, now faster and in a major key
@@ -81,7 +119,7 @@ GAME_WON = {
     "snares": [2, 6, 7],
 }
 
-# The player has died: the melody of the maze again,
+# The player has died: the melody of the easy maze again,
 # now slow, sinking lower and without drums
 GAME_OVER = {
     # First, let the sound of the lost fight fade away
@@ -192,7 +230,9 @@ def main():
     folder = Path("docs/music")
     folder.mkdir(parents=True, exist_ok=True)
     save(create_samples(MENU), folder / "menu.wav")
-    save(create_samples(MAZE), folder / "maze.wav")
+    save(create_samples(MAZE_EASY), folder / "maze_easy.wav")
+    save(create_samples(MAZE_MEDIUM), folder / "maze_medium.wav")
+    save(create_samples(MAZE_HARD), folder / "maze_hard.wav")
     save(create_samples(GAME_WON), folder / "game_won.wav")
     save(create_samples(GAME_OVER), folder / "game_over.wav")
 

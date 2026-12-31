@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -725,7 +726,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_maze_music)
 {
   SfmlApp app{CreateApp()};
   Press(app, sf::Keyboard::Key::S);
-  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "maze");
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "maze_easy");
   BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Status::Playing);
   Press(app, sf::Keyboard::Key::Escape);
   BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
@@ -842,4 +843,58 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_game_over_music)
   app.Advance(3.0);
   Press(app, sf::Keyboard::Key::Space);
   BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
+}
+
+/// Tests R10.3: The about screen shows the URL of the website. Clicking on it takes the user to it
+BOOST_AUTO_TEST_CASE(sfml_requirements_about_links_to_website)
+{
+  //Replace the program that opens a browser by one that writes the URL to a file
+  namespace fs = std::filesystem;
+  const fs::path folder{fs::temp_directory_path() / "maziak_fake_browser"};
+  fs::remove_all(folder);
+  fs::create_directories(folder);
+  const fs::path program{folder / "xdg-open"};
+  const fs::path result{folder / "url.txt"};
+  std::ofstream(program) << "#!/bin/sh\nprintf '%s' \"$1\" > '" << result.string() << "'\n";
+  fs::permissions(program, fs::perms::owner_all);
+  const std::string path_before{std::getenv("PATH")};
+  setenv("PATH", (folder.string() + ":" + path_before).c_str(), 1);
+
+  SfmlApp app{CreateApp()};
+  Press(app, sf::Keyboard::Key::A);
+  const sf::FloatRect rect{app.GetWebsiteRect()};
+  //The URL looks like a link
+  BOOST_CHECK(GetColors(GetScreenshot(app), rect).count(sf::Color::Blue.toInteger()));
+  sf::Event::MouseButtonPressed event;
+  event.button = sf::Mouse::Button::Left;
+  event.position = sf::Vector2i(rect.getCenter());
+  app.HandleEvent(event);
+  BOOST_CHECK(app.GetScreen() == Screen::about);
+  for (int i = 0; i != 50 && (!fs::exists(result) || fs::is_empty(result)); ++i)
+  {
+    sf::sleep(sf::milliseconds(100));
+  }
+  setenv("PATH", path_before.c_str(), 1);
+  std::string url;
+  std::ifstream(result) >> url;
+  BOOST_CHECK_EQUAL(url, "https://richelbilderbeek.github.io/maziak/");
+  fs::remove_all(folder);
+}
+
+/// Tests R18.4: The game plays a different in-game music per difficulty
+BOOST_AUTO_TEST_CASE(sfml_requirements_music_per_difficulty)
+{
+  std::set<std::string> tracks;
+  std::set<sf::Time> durations;
+  for (const MenuItem item: { MenuItem::easy, MenuItem::medium, MenuItem::hard })
+  {
+    SfmlApp app{CreateApp()};
+    Click(app, item);
+    Press(app, sf::Keyboard::Key::S);
+    tracks.insert(app.GetMusicTrack());
+    durations.insert(app.GetMusic().getDuration());
+    BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Status::Playing);
+  }
+  BOOST_CHECK_EQUAL(tracks.size(), 3);
+  BOOST_CHECK_EQUAL(durations.size(), 3);
 }

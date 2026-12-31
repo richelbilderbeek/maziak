@@ -7,7 +7,7 @@ FOLDER must contain the 'index.html' of the WebAssembly build.
 Opens the game in headless Chrome, takes a screenshot of the menu,
 presses 'S' to start a game and takes a screenshot of the maze.
 Fails if the page has errors, if the screenshots show nothing
-or if there is no music.
+if there is no music or if the about screen does not link to the website.
 """
 import functools
 import http.server
@@ -16,7 +16,7 @@ import sys
 import threading
 
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError, sync_playwright
 
 folder = sys.argv[1]
 handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=folder)
@@ -54,6 +54,29 @@ with sync_playwright() as p:
     if not page.evaluate(is_playing):
         problems.append("there is no music in the menu")
     menu_track = page.evaluate("window.maziakMusic ? window.maziakMusic.src : ''")
+
+    # The about screen has a blue link to the website
+    page.keyboard.press("a")
+    page.wait_for_timeout(2_000)
+    about = Image.open(io.BytesIO(page.screenshot(path="about.png"))).convert("RGB")
+    link = [
+        (x, y)
+        for y in range(about.height)
+        for x in range(about.width)
+        if about.getpixel((x, y)) == (0, 0, 255)
+    ]
+    if link:
+        try:
+            with page.expect_popup(timeout=20_000) as popup:
+                page.mouse.click(*link[len(link) // 2])
+            print(f"The about screen links to {popup.value.url}")
+            popup.value.close()
+        except TimeoutError:
+            problems.append("clicking the link in the about screen does nothing")
+    else:
+        problems.append("the about screen has no link")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(1_000)
 
     # Start a game
     page.mouse.click(400, 360)

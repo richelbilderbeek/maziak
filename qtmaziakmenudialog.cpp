@@ -240,7 +240,15 @@ void ribi::maziak::QtMenuDialog::OnAbout()
   this->hide();
   std::unique_ptr<QMessageBox> d(new QMessageBox);
   d->setWindowTitle("About Maziak");
-  d->setText(QString::fromStdString(MenuDialog().GetAbout()));
+  //The URL of the website is a link, that is opened in a browser when clicked
+  const QString website{QString::fromStdString(MenuDialog().GetWebsite())};
+  d->setTextFormat(Qt::RichText);
+  d->setText(
+    QString::fromStdString(MenuDialog().GetAbout())
+      .toHtmlEscaped()
+      .replace(website, "<a href=\"" + website + "\" style=\"color: #0000ff\">" + website + "</a>")
+      .replace("\n", "<br>")
+  );
   d->setStyleSheet(
     "background: url(:/maziak/pics/MaziakBackground.png) repeat center center fixed;"
   );
@@ -280,7 +288,7 @@ void ribi::maziak::QtMenuDialog::OnStart()
     11,
     11
   );
-  QtMusic::Get().Play("maze");
+  QtMusic::Get().Play(GetMazeTrack(m_difficulty));
   d.showFullScreen();
   if (m_allow_popups)
   {
