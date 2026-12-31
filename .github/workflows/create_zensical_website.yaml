@@ -49,4 +49,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+      # Sometimes, GitHub cannot find the website that has just been uploaded.
+      # If so, wait and try again
+      - name: Deploy the website
+        id: first_try
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before trying again
+        if: steps.first_try.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy the website, second try
+        if: steps.first_try.outcome == 'failure'
+        uses: actions/deploy-pages@v4
