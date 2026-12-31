@@ -817,3 +817,29 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_yellow_road_behind_player)
   session.GetGame().SetDoShowSolution(false);
   BOOST_CHECK(get_background() == sf::Color::White);
 }
+
+/// Tests R12.6: The 'Game Won' screen plays a happy song in the theme of the game
+BOOST_AUTO_TEST_CASE(sfml_requirements_game_won_music)
+{
+  SfmlApp app{CreateApp()};
+  WinGame(app);
+  BOOST_REQUIRE(app.GetScreen() == Screen::game_won);
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "game_won");
+  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Status::Playing);
+  app.Advance(3.0);
+  Press(app, sf::Keyboard::Key::Space);
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
+}
+
+/// Tests R12.7: The 'Game Over' screen plays a sad song in the theme of the game
+BOOST_AUTO_TEST_CASE(sfml_requirements_game_over_music)
+{
+  SfmlApp app{CreateApp()};
+  LoseGame(app);
+  BOOST_REQUIRE(app.GetScreen() == Screen::game_over);
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "game_over");
+  BOOST_CHECK(app.GetMusic().getStatus() == sf::Music::Status::Playing);
+  app.Advance(3.0);
+  Press(app, sf::Keyboard::Key::Space);
+  BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
+}

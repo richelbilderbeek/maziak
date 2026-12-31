@@ -87,7 +87,7 @@ The requirements of these requirements.
 | R7.3 | The way to the exit starts at the square where the player freed the prisoner | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L735) |
 | R7.4 | While the way to the exit is shown, the player cannot walk onto another prisoner. After that, the player can | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L745) |
 | R7.5 | Prisoners are animated, at another pace than the enemies ([issue #14](https://github.com/richelbilderbeek/maziak/issues/14), [issue #20](https://github.com/richelbilderbeek/maziak/issues/20)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L754) |
-| R7.6 | When the main character moves over the yellow road, the background behind the character must show so (i.e. it must be yellow, not white) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L784), [2](screenshots/GameMaziakYellowRoad_3_6.png) |
+| R7.6 | When the main character moves over the yellow road, the background behind the character must show so (i.e. it must be yellow, not white) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L784), [2](screenshots/GameMaziakYellowRoad_3_7.png) |
 
 ## 8. Difficulty
 
@@ -101,13 +101,13 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R9.1 | The menu shows the three difficulties, start, instructions, about and quit | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L429), [2](screenshots/GameMaziakMenu_3_6.png) |
-| R9.2 | The selected difficulty has another color than the others | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L445), [2](screenshots/GameMaziakMenu_3_6.png) |
+| R9.1 | The menu shows the three difficulties, start, instructions, about and quit | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L429), [2](screenshots/GameMaziakMenu_3_7.png) |
+| R9.2 | The selected difficulty has another color than the others | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L445), [2](screenshots/GameMaziakMenu_3_7.png) |
 | R9.3 | The up and down arrow keys select an easier and harder difficulty | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L459) |
 | R9.4 | `S` starts the game, `I` shows [the instructions](#10-instructions-and-about-screen), `A` shows [the about screen](#10-instructions-and-about-screen), `Q` and `Escape` quit | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L469) |
 | R9.5 | Each item in the menu can be clicked with the mouse | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L491) |
 | R9.6 | The menu shows a player and a fight, that look more dangerous at a higher difficulty | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L516) |
-| R9.7 | The menu, [instructions and about screen](#10-instructions-and-about-screen) have a maze as background | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L534), [2](screenshots/GameMaziakMenu_3_6.png) |
+| R9.7 | The menu, [instructions and about screen](#10-instructions-and-about-screen) have a maze as background | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L534), [2](screenshots/GameMaziakMenu_3_7.png) |
 | R9.8 | After [the instructions, the about screen](#10-instructions-and-about-screen) ([issue #7](https://github.com/richelbilderbeek/maziak/issues/7)) and a game, the menu is shown again | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L549) |
 
 ## 10. Instructions and about screen
@@ -122,11 +122,11 @@ The requirements of these requirements.
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
 | R11.1 | In the desktop version, the maze is shown full screen | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L576) |
-| R11.2 | The player sees 11 x 11 squares of the maze, with the player in the center | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L585), [2](screenshots/GameMaziak_3_6.png) |
+| R11.2 | The player sees 11 x 11 squares of the maze, with the player in the center | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L585), [2](screenshots/GameMaziak_3_7.png) |
 | R11.3 | In the desktop and browser version, the player walks with the arrow keys and goes back to [the menu](#9-menu-screen) with `Escape` | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L605) |
 | R11.4 | The game is drawn 60 times per second | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L623) |
 | R11.5 | The game goes at a speed that a human can follow | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L775) |
-| R11.6 | There is a tile with a treasure chest ([issue #19](https://github.com/richelbilderbeek/maziak/issues/19)). The player takes it by walking onto it, after which it is gone from the maze. Taking it has no other effect, similar to the game that Maziak is based on | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L791), [2](screenshots/GameMaziakTreasure_3_6.png) |
+| R11.6 | There is a tile with a treasure chest ([issue #19](https://github.com/richelbilderbeek/maziak/issues/19)). The player takes it by walking onto it, after which it is gone from the maze. Taking it has no other effect, similar to the game that Maziak is based on | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L791), [2](screenshots/GameMaziakTreasure_3_7.png) |
 
 ## 12. End of game screens
 
@@ -137,6 +137,8 @@ The requirements of these requirements.
 | R12.3 | The cheering player is animated | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L664) |
 | R12.4 | Both screens can be closed with any key or mouse click, after 2.5 seconds | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L674) |
 | R12.5 | Both screens scale the pictures in a blocky, retro way | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L692) |
+| R12.6 | The 'Game Won' screen plays a happy song in the theme of the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L821) |
+| R12.7 | The 'Game Over' screen plays a sad song in the theme of the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/sfmlmaziakapp_test.cpp#L834) |
 
 ## 13. Console version
 

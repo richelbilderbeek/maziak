@@ -145,7 +145,6 @@ void ribi::maziak::QtDisplay::CheckEnd()
 {
   if (m_has_ended || GetGame().GetState() == GameState::playing) return;
   m_has_ended = true;
-  QtMusic::Get().Play("menu");
   if (GetGame().GetState() == GameState::has_won) OnGameWon();
   else OnGameOver();
 }
@@ -153,6 +152,7 @@ void ribi::maziak::QtDisplay::CheckEnd()
 void ribi::maziak::QtDisplay::OnGameOver()
 {
   this->hide();
+  QtMusic::Get().Play("game_over");
   QtGameOverDialog * const f{new QtGameOverDialog(this)};
   f->exec();
   close();
@@ -161,6 +161,7 @@ void ribi::maziak::QtDisplay::OnGameOver()
 void ribi::maziak::QtDisplay::OnGameWon()
 {
   this->hide();
+  QtMusic::Get().Play("game_won");
   QtGameWonDialog * const f{new QtGameWonDialog(this)};
   f->exec();
   close();

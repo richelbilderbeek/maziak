@@ -76,6 +76,7 @@ void ribi::maziak::QtDisplay_test::game_won_dialog_is_shown_and_can_be_closed()
     {
       QWidget * const dialog{QApplication::activeModalWidget()};
       is_shown = dynamic_cast<QtGameWonDialog*>(dialog) != nullptr;
+      QCOMPARE(QtMusic::Get().GetTrack(), std::string("game_won"));
       QTest::keyClick(dialog, Qt::Key_Space);
     }
   );
@@ -101,6 +102,7 @@ void ribi::maziak::QtDisplay_test::game_over_dialog_is_shown_and_can_be_closed()
     {
       QWidget * const dialog{QApplication::activeModalWidget()};
       is_shown = dynamic_cast<QtGameOverDialog*>(dialog) != nullptr;
+      QCOMPARE(QtMusic::Get().GetTrack(), std::string("game_over"));
       QTest::keyClick(dialog, Qt::Key_Space);
     }
   );

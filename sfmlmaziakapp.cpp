@@ -480,7 +480,13 @@ void ribi::maziak::SfmlApp::SetScreen(const Screen screen)
   //Only the maze is shown full screen
   const bool is_full_screen{screen == Screen::maze};
   if (is_full_screen != m_is_full_screen) OpenWindow(is_full_screen);
-  PlayMusic(screen == Screen::maze ? "maze" : "menu");
+  switch (screen)
+  {
+    case Screen::maze: PlayMusic("maze"); break;
+    case Screen::game_over: PlayMusic("game_over"); break;
+    case Screen::game_won: PlayMusic("game_won"); break;
+    default: PlayMusic("menu"); break;
+  }
 }
 
 void ribi::maziak::SfmlApp::SetViewSize(const sf::Vector2f& size)

@@ -11,6 +11,8 @@
         <file alias="pics/Exit.png">docs/pics/Exit.png</file>
         <file alias="music/menu.wav">docs/music/menu.wav</file>
         <file alias="music/maze.wav">docs/music/maze.wav</file>
+        <file alias="music/game_over.wav">docs/music/game_over.wav</file>
+        <file alias="music/game_won.wav">docs/music/game_won.wav</file>
         <file alias="sounds/fight_growl.wav">docs/sounds/fight_growl.wav</file>
         <file alias="sounds/fight_lost.wav">docs/sounds/fight_lost.wav</file>
         <file alias="sounds/fight_punch.wav">docs/sounds/fight_punch.wav</file>

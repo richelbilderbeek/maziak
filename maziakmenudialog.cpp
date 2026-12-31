@@ -77,7 +77,7 @@ std::string ribi::maziak::MenuDialog::GetHelp() const noexcept
 
 std::string ribi::maziak::MenuDialog::GetVersion() const noexcept
 {
-  return "3.6";
+  return "3.7";
 }
 
 std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noexcept
@@ -96,6 +96,7 @@ std::vector<std::string> ribi::maziak::MenuDialog::GetVersionHistory() const noe
     "2026-12-29: version 3.3: Desktop version uses SFML. Each game has a new maze. Prisoners show the way temporarily. Added a treasure chest",
     "2026-12-29: version 3.4: Enemies walk at most one square at a time, in all directions",
     "2026-12-29: version 3.5: Added music. Desktop version uses SFML 3",
-    "2026-12-31: version 3.6: Added sound effects to the fights. The way to the exit is also shown behind the player"
+    "2026-12-31: version 3.6: Added sound effects to the fights. The way to the exit is also shown behind the player",
+    "2026-12-31: version 3.7: Added a song to the 'Game Over' and 'Congratulations' screens"
   };
 }

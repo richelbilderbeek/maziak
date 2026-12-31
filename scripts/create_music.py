@@ -9,7 +9,7 @@ Usage, from the root folder of the repository:
 
     ./scripts/create_music.py
 
-Creates docs/music/menu.wav and docs/music/maze.wav
+Creates WAV files in docs/music
 """
 
 import random
@@ -64,6 +64,37 @@ MAZE = {
     "bass": [0, 0, 12, 0, 7, 0, 12, 7],
     "kicks": [0, 3],
     "snares": [6],
+}
+
+# The player has won: the march of the menu again, now faster and in a major key
+GAME_WON = {
+    "beats_per_minute": 152,
+    "chords": "C F G C Am F G C".split(),
+    "melody": """
+        C5:3 E5:1 G5:2 E5:2 | A5:3 G5:1 F5:2 A5:2 |
+        G5:3 F5:1 D5:2 B4:2 | C5:2 E5:2 G5:4 |
+        A5:3 G5:1 E5:2 C5:2 | F5:2 G5:1 A5:1 F5:2 A5:2 |
+        B5:3 A5:1 G5:2 B5:2 | C6:6 R:2
+    """,
+    "bass": [0, 0, 7, 0, 0, 0, 7, 12],
+    "kicks": [0, 4],
+    "snares": [2, 6, 7],
+}
+
+# The player has died: the melody of the maze again,
+# now slow, sinking lower and without drums
+GAME_OVER = {
+    # First, let the sound of the lost fight fade away
+    "silent_secs": 0.8,
+    "beats_per_minute": 76,
+    "chords": "Am Dm E Am F Dm E Am".split(),
+    "melody": """
+        E5:6 D5:2 | F5:4 D5:4 | E5:2 D5:2 B4:2 G#4:2 | A4:8 |
+        C5:6 A4:2 | A4:4 F4:4 | E4:4 G#4:4 | A4:6 R:2
+    """,
+    "bass": [0, None, None, None, 0, None, None, None],
+    "kicks": [],
+    "snares": [],
 }
 
 
@@ -131,6 +162,8 @@ def create_samples(song):
             )
         # Bass, two octaves below the chord
         for i, semitones in enumerate(song["bass"]):
+            if semitones is None:
+                continue
             add_square_wave(
                 samples, int((first + i) * eighth), eighth,
                 get_frequency(CHORDS[chord][0], semitones - 24), 0.2, 0.5,
@@ -140,7 +173,7 @@ def create_samples(song):
             add_noise(samples, int((first + i) * eighth), 0.07, 0.25, 40, noise)
         for i in song["snares"]:
             add_noise(samples, int((first + i) * eighth), 0.09, 0.14, 3, noise)
-    return samples
+    return [0.0] * int(song.get("silent_secs", 0.0) * SAMPLE_RATE) + samples
 
 
 def save(samples, filename):
@@ -160,6 +193,8 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     save(create_samples(MENU), folder / "menu.wav")
     save(create_samples(MAZE), folder / "maze.wav")
+    save(create_samples(GAME_WON), folder / "game_won.wav")
+    save(create_samples(GAME_OVER), folder / "game_over.wav")
 
 
 if __name__ == "__main__":

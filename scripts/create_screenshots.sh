@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Create the screenshots of the current version of the game, for the website.
-# These have the version in their name, such as GameMaziak_3_6.png
+# These have the version in their name, such as GameMaziak_3_7.png
 #
 # Usage, from the root folder of the repository:
 #
