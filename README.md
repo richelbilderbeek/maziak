@@ -13,7 +13,21 @@
 
 - [Go to the nicely rendered website](https://richelbilderbeek.github.io/maziak/).
 
-The game is built by continuous integration into the folder `docs/game`,
+## Build and run
+
+On Ubuntu and similar Linux systems:
+
+```bash
+sudo apt install git g++ make cmake qmake6 qt6-base-dev libgl1-mesa-dev \
+  libx11-dev libxrandr-dev libxi-dev libxcursor-dev libudev-dev
+git clone https://github.com/richelbilderbeek/maziak
+cd maziak
+./docs/scripts/build_and_run.sh
+```
+
+[The website has more information on how to build and run the game](https://richelbilderbeek.github.io/maziak/build/).
+
+The browser version of the game is built by continuous integration into the folder `docs/game`,
 which is not part of this repository.
 
 ## Files used by continuous integration scripts

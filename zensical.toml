@@ -17,6 +17,7 @@ extra_css = [
 nav = [
   { "Start" = "README.md"},
   "play.md",
+  { "Build" = "build.md" },
   { "Screenshots" = "screenshots.md" },
   { "Requirements" = "requirements.md" },
   { "History" = "history.md" },

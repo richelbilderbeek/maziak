@@ -935,6 +935,24 @@ BOOST_AUTO_TEST_CASE(requirements_code_coverage)
   BOOST_CHECK(FileContains("codecov.yml", "partials_as_hits: true"));
 }
 
+/// Tests R14.9: The root `README.md` gives the commands to build and run the game
+BOOST_AUTO_TEST_CASE(requirements_readme_build_and_run)
+{
+  const std::string text{Read("README.md")};
+  BOOST_CHECK(Contains(text, "git clone https://github.com/richelbilderbeek/maziak\ncd maziak"));
+  BOOST_CHECK(Contains(text, "\n./docs/scripts/build_and_run.sh\n"));
+}
+
+/// Tests R14.10: There is a script `docs/scripts/build_and_run.sh` that builds and runs the game
+BOOST_AUTO_TEST_CASE(requirements_build_and_run_script)
+{
+  const fs::path script{GetRepositoryFolder() / "docs" / "scripts" / "build_and_run.sh"};
+  BOOST_REQUIRE(fs::exists(script));
+  BOOST_CHECK((fs::status(script).permissions() & fs::perms::owner_exec) != fs::perms::none);
+  //A CI script builds and runs the game with it
+  BOOST_CHECK(FileContains(".github/workflows/check_build.yaml", "./docs/scripts/build_and_run.sh --profile"));
+}
+
 /// Tests R15.1: The game is cross-platform: it runs on Linux and Windows
 BOOST_AUTO_TEST_CASE(requirements_platforms)
 {
@@ -1121,4 +1139,11 @@ BOOST_AUTO_TEST_CASE(requirements_screenshots_are_current)
     BOOST_CHECK(!Contains(text, "pics/Game.png") && !Contains(text, "pics/Menu.png"));
   }
   BOOST_CHECK(n_screenshots > 0);
+}
+
+/// Tests R17.10: The website describes how to build and run the game
+BOOST_AUTO_TEST_CASE(requirements_website_build_and_run)
+{
+  BOOST_CHECK(FileContains("zensical.toml", "\"build.md\""));
+  BOOST_CHECK(FileContains("docs/build.md", "\n./docs/scripts/build_and_run.sh\n"));
 }

@@ -30,6 +30,14 @@ jobs:
         shell: bash
         run: ./scripts/install_sfml.sh "$PWD/sfml"
 
+      # Follows the 'Build' page of the website. With '--profile', the game
+      # stops after 10 seconds
+      - name: Build and run the game with the script for users
+        env:
+          SFML_DIR: ${{ github.workspace }}/sfml
+          ALSA_CONFIG_PATH: ${{ github.workspace }}/scripts/silent_sound_card.conf
+        run: xvfb-run -a -s "-screen 0 1280x800x24" ./docs/scripts/build_and_run.sh --profile
+
       # Builds all programs, runs these and all tests.
       # This includes the tests of the requirements
       - name: Measure code coverage, fail if below 100%
