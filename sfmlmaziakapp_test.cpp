@@ -1,10 +1,12 @@
 #include "sfmlmaziakapp.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <cstdlib>
 #include <filesystem>
 #include <set>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -309,15 +311,22 @@ BOOST_AUTO_TEST_CASE(sfml_resources_folder_must_be_found)
   std::filesystem::current_path(folder);
 }
 
-BOOST_AUTO_TEST_CASE(sfml_music_and_pictures_must_be_present)
+BOOST_AUTO_TEST_CASE(sfml_sounds_music_and_pictures_must_be_present)
 {
-  //A folder with only the font, then with the music too
+  //A folder with only the font, then with the sounds and music too
   const auto folder = std::filesystem::temp_directory_path() / "maziak_only_font";
   std::filesystem::create_directories(folder / "fonts");
   std::filesystem::create_directories(folder / "docs");
   std::filesystem::copy(
     std::filesystem::path(FindResourcesFolder(".")) / "fonts",
     folder / "fonts",
+    std::filesystem::copy_options::recursive | std::filesystem::copy_options::overwrite_existing
+  );
+  //Without sounds
+  BOOST_CHECK_THROW(SfmlApp(folder.string()), std::runtime_error);
+  std::filesystem::copy(
+    std::filesystem::path(FindResourcesFolder(".")) / "docs" / "sounds",
+    folder / "docs" / "sounds",
     std::filesystem::copy_options::recursive | std::filesystem::copy_options::overwrite_existing
   );
   //Without music
@@ -702,7 +711,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_profile)
   BOOST_CHECK(!app.GetWindow().isOpen());
 }
 
-/// Tests R18.1: The starting menu has music that fits the style of the game
+/// Tests R18.1: The game plays music at the main menu that fits the game and context
 BOOST_AUTO_TEST_CASE(sfml_requirements_menu_music)
 {
   const SfmlApp app{CreateApp()};
@@ -711,7 +720,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_menu_music)
   BOOST_CHECK(app.GetMusic().isLooping());
 }
 
-/// Tests R18.2: The game has music that fits the style of the game
+/// Tests R18.2: The game plays music in the game that fits the game and context
 BOOST_AUTO_TEST_CASE(sfml_requirements_maze_music)
 {
   SfmlApp app{CreateApp()};
@@ -722,7 +731,7 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_maze_music)
   BOOST_CHECK_EQUAL(app.GetMusicTrack(), "menu");
 }
 
-/// Tests R18.3: `M` turns the music off and on
+/// Tests R18.3: `M` turns the music and sound effects off and on
 BOOST_AUTO_TEST_CASE(sfml_requirements_toggle_music)
 {
   SfmlApp app{CreateApp()};
@@ -731,6 +740,80 @@ BOOST_AUTO_TEST_CASE(sfml_requirements_toggle_music)
   BOOST_CHECK_EQUAL(app.GetMusic().getVolume(), 0.0f);
   Press(app, sf::Keyboard::Key::S); //Stays off in the maze
   BOOST_CHECK_EQUAL(app.GetMusic().getVolume(), 0.0f);
+  teleport_to(app.GetSession().GetGame(), MazeSquare::enemy);
+  app.Advance(0.2);
+  BOOST_REQUIRE(app.GetSound());
+  BOOST_CHECK_EQUAL(app.GetSound()->getVolume(), 0.0f);
   Press(app, sf::Keyboard::Key::M);
   BOOST_CHECK(app.GetMusic().getVolume() > 0.0f);
+  BOOST_CHECK(app.GetSound()->getVolume() > 0.0f);
+}
+
+/// Tests R6.7: The game plays fitting sound effects when the main character fights an enemy, matching the animation
+BOOST_AUTO_TEST_CASE(sfml_requirements_fight_sounds)
+{
+  SfmlApp app{CreateApp()};
+  Press(app, sf::Keyboard::Key::S);
+  BOOST_CHECK(!app.GetSound());
+  const std::vector<std::string> expected[2] = {
+    { "fight_sword", "fight_growl", "fight_sword", "fight_growl", "fight_won" },
+    { "fight_punch", "fight_growl", "fight_punch", "fight_growl", "fight_lost" }
+  };
+  for (const std::vector<std::string>& expected_sounds: expected)
+  {
+    //The first fight is with a sword, the second one without
+    teleport_to(app.GetSession().GetGame(), MazeSquare::enemy);
+    std::vector<std::string> sounds;
+    for (int i = 0; i != 20; ++i)
+    {
+      app.Advance(0.05);
+      const Player& player{app.GetSession().GetGame().GetPlayer()};
+      if (!player.IsFighting()) continue;
+      //The sound matches the picture that is shown
+      BOOST_CHECK_EQUAL(app.GetSoundName(), GetFightSound(player));
+      if (sounds.empty() || sounds.back() != app.GetSoundName())
+      {
+        sounds.push_back(app.GetSoundName());
+        BOOST_CHECK(app.GetSound()->getStatus() == sf::Sound::Status::Playing);
+      }
+    }
+    BOOST_CHECK(sounds == expected_sounds);
+  }
+}
+
+/// Tests R7.6: When the main character moves over the yellow road, the background behind the character is yellow
+BOOST_AUTO_TEST_CASE(sfml_requirements_yellow_road_behind_player)
+{
+  SfmlApp app{CreateApp()};
+  Press(app, sf::Keyboard::Key::S);
+  Session& session{app.GetSession()};
+  //The player is at the center of the screen. Its picture is transparent at the corners
+  const auto get_background = [&app]()
+  {
+    const sf::Image image{GetScreenshot(app)};
+    const unsigned int block_size{std::min(image.getSize().x, image.getSize().y) / 11};
+    return image.getPixel((image.getSize() - sf::Vector2u(block_size, block_size)) / 2u + sf::Vector2u(3, 3));
+  };
+  BOOST_CHECK(get_background() == sf::Color::White);
+  teleport_to(session.GetGame(), MazeSquare::prisoner);
+  session.Respond({});
+  BOOST_CHECK(get_background() == sf::Color::Yellow);
+  //Walk over the road to the exit
+  int n_steps{0};
+  for (const Key key: { Key::up, Key::right, Key::down, Key::left })
+  {
+    const Coordinat before{get_player_coordinat(session.GetGame())};
+    session.GetGame().PressKeys({key});
+    const Coordinat after{get_player_coordinat(session.GetGame())};
+    if (after == before) continue;
+    ++n_steps;
+    BOOST_CHECK_EQUAL(session.GetGame().GetSolution().Get(after), 1);
+    BOOST_CHECK(get_background() == sf::Color::Yellow);
+    break;
+  }
+  BOOST_CHECK_EQUAL(n_steps, 1);
+  DrawAndCountColors(app, "yellow_road");
+  //After the way to the exit is hidden, the background is normal again
+  session.GetGame().SetDoShowSolution(false);
+  BOOST_CHECK(get_background() == sf::Color::White);
 }

@@ -243,13 +243,12 @@ BOOST_AUTO_TEST_CASE(maziak_game_can_get_sprites_path_visible)
       std::begin(measured), std::end(measured)
     );
   }
-  //Start should not be visible, but solution should be shown, would not
-  //the player stand on it
+  //Start should not be visible, but the solution is shown behind the player
   {
     const auto c = FindFirst(g, MazeSquare::start);
     assert(g.GetMaze().Get(c) == MazeSquare::start);
     const auto measured = g.GetSprites(c);
-    const auto expected = { Sprite::player_look_down_sword };
+    const auto expected = { Sprite::path, Sprite::player_look_down_sword };
     BOOST_CHECK_EQUAL_COLLECTIONS(
       std::begin(expected), std::end(expected),
       std::begin(measured), std::end(measured)

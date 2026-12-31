@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Create the screenshots of the current version of the game, for the website.
-# These have the version in their name, such as GameMaziak_3_5.png
+# These have the version in their name, such as GameMaziak_3_6.png
 #
 # Usage, from the root folder of the repository:
 #
@@ -29,5 +29,6 @@ cp "$picture_folder/menu_easy.png" "docs/screenshots/GameMaziakMenu_$version.png
 cp "$picture_folder/instructions.png" "docs/screenshots/GameMaziakInstructions_$version.png"
 cp "$picture_folder/solution.png" "docs/screenshots/GameMaziakSolution_$version.png"
 cp "$picture_folder/treasure.png" "docs/screenshots/GameMaziakTreasure_$version.png"
+cp "$picture_folder/yellow_road.png" "docs/screenshots/GameMaziakYellowRoad_$version.png"
 rm -r "$build_folder" "$picture_folder"
 echo "Created the screenshots of version ${version/_/.}"

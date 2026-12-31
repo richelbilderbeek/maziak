@@ -4,6 +4,7 @@
 #include <cassert>
 #include <map>
 #include <set>
+#include <string>
 #include <vector>
 
 #include <QDialog>
@@ -64,6 +65,9 @@ private:
   ///The game that is played in real time
   Session m_session;
 
+  ///The sound effect of the current picture of the fight, see GetFightSound
+  std::string m_fight_sound;
+
   ///Is the dialog at the end of the game shown?
   bool m_has_ended;
 
@@ -79,6 +83,9 @@ private:
   void CheckEnd();
   void OnGameOver();
   void OnGameWon();
+
+  ///Play the sounds that match the pictures of a fight
+  void UpdateFightSound();
 
   void resizeEvent(QResizeEvent*);
   void keyPressEvent(QKeyEvent * e);

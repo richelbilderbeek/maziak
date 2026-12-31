@@ -3,6 +3,7 @@
 
 #include <iosfwd>
 #include <set>
+#include <string>
 #include <vector>
 
 #include "maziakfwd.h"
@@ -194,6 +195,11 @@ Sprite GetSpritePlayerUp(
   const PlayerMove moveNow,
   const bool has_sword
 );
+
+///The name of the sound effect that matches the current picture of the fight,
+///or an empty string if the player is not fighting.
+///The sound effect starts when this name changes
+std::string GetFightSound(const Player& p);
 
 Sprite GetSpritePlayerFighting(
   const int fighting_frame,

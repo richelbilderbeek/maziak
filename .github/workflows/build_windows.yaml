@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p maziak/docs
           cp build/release/MaziakDesktopSfml.exe LICENSE maziak/
-          cp -r docs/pics docs/music maziak/docs/
+          cp -r docs/pics docs/music docs/sounds maziak/docs/
           cp -r fonts maziak/
           cp sfml/bin/sfml-{audio,graphics,window,system}-3.dll maziak/
           mingw_folder=$(dirname "$(which g++)")

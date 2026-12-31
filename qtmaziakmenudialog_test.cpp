@@ -334,5 +334,6 @@ void ribi::maziak::QtMenuDialog_test::menu_and_maze_have_music()
 void ribi::maziak::QtMenuDialog_test::unknown_music_is_an_error()
 {
   QVERIFY_THROWS_EXCEPTION(std::runtime_error, QtMusic::Get().Play("nonsense"));
+  QVERIFY_THROWS_EXCEPTION(std::runtime_error, QtMusic::Get().PlaySound("nonsense"));
   QtMusic::Get().Play("menu");
 }

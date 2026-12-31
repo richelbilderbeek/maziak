@@ -106,6 +106,7 @@ void ribi::maziak::QtDisplay_test::game_over_dialog_is_shown_and_can_be_closed()
   );
   q.exec();
   QVERIFY(is_shown);
+  QCOMPARE(QtMusic::Get().GetSound(), std::string("fight_lost"));
 }
 
 void ribi::maziak::QtDisplay_test::music_can_be_toggled()

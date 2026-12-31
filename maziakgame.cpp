@@ -292,6 +292,24 @@ ribi::maziak::Sprite ribi::maziak::GetSpritePlayerFighting( //!OCLINT cannot low
   return has_sword ? Sprite::fight_won2 : Sprite::fight_lost2;
 }
 
+std::string ribi::maziak::GetFightSound(const Player& p)
+{
+  //See GetSpritePlayerFighting for the pictures
+  switch (p.GetFightingFrame())
+  {
+    case 0: return "";
+    case 1:
+    case 5: return p.HasSword() ? "fight_sword" : "fight_punch";
+    case 2:
+    case 3:
+    case 4:
+    case 6:
+    case 7:
+    case 8: return "fight_growl";
+    default: return p.HasSword() ? "fight_won" : "fight_lost";
+  }
+}
+
 std::vector<ribi::maziak::Sprite>
 ribi::maziak::Game::GetSprites(
   const Coordinat c,
@@ -302,9 +320,14 @@ ribi::maziak::Game::GetSprites(
   std::vector<Sprite> v;
   //Out of screen
   if (!CanGet(c)) { return { Sprite::wall }; }
-  //Player is always on top
-  if (get_player_coordinat(*this) == c) { return { GetSpritePlayer() }; }
   v.push_back(this->GetSpriteFloor(c));
+  //Player is always on top. The way to the exit is shown behind the player
+  if (get_player_coordinat(*this) == c)
+  {
+    if (v[0] == Sprite::empty) v.clear();
+    v.push_back(GetSpritePlayer());
+    return v;
+  }
   assert(prisoner_frame == 0 || prisoner_frame == 1);
   v.push_back(this->GetSpriteAboveFloor(c, enemy_frame, prisoner_frame));
   if (v.size() >= 2 && v[0] == Sprite::empty) v.erase(std::begin(v));

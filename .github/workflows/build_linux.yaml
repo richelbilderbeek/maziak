@@ -45,7 +45,7 @@ jobs:
         run: |
           mkdir -p maziak/docs maziak/lib
           cp build_sfml/MaziakDesktopSfml LICENSE maziak/
-          cp -r docs/pics docs/music maziak/docs/
+          cp -r docs/pics docs/music docs/sounds maziak/docs/
           cp -r fonts maziak/
           cp -P sfml/lib/libsfml-*.so.3* maziak/lib/
           patchelf --set-rpath '$ORIGIN/lib' maziak/MaziakDesktopSfml

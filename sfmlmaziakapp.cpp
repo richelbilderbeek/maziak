@@ -16,9 +16,10 @@ ribi::maziak::SfmlApp::SfmlApp(
   const std::string& resources_folder,
   const int rng_seed
 ) : m_difficulty{Difficulty::easy},
+    m_fight_sound{},
     m_font{},
     m_is_full_screen{false},
-    m_is_music_on{true},
+    m_is_sound_on{true},
     m_keys{},
     m_music{},
     m_music_track{},
@@ -27,12 +28,24 @@ ribi::maziak::SfmlApp::SfmlApp(
     m_screen{Screen::menu},
     m_screen_secs{0.0},
     m_session{},
+    m_sound_buffers{},
+    m_sound{},
+    m_sound_name{},
     m_textures{},
     m_window{}
 {
   if (!m_font.openFromFile(m_resources_folder + "/fonts/DejaVuSansMono.ttf"))
   {
     throw std::runtime_error("Cannot load the font");
+  }
+  for (const std::string name: {
+    "fight_growl", "fight_lost", "fight_punch", "fight_sword", "fight_won" }
+  )
+  {
+    if (!m_sound_buffers[name].loadFromFile(m_resources_folder + "/docs/sounds/" + name + ".wav"))
+    {
+      throw std::runtime_error("Cannot load the sound " + name);
+    }
   }
   OpenWindow(false);
   PlayMusic("menu");
@@ -43,6 +56,7 @@ void ribi::maziak::SfmlApp::Advance(const double secs)
   m_screen_secs += secs;
   if (m_screen != Screen::maze) return;
   m_session->Advance(secs, m_keys);
+  UpdateFightSound();
   CheckEnd();
 }
 
@@ -316,7 +330,7 @@ void ribi::maziak::SfmlApp::HandleKeyPressed(const sf::Keyboard::Key key)
 {
   if (key == sf::Keyboard::Key::M && (m_screen == Screen::menu || m_screen == Screen::maze))
   {
-    ToggleMusic();
+    ToggleSound();
     return;
   }
   switch (m_screen)
@@ -346,6 +360,7 @@ void ribi::maziak::SfmlApp::HandleKeyPressed(const sf::Keyboard::Key key)
     default: return;
   }
   m_session->Respond(m_keys);
+  UpdateFightSound();
   CheckEnd();
 }
 
@@ -398,14 +413,31 @@ void ribi::maziak::SfmlApp::PlayMusic(const std::string& track)
     throw std::runtime_error("Cannot load the music " + track);
   }
   m_music.setLooping(true);
-  m_music.setVolume(m_is_music_on ? 40.0f : 0.0f);
+  m_music.setVolume(m_is_sound_on ? 40.0f : 0.0f);
   m_music.play();
 }
 
-void ribi::maziak::SfmlApp::ToggleMusic()
+void ribi::maziak::SfmlApp::PlaySound(const std::string& name)
 {
-  m_is_music_on = !m_is_music_on;
-  m_music.setVolume(m_is_music_on ? 40.0f : 0.0f);
+  m_sound_name = name;
+  m_sound.emplace(m_sound_buffers.at(name));
+  m_sound->setVolume(m_is_sound_on ? 80.0f : 0.0f);
+  m_sound->play();
+}
+
+void ribi::maziak::SfmlApp::ToggleSound()
+{
+  m_is_sound_on = !m_is_sound_on;
+  m_music.setVolume(m_is_sound_on ? 40.0f : 0.0f);
+  if (m_sound) m_sound->setVolume(m_is_sound_on ? 80.0f : 0.0f);
+}
+
+void ribi::maziak::SfmlApp::UpdateFightSound()
+{
+  const std::string sound{GetFightSound(m_session->GetGame().GetPlayer())};
+  if (sound == m_fight_sound) return;
+  m_fight_sound = sound;
+  if (!sound.empty()) PlaySound(sound);
 }
 
 void ribi::maziak::SfmlApp::Profile(const double secs)
@@ -473,5 +505,6 @@ void ribi::maziak::SfmlApp::StartMaze(
 {
   const Game game(Maze(maze_size, maze_size, rng_seed));
   m_session = std::make_unique<Session>(game, view_size, view_size);
+  m_fight_sound = "";
   SetScreen(Screen::maze);
 }

@@ -38,6 +38,7 @@ ribi::maziak::QtDisplay::QtDisplay(
   QWidget *parent
 ) : QDialog(parent),
     m_session(Game(Maze(n_cols, n_rows, rng_seed)), view_width, view_height),
+    m_fight_sound{},
     m_has_ended{false},
     m_keys{},
     m_sprites{},
@@ -78,6 +79,7 @@ void ribi::maziak::QtDisplay::keyPressEvent(QKeyEvent* e)
     case Qt::Key_M: QtMusic::Get().Toggle(); return;
   }
   m_session.Respond(m_keys);
+  UpdateFightSound();
   CheckEnd();
 }
 
@@ -131,6 +133,14 @@ void ribi::maziak::QtDisplay::paintEvent(QPaintEvent *)
   }
 }
 
+void ribi::maziak::QtDisplay::UpdateFightSound()
+{
+  const std::string sound{GetFightSound(GetGame().GetPlayer())};
+  if (sound == m_fight_sound) return;
+  m_fight_sound = sound;
+  if (!sound.empty()) QtMusic::Get().PlaySound(sound);
+}
+
 void ribi::maziak::QtDisplay::CheckEnd()
 {
   if (m_has_ended || GetGame().GetState() == GameState::playing) return;
@@ -162,6 +172,7 @@ void ribi::maziak::QtDisplay::Tick()
   const double secs{std::min(0.25, m_timer_tick.GetElapsedSecs())};
   m_timer_tick = Stopwatch();
   m_session.Advance(secs, m_keys);
+  UpdateFightSound();
   this->repaint();
   CheckEnd();
 }

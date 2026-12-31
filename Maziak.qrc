@@ -11,6 +11,11 @@
         <file alias="pics/Exit.png">docs/pics/Exit.png</file>
         <file alias="music/menu.wav">docs/music/menu.wav</file>
         <file alias="music/maze.wav">docs/music/maze.wav</file>
+        <file alias="sounds/fight_growl.wav">docs/sounds/fight_growl.wav</file>
+        <file alias="sounds/fight_lost.wav">docs/sounds/fight_lost.wav</file>
+        <file alias="sounds/fight_punch.wav">docs/sounds/fight_punch.wav</file>
+        <file alias="sounds/fight_sword.wav">docs/sounds/fight_sword.wav</file>
+        <file alias="sounds/fight_won.wav">docs/sounds/fight_won.wav</file>
         <file alias="pics/MaziakBackground.png">docs/pics/MaziakBackground.png</file>
         <file alias="pics/Treasure.png">docs/pics/Treasure.png</file>
         <file alias="pics/Sword.png">docs/pics/Sword.png</file>

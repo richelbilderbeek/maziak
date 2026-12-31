@@ -3,6 +3,7 @@
 
 #include <map>
 #include <memory>
+#include <optional>
 #include <set>
 #include <string>
 
@@ -59,6 +60,12 @@ public:
 
   Screen GetScreen() const noexcept { return m_screen; }
 
+  ///The sound effect that is played last, if any
+  const std::optional<sf::Sound>& GetSound() const noexcept { return m_sound; }
+
+  ///The name of the sound effect that is played last, such as 'fight_won'
+  const std::string& GetSoundName() const noexcept { return m_sound_name; }
+
   ///Only valid when in the maze
   Session& GetSession() { return *m_session; }
 
@@ -66,9 +73,13 @@ public:
 
 private:
   Difficulty m_difficulty;
+
+  ///The sound effect of the current picture of the fight, see GetFightSound
+  std::string m_fight_sound;
+
   sf::Font m_font;
   bool m_is_full_screen;
-  bool m_is_music_on;
+  bool m_is_sound_on;
   std::set<Key> m_keys;
   sf::Music m_music;
   std::string m_music_track;
@@ -80,6 +91,12 @@ private:
   double m_screen_secs;
 
   std::unique_ptr<Session> m_session;
+
+  ///Uses the sound buffers, hence must be destroyed before these
+  std::map<std::string, sf::SoundBuffer> m_sound_buffers;
+  std::optional<sf::Sound> m_sound;
+  std::string m_sound_name;
+
   std::map<std::string, sf::Texture> m_textures;
   sf::RenderWindow m_window;
 
@@ -112,7 +129,14 @@ private:
   ///Use coordinats from (0,0) to 'size', keeping the aspect ratio
   void SetViewSize(const sf::Vector2f& size);
 
-  void ToggleMusic();
+  ///Play a sound in 'docs/sounds' once, by its name without extension
+  void PlaySound(const std::string& name);
+
+  ///Turn the music and sound effects on or off
+  void ToggleSound();
+
+  ///Play the sounds that match the pictures of a fight
+  void UpdateFightSound();
 
   void StartMaze(const int maze_size, const int view_size, const int rng_seed);
 };
