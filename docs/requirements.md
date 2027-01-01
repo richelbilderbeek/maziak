@@ -203,6 +203,7 @@ The requirements of these requirements.
 | R17.8 | The website must have a logo, that is the main character ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1159), [2](pics/Logo.png) |
 | R17.9 | The screenshots at the website, except for the historic ones at the 'Screenshots' page, are of the current version of the game ([issue #22](https://github.com/richelbilderbeek/maziak/issues/22)) | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1166) |
 | R17.10 | The website describes how to build and run the game | Done | [1](https://github.com/richelbilderbeek/maziak/blob/main/requirements_test.cpp#L1195) |
+| R17.11 | Upon a new release, the devlog post is posted to LinkedIn | To do | [1](https://github.com/richelbilderbeek/maziak/issues/24) |
 
 ## 18. Music and sound
 
